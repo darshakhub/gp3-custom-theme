@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "gp3-product-preorder",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

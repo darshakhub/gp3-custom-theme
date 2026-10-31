@@ -1,0 +1,624 @@
+{%- liquid
+  assign main_image_class = 'gp3-preorder-' | append: section.id | append: '__main-image'
+  assign main_image_alt = section.settings.main_image.alt | default: section.settings.title
+-%}
+
+{%- style -%}
+  .gp3-preorder-{{ section.id }} {
+    --gp3-pink: #ed168c;
+    --gp3-ink: #171717;
+    --gp3-muted: #5f5f5f;
+    --gp3-border: #e7e7e7;
+    --gp3-background: {{ section.settings.background_color }};
+    overflow: hidden;
+    background: var(--gp3-background);
+    color: var(--gp3-ink);
+  }
+
+  .gp3-preorder-{{ section.id }}__container {
+    width: min(100%, 140rem);
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top }}px 4rem {{ section.settings.padding_bottom }}px;
+  }
+
+  .gp3-preorder-{{ section.id }}__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(38rem, 0.92fr);
+    gap: clamp(5rem, 8vw, 12rem);
+    align-items: center;
+  }
+
+  .gp3-preorder-{{ section.id }}__media {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .gp3-preorder-{{ section.id }}__main-media {
+    display: flex;
+    min-height: 56rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gp3-preorder-{{ section.id }}__main-image {
+    display: block;
+    width: min(100%, 66rem);
+    max-height: 66rem;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .gp3-preorder-{{ section.id }}__placeholder {
+    width: min(100%, 58rem);
+    color: var(--gp3-muted);
+  }
+
+  .gp3-preorder-{{ section.id }}__thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+  }
+
+  .gp3-preorder-{{ section.id }}__thumbnail {
+    display: grid;
+    width: 7.6rem;
+    height: 7.6rem;
+    padding: 0.5rem;
+    place-items: center;
+    border: 0.1rem solid var(--gp3-border);
+    border-radius: 1.2rem;
+    background: #fff;
+  }
+
+  .gp3-preorder-{{ section.id }}__thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .gp3-preorder-{{ section.id }}__details {
+    width: 100%;
+    max-width: 56rem;
+    min-width: 0;
+  }
+
+  .gp3-preorder-{{ section.id }}__eyebrow {
+    margin: 0 0 1.4rem;
+    color: var(--gp3-pink);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .gp3-preorder-{{ section.id }}__title {
+    margin: 0;
+    font-size: clamp(3.4rem, 4.5vw, 5.8rem);
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+  }
+
+  .gp3-preorder-{{ section.id }}__description {
+    margin: 2.6rem 0 3.4rem;
+    color: var(--gp3-muted);
+    font-size: 1.6rem;
+    line-height: 1.65;
+  }
+
+  .gp3-preorder-{{ section.id }}__description p {
+    margin: 0 0 1.2rem;
+  }
+
+  .gp3-preorder-{{ section.id }}__description p:last-child {
+    margin-bottom: 0;
+  }
+
+  .gp3-preorder-{{ section.id }}__options {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gp3-preorder-{{ section.id }}__legend {
+    margin-bottom: 1.4rem;
+    padding: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .gp3-preorder-{{ section.id }}__option-list {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .gp3-preorder-{{ section.id }}__option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.4rem;
+    align-items: center;
+    padding: 1.8rem 2rem;
+    border: 0.1rem solid var(--gp3-border);
+    border-radius: 1.6rem;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .gp3-preorder-{{ section.id }}__option:hover,
+  .gp3-preorder-{{ section.id }}__option:focus-within,
+  .gp3-preorder-{{ section.id }}__option:has(input:checked) {
+    border-color: var(--gp3-pink);
+    box-shadow: 0 0 0 0.2rem rgb(237 22 140 / 12%);
+  }
+
+  .gp3-preorder-{{ section.id }}__option input {
+    width: 1.8rem;
+    height: 1.8rem;
+    margin: 0;
+    accent-color: var(--gp3-pink);
+  }
+
+  .gp3-preorder-{{ section.id }}__option-copy {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .gp3-preorder-{{ section.id }}__option-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .gp3-preorder-{{ section.id }}__option-price {
+    color: var(--gp3-muted);
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+
+  .gp3-preorder-{{ section.id }}__cta {
+    display: inline-flex;
+    min-height: 4.2rem;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.6rem;
+    border-radius: 99rem;
+    background: var(--gp3-pink);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .gp3-preorder-{{ section.id }}__cta:hover {
+    background: #c81076;
+    color: #fff;
+  }
+
+  .gp3-preorder-{{ section.id }}__cta:focus-visible {
+    outline: 0.2rem solid var(--gp3-ink);
+    outline-offset: 0.3rem;
+  }
+
+  .gp3-preorder-{{ section.id }}__savings {
+    margin: 1.5rem 0 0;
+    color: var(--gp3-pink);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .gp3-preorder-{{ section.id }}__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 0.1rem solid var(--gp3-border);
+  }
+
+  .gp3-preorder-{{ section.id }}__trust-item {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--gp3-muted);
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .gp3-preorder-{{ section.id }}__trust-item::before {
+    content: '✓';
+    color: var(--gp3-pink);
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 1099px) {
+    .gp3-preorder-{{ section.id }}__container {
+      padding-right: 2.4rem;
+      padding-left: 2.4rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(32rem, 0.9fr);
+      gap: 5rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__main-media {
+      min-height: 44rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-preorder-{{ section.id }}__container {
+      padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+      padding-right: 2rem;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+      padding-left: 2rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__layout {
+      display: flex;
+      flex-direction: column;
+      gap: 3.8rem;
+      align-items: stretch;
+    }
+
+    .gp3-preorder-{{ section.id }}__main-media {
+      min-height: 30rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__title {
+      font-size: clamp(3.2rem, 11vw, 4.6rem);
+    }
+
+    .gp3-preorder-{{ section.id }}__description {
+      margin-top: 2rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__option {
+      grid-template-columns: auto minmax(0, 1fr);
+      padding: 1.6rem;
+    }
+
+    .gp3-preorder-{{ section.id }}__cta {
+      grid-column: 2;
+      width: 100%;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  class="gp3-preorder-{{ section.id }}"
+  aria-labelledby="gp3-preorder-title-{{ section.id }}"
+>
+  <div class="gp3-preorder-{{ section.id }}__container">
+    <div class="gp3-preorder-{{ section.id }}__layout">
+      <div class="gp3-preorder-{{ section.id }}__media">
+        <div class="gp3-preorder-{{ section.id }}__main-media">
+          {%- if section.settings.main_image != blank -%}
+            {{
+              section.settings.main_image
+              | image_url: width: 1400
+              | image_tag:
+                class: main_image_class,
+                loading: 'eager',
+                widths: '600, 800, 1000, 1200, 1400',
+                sizes: '(min-width: 1100px) 55vw, (min-width: 750px) 50vw, 100vw',
+                alt: main_image_alt
+            }}
+          {%- else -%}
+            <div class="gp3-preorder-{{ section.id }}__placeholder">
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="gp3-preorder-{{ section.id }}__thumbnails" aria-label="Product media">
+          {%- for image_number in (1..3) -%}
+            {%- assign image_setting = 'secondary_image_' | append: image_number -%}
+            {%- assign secondary_image = section.settings[image_setting] -%}
+            {%- if secondary_image != blank -%}
+              {%- assign secondary_image_alt = secondary_image.alt | default: section.settings.title -%}
+              <div class="gp3-preorder-{{ section.id }}__thumbnail">
+                {{
+                  secondary_image
+                  | image_url: width: 260
+                  | image_tag: loading: 'lazy', alt: secondary_image_alt
+                }}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="gp3-preorder-{{ section.id }}__details">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="gp3-preorder-{{ section.id }}__eyebrow">
+            {{ section.settings.eyebrow | escape }}
+          </p>
+        {%- endif -%}
+
+        <h1 id="gp3-preorder-title-{{ section.id }}" class="gp3-preorder-{{ section.id }}__title">
+          {{ section.settings.title | escape }}
+        </h1>
+
+        {%- if section.settings.description != blank -%}
+          <div class="gp3-preorder-{{ section.id }}__description rte">
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+
+        <fieldset class="gp3-preorder-{{ section.id }}__options">
+          <legend class="gp3-preorder-{{ section.id }}__legend">
+            {{ section.settings.options_label | escape }}
+          </legend>
+
+          <div class="gp3-preorder-{{ section.id }}__option-list">
+            {%- for option_number in (1..3) -%}
+              {%- assign option_label_setting = 'option_' | append: option_number | append: '_label' -%}
+              {%- assign option_price_setting = 'option_' | append: option_number | append: '_price' -%}
+              {%- assign option_cta_setting = 'option_' | append: option_number | append: '_cta' -%}
+              {%- assign option_link_setting = 'option_' | append: option_number | append: '_link' -%}
+              <label class="gp3-preorder-{{ section.id }}__option">
+                <input
+                  type="radio"
+                  name="gp3-preorder-{{ section.id }}"
+                  value="{{ option_number }}"
+                  {% if forloop.first %}checked{% endif %}
+                >
+                <span class="gp3-preorder-{{ section.id }}__option-copy">
+                  <span class="gp3-preorder-{{ section.id }}__option-label">
+                    {{ section.settings[option_label_setting] | escape }}
+                  </span>
+                  <span class="gp3-preorder-{{ section.id }}__option-price">
+                    {{ section.settings[option_price_setting] | escape }}
+                  </span>
+                </span>
+                {%- if section.settings[option_cta_setting] != blank -%}
+                  <a
+                    class="gp3-preorder-{{ section.id }}__cta"
+                    href="{{ section.settings[option_link_setting] | default: routes.root_url }}"
+                    aria-label="{{ section.settings[option_cta_setting] | escape }}"
+                  >
+                    {{ section.settings[option_cta_setting] | escape }}
+                  </a>
+                {%- endif -%}
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+
+        {%- if section.settings.savings_text != blank -%}
+          <p class="gp3-preorder-{{ section.id }}__savings">
+            {{ section.settings.savings_text | escape }}
+          </p>
+        {%- endif -%}
+
+        <div class="gp3-preorder-{{ section.id }}__trust" aria-label="Trust and value benefits">
+          {%- for trust_number in (1..3) -%}
+            {%- assign trust_setting = 'trust_' | append: trust_number -%}
+            {%- if section.settings[trust_setting] != blank -%}
+              <span class="gp3-preorder-{{ section.id }}__trust-item">
+                {{ section.settings[trust_setting] | escape }}
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GP3 Product Preorder",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Powered by GevRx™"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "GP3™ Complete Daily Nutraceutical System"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>A physician- and scientist-led daily nutraceutical system organized around three key moments of your day.</p><p>Morning. Afternoon. Evening. One Gameplan.</p><p>Morning supports energy and focus.<br>Afternoon supports endurance and performance.<br>Evening supports recovery and restoration.</p>"
+    },
+    {
+      "type": "text",
+      "id": "options_label",
+      "label": "Options label",
+      "default": "Choose how you want to start"
+    },
+    {
+      "type": "text",
+      "id": "savings_text",
+      "label": "Savings text",
+      "default": "Save up to 20% in value with subscription"
+    },
+    {
+      "type": "header",
+      "content": "Product media"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main product image"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image_1",
+      "label": "Secondary image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image_2",
+      "label": "Secondary image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image_3",
+      "label": "Secondary image 3"
+    },
+    {
+      "type": "header",
+      "content": "Purchase option 1"
+    },
+    {
+      "type": "text",
+      "id": "option_1_label",
+      "label": "Option label",
+      "default": "Monthly subscription"
+    },
+    {
+      "type": "text",
+      "id": "option_1_price",
+      "label": "Price",
+      "default": "$359 / month"
+    },
+    {
+      "type": "text",
+      "id": "option_1_cta",
+      "label": "CTA label",
+      "default": "START MY GP3™ ROUTINE - $359/MONTH"
+    },
+    {
+      "type": "url",
+      "id": "option_1_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Purchase option 2"
+    },
+    {
+      "type": "text",
+      "id": "option_2_label",
+      "label": "Option label",
+      "default": "Monthly subscription"
+    },
+    {
+      "type": "text",
+      "id": "option_2_price",
+      "label": "Price",
+      "default": "$360.05 / month"
+    },
+    {
+      "type": "text",
+      "id": "option_2_cta",
+      "label": "CTA label",
+      "default": "START MY GP3™ ROUTINE - $360.05/MONTH"
+    },
+    {
+      "type": "url",
+      "id": "option_2_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Purchase option 3"
+    },
+    {
+      "type": "text",
+      "id": "option_3_label",
+      "label": "Option label",
+      "default": "One-Time Purchase"
+    },
+    {
+      "type": "text",
+      "id": "option_3_price",
+      "label": "Price",
+      "default": "$489"
+    },
+    {
+      "type": "text",
+      "id": "option_3_cta",
+      "label": "CTA label",
+      "default": "BUY GP3™ ONCE"
+    },
+    {
+      "type": "url",
+      "id": "option_3_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Trust and value labels"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust label 1",
+      "default": "Complete system"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust label 2",
+      "default": "Easy management"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust label 3",
+      "default": "Secure checkout"
+    },
+    {
+      "type": "header",
+      "content": "Section styling"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "GP3 Product Preorder"
+    }
+  ]
+}
+{% endschema %}
