@@ -1,0 +1,283 @@
+{%- assign process_primary_label = section.settings.primary_label -%}
+{%- assign process_secondary_label = section.settings.secondary_label -%}
+{%- if process_primary_label == 'Start GP3' or process_primary_label == blank -%}{%- assign process_primary_label = 'Start GP3 - $379 / Month' -%}{%- endif -%}
+{%- if process_secondary_label == 'Explore ingredients' or process_secondary_label == blank -%}{%- assign process_secondary_label = 'Explore Ingredients' -%}{%- endif -%}
+
+<section id="gp3-process-{{ section.id }}" class="gp3-process">
+  <div class="gp3-process__inner">
+    <div class="gp3-process__content">
+      <p class="gp3-process__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2>{{ section.settings.heading_line_one }}<br>{{ section.settings.heading_line_two }}</h2>
+      <div class="gp3-process__body">{{ section.settings.body }}</div>
+      <div class="gp3-process__actions">
+        <a class="gp3-process__cta gp3-process__cta--primary" href="{{ section.settings.primary_link | default: '#' }}">{{ process_primary_label }}</a>
+        <a class="gp3-process__cta gp3-process__cta--secondary" href="{{ section.settings.secondary_link | default: '#' }}">{{ process_secondary_label }}</a>
+      </div>
+    </div>
+
+    <div class="gp3-process__steps">
+      {%- for block in section.blocks limit: 4 -%}
+        {%- case forloop.index -%}
+          {%- when 1 -%}
+            {%- assign step_heading = 'Open the right stick pack' -%}
+            {%- assign step_body = 'Choose the Morning, Afternoon or Evening stick pack.' -%}
+          {%- when 2 -%}
+            {%- assign step_heading = 'Pour into your drink' -%}
+            {%- assign step_body = 'Mix 1 stick pack with 8–12 oz of water.' -%}
+          {%- when 3 -%}
+            {%- assign step_heading = 'Mix until ready' -%}
+            {%- assign step_body = 'Shake or stir until fully dissolved.' -%}
+          {%- else -%}
+            {%- assign step_heading = 'Move on with your day' -%}
+            {%- assign step_body = 'Consume immediately and continue with your day.' -%}
+        {%- endcase -%}
+        {%- if block.settings.heading != blank and block.settings.heading != 'Open' and block.settings.heading != 'Pour' and block.settings.heading != 'Mix' and block.settings.heading != 'Go' and block.settings.heading != 'Open the right stick pack' -%}{%- assign step_heading = block.settings.heading -%}{%- endif -%}
+        {%- if block.settings.body != blank and block.settings.body != 'Open your daily stick pack.' and block.settings.body != 'Pour into 8–12 oz of water.' and block.settings.body != 'Mix until fully dissolved.' and block.settings.body != 'Make it part of your routine.' and block.settings.body != 'Choose the Morning, Afternoon or Evening stick pack.' -%}{%- assign step_body = block.settings.body -%}{%- endif -%}
+        <article class="gp3-process__step gp3-process__step--{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="gp3-process__step-media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 168 | image_tag: loading: 'lazy', widths: '84, 168', sizes: '84px', alt: block.settings.image.alt | escape }}
+            {%- else -%}
+              <span class="gp3-process__step-sprite" aria-hidden="true"></span>
+            {%- endif -%}
+          </div>
+          <div class="gp3-process__step-copy">
+            <h3>{{ step_heading }}</h3>
+            <p>{{ step_body }}</p>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  #gp3-process-{{ section.id }} {
+    background: var(--gp3-color-bg-secondary);
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__inner {
+    display: grid;
+    width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max));
+    min-height: 657px;
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 761px) minmax(0, 535px);
+    gap: 30px;
+    margin-inline: auto;
+    align-items: center;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__content {
+    width: 100%;
+    max-width: 761px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__eyebrow {
+    height: 26px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-top: 8px;
+    color: var(--gp3-color-text-accent);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 18px;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__content h2 {
+    width: 506px;
+    height: 167px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-top: 15px;
+    color: var(--gp3-color-text-primary);
+    font-size: 66px;
+    font-weight: 700;
+    line-height: 76px;
+    letter-spacing: 0;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__body {
+    width: 507px;
+    height: 74px;
+    box-sizing: border-box;
+    margin-top: 0;
+    padding-top: 18px;
+    color: var(--gp3-color-text-secondary);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__body p { margin: 0; }
+
+  #gp3-process-{{ section.id }} .gp3-process__actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__cta {
+    display: inline-flex;
+    min-height: 48px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 36px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__cta--primary {
+    border: 1px solid transparent;
+    background: var(--gp3-color-brand-pink);
+    color: var(--gp3-color-text-inverse);
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__cta--secondary {
+    border: 1px solid var(--gp3-color-brand-pink);
+    background: var(--gp3-color-bg-primary);
+    color: var(--gp3-color-brand-pink);
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__cta:focus-visible {
+    outline: 2px solid var(--gp3-color-border-focus);
+    outline-offset: 3px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__steps {
+    display: grid;
+    width: 100%;
+    height: 483px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid #ffb9df;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step:first-child { border-top: 0; }
+  #gp3-process-{{ section.id }} .gp3-process__step:last-child { border-bottom: 0; }
+  #gp3-process-{{ section.id }} .gp3-process__step--1 { height: 109px; padding-bottom: 24px; }
+  #gp3-process-{{ section.id }} .gp3-process__step--2,
+  #gp3-process-{{ section.id }} .gp3-process__step--3 { height: 133px; padding-block: 24px; }
+  #gp3-process-{{ section.id }} .gp3-process__step--4 { height: 108px; padding-top: 24px; }
+
+  #gp3-process-{{ section.id }} .gp3-process__step-media {
+    width: 84px;
+    height: 84px;
+    overflow: hidden;
+    border: 1px solid var(--gp3-color-brand-pink);
+    border-radius: 16px;
+    background: var(--gp3-color-bg-primary);
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step-sprite {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-image: url('{{ 'gp3-process-steps-figma.png' | asset_url }}');
+    background-repeat: no-repeat;
+    background-size: 376px 188px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step--1 .gp3-process__step-sprite { background-position: -7px 0; }
+  #gp3-process-{{ section.id }} .gp3-process__step--2 .gp3-process__step-sprite { background-position: -98px 0; }
+  #gp3-process-{{ section.id }} .gp3-process__step--3 .gp3-process__step-sprite { background-position: -189px 0; }
+  #gp3-process-{{ section.id }} .gp3-process__step--4 .gp3-process__step-sprite { background-position: -280px 0; }
+
+  #gp3-process-{{ section.id }} .gp3-process__step-copy h3 {
+    height: 35px;
+    margin: 0;
+    color: var(--gp3-color-text-primary);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 34.1px;
+    letter-spacing: -0.2578px;
+  }
+
+  #gp3-process-{{ section.id }} .gp3-process__step-copy p {
+    height: 27px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-top: 5px;
+    color: var(--gp3-color-text-primary);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 21.7px;
+    letter-spacing: -0.1504px;
+  }
+
+  @media screen and (max-width: 1199px) {
+    #gp3-process-{{ section.id }} .gp3-process__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 535px); }
+  }
+
+  @media screen and (max-width: 989px) {
+    #gp3-process-{{ section.id }} .gp3-process__inner { display: block; min-height: 0; padding: var(--gp3-space-section-desktop) 0; }
+    #gp3-process-{{ section.id }} .gp3-process__content { margin-bottom: 60px; }
+    #gp3-process-{{ section.id }} .gp3-process__steps { max-width: 535px; margin-inline: auto; }
+  }
+
+  @media screen and (max-width: 749px) {
+    #gp3-process-{{ section.id }} .gp3-process__inner { width: calc(100% - (2 * var(--gp3-gutter-mobile))); padding: var(--gp3-space-section-mobile) 0; }
+    #gp3-process-{{ section.id }} .gp3-process__content h2,
+    #gp3-process-{{ section.id }} .gp3-process__body { width: 100%; }
+    #gp3-process-{{ section.id }} .gp3-process__content h2 { font-size: 50px; line-height: 58px; }
+    #gp3-process-{{ section.id }} .gp3-process__actions { align-items: stretch; flex-direction: column; }
+    #gp3-process-{{ section.id }} .gp3-process__cta { width: 100%; }
+    #gp3-process-{{ section.id }} .gp3-process__steps { height: auto; }
+    #gp3-process-{{ section.id }} .gp3-process__step,
+    #gp3-process-{{ section.id }} .gp3-process__step--1,
+    #gp3-process-{{ section.id }} .gp3-process__step--2,
+    #gp3-process-{{ section.id }} .gp3-process__step--3,
+    #gp3-process-{{ section.id }} .gp3-process__step--4 { height: auto; min-height: 133px; padding-block: 24px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 Open Pour Mix Go",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Simple by design" },
+    { "type": "text", "id": "heading_line_one", "label": "Heading line one", "default": "Open. Pour." },
+    { "type": "text", "id": "heading_line_two", "label": "Heading line two", "default": "Mix. Go." },
+    { "type": "richtext", "id": "body", "label": "Body", "default": "<p>One simple ritual, repeated across the day. Mix each stick pack with 8–12 oz of water and consume once fully dissolved.</p>" },
+    { "type": "text", "id": "primary_label", "label": "Primary CTA", "default": "Start GP3 - $379 / Month" },
+    { "type": "url", "id": "primary_link", "label": "Primary link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary CTA", "default": "Explore Ingredients" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Open the right stick pack" },
+      { "type": "text", "id": "body", "label": "Body", "default": "Choose the Morning, Afternoon or Evening stick pack." },
+      { "type": "image_picker", "id": "image", "label": "Step image" }
+    ] }
+  ],
+  "presets": [
+    { "name": "GP3 Open Pour Mix Go", "blocks": [
+      { "type": "step", "settings": { "heading": "Open the right stick pack", "body": "Choose the Morning, Afternoon or Evening stick pack." } },
+      { "type": "step", "settings": { "heading": "Pour into your drink", "body": "Mix 1 stick pack with 8–12 oz of water." } },
+      { "type": "step", "settings": { "heading": "Mix until ready", "body": "Shake or stir until fully dissolved." } },
+      { "type": "step", "settings": { "heading": "Move on with your day", "body": "Consume immediately and continue with your day." } }
+    ] }
+  ]
+}
+{% endschema %}

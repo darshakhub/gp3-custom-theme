@@ -1,0 +1,243 @@
+{% comment %}
+  GP3 product hero. Uses Shopify product media, variants, price, and product form.
+{% endcomment %}
+{%- assign gp3_variant = product.selected_or_first_available_variant -%}
+<section id="gp3-product-hero-{{ section.id }}" class="gp3-pdp-hero">
+  <nav class="gp3-pdp-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ product.title | escape }}</span>
+  </nav>
+  <div class="gp3-container gp3-pdp-hero__inner">
+    <div class="gp3-pdp-gallery">
+      <div class="gp3-pdp-gallery__sticky">
+        <div class="gp3-pdp-gallery__thumbs" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t | escape }}">
+        {%- for media in product.media limit: 4 -%}
+          <button class="gp3-pdp-gallery__thumb{% if forloop.first %} is-active{% endif %}" type="button" data-gp3-gallery-thumb="{{ media.id }}" aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+            {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', widths: '90, 180', sizes: '90px', alt: media.alt | default: product.title | escape }}
+          </button>
+        {%- endfor -%}
+        </div>
+        <div class="gp3-pdp-gallery__main">
+        <div class="gp3-pdp-badges" aria-label="Product highlights">
+          {%- if product.tags.size > 0 -%}
+            {%- for tag in product.tags limit: 3 -%}
+              <span class="gp3-pdp-badge{% if forloop.first %} gp3-pdp-badge--blue{% else %} gp3-pdp-badge--gold{% endif %}">{{ tag | escape }}</span>
+            {%- endfor -%}
+          {%- else -%}
+            {%- if section.settings.show_limited_badge -%}<span class="gp3-pdp-badge gp3-pdp-badge--blue">{{ section.settings.limited_badge }}</span>{%- endif -%}
+            {%- if section.settings.show_top_rated_badge -%}<span class="gp3-pdp-badge gp3-pdp-badge--gold">{{ section.settings.top_rated_badge }}</span>{%- endif -%}
+          {%- endif -%}
+        </div>
+        <div class="gp3-pdp-gallery__track" data-gp3-gallery-track>
+          {%- for media in product.media limit: 4 -%}
+            {%- assign gp3_loading = 'lazy' -%}
+            {%- if forloop.first -%}{%- assign gp3_loading = 'eager' -%}{%- endif -%}
+            <button class="gp3-pdp-gallery__image" type="button" data-gp3-gallery-image="{{ media.id }}" data-gp3-lightbox-image="{{ media.preview_image | image_url: width: 2400 }}" aria-label="Open image {{ forloop.index }} in gallery">
+              {{ media.preview_image | image_url: width: 1200 | image_tag: loading: gp3_loading, widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 41vw, 100vw', alt: media.alt | default: product.title | escape }}
+            </button>
+          {%- else -%}
+            <div class="gp3-pdp-gallery__placeholder">{{ 'product-1' | placeholder_svg_tag }}</div>
+          {%- endfor -%}
+        </div>
+        </div>
+      </div>
+      <dialog class="gp3-pdp-lightbox" data-gp3-lightbox aria-label="Product image viewer">
+        <button class="gp3-pdp-lightbox__close" type="button" data-gp3-lightbox-close aria-label="Close image viewer">&times;</button>
+        <img data-gp3-lightbox-preview src="" width="2400" height="2400" alt="">
+      </dialog>
+    </div>
+
+    <div class="gp3-pdp-info">
+      <p class="gp3-pdp-eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="gp3-pdp-title">{% if section.settings.use_product_title %}{{ product.title | escape }}{% else %}{{ section.settings.title | escape }}{% endif %}</h1>
+      <div class="gp3-pdp-intro rte">
+        {%- assign gp3_intro_lines = section.settings.intro | newline_to_br | split: '<br />' -%}
+        {%- for gp3_intro_line in gp3_intro_lines -%}
+          <p>{{ gp3_intro_line }}</p>
+        {%- endfor -%}
+        {%- if section.settings.use_product_description and product.description != blank -%}{{ product.description }}{%- endif -%}
+      </div>
+
+      <div class="gp3-pdp-purchase">
+        <div class="gp3-pdp-purchase__heading">{{ section.settings.purchase_heading }}</div>
+        <div class="gp3-pdp-subscription-shell" aria-label="Subscription options">
+          {%- if product.selling_plan_groups != blank -%}
+            {%- for group in product.selling_plan_groups -%}
+              {%- for plan in group.selling_plans limit: 2 -%}
+                <div class="gp3-pdp-subscription-option">
+                  <div class="gp3-pdp-price-row"><span class="gp3-pdp-price">{{ plan.price | money }}</span><span class="gp3-pdp-price-note">{{ plan.name }}</span></div>
+                  <button class="gp3-pdp-cta" type="button" data-selling-plan-id="{{ plan.id }}">{{ section.settings.subscription_cta }}{% if plan.price %} - {{ plan.price | money }}{% endif %}</button>
+                </div>
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- else -%}
+            <div class="gp3-pdp-subscription-note">{{ section.settings.subscription_pending_text }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+        <div class="gp3-pdp-one-time">
+          <span class="gp3-pdp-one-time__radio" aria-hidden="true"></span>
+          <span>{{ section.settings.one_time_label }}</span>
+          <strong>{{ gp3_variant.price | money }}</strong>
+        </div>
+        <div class="gp3-pdp-savings"><span aria-hidden="true">✦</span>{{ section.settings.savings_text }}</div>
+        {%- assign gp3_form_id = 'gp3-product-form-' | append: section.id -%}
+        {%- form 'product', product, id: gp3_form_id, class: 'gp3-pdp-form' -%}
+          <input type="hidden" name="id" value="{{ gp3_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" name="add" class="gp3-pdp-cta gp3-pdp-cta--add"{% unless gp3_variant.available %} disabled{% endunless %}>
+            {%- if gp3_variant.available -%}{{ section.settings.add_to_cart_text }} · {{ gp3_variant.price | money }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+        {%- endform -%}
+
+      <div class="gp3-pdp-trust" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'trust' -%}<div class="gp3-pdp-trust__item" role="listitem" {{ block.shopify_attributes }}><span class="gp3-pdp-trust__icon" aria-hidden="true">✓</span><span>{{ block.settings.label }}</span></div>{%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="gp3-pdp-accordions" data-gp3-accordion-group>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'info' -%}
+            <details class="gp3-pdp-accordion" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading | escape }}<span aria-hidden="true">+</span></summary>
+              <div class="gp3-pdp-accordion__content">
+                <div class="gp3-pdp-accordion__content-inner rte">{{ block.settings.content }}</div>
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (() => {
+    const root = document.querySelector('#gp3-product-hero-{{ section.id }}');
+    if (!root || root.dataset.gp3Ready) return;
+    root.dataset.gp3Ready = 'true';
+    const track = root.querySelector('[data-gp3-gallery-track]');
+    const lightbox = root.querySelector('[data-gp3-lightbox]');
+    const lightboxImage = root.querySelector('[data-gp3-lightbox-preview]');
+    root.querySelectorAll('[data-gp3-gallery-thumb]').forEach((button) => button.addEventListener('click', () => {
+      const id = button.dataset.gp3GalleryThumb;
+      const image = root.querySelector(`[data-gp3-gallery-image="${id}"]`);
+      root.querySelectorAll('[data-gp3-gallery-thumb]').forEach((item) => { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); });
+      image?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    }));
+    root.querySelectorAll('[data-gp3-lightbox-image]').forEach((button) => button.addEventListener('click', () => {
+      lightboxImage.src = button.dataset.gp3LightboxImage;
+      lightboxImage.alt = button.querySelector('img')?.alt || '';
+      lightbox?.showModal();
+    }));
+    root.querySelector('[data-gp3-lightbox-close]')?.addEventListener('click', () => lightbox?.close());
+    lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+    track?.addEventListener('scroll', () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      root.querySelectorAll('[data-gp3-gallery-thumb]').forEach((item, itemIndex) => {
+        item.classList.toggle('is-active', itemIndex === index);
+        item.setAttribute('aria-pressed', itemIndex === index ? 'true' : 'false');
+      });
+    }, { passive: true });
+
+    const accordionGroup = root.querySelector('[data-gp3-accordion-group]');
+    if (accordionGroup) {
+      const items = [...accordionGroup.querySelectorAll('details')];
+      const setExpanded = (item, expanded) => {
+        const content = item.querySelector('.gp3-pdp-accordion__content');
+        item.open = expanded;
+        if (content) content.style.gridTemplateRows = expanded ? '1fr' : '0fr';
+      };
+
+      items.forEach((item) => {
+        const summary = item.querySelector('summary');
+        const content = item.querySelector('.gp3-pdp-accordion__content');
+        if (!summary || !content) return;
+        content.style.gridTemplateRows = item.open ? '1fr' : '0fr';
+        summary.addEventListener('click', (event) => {
+          event.preventDefault();
+          const willOpen = !item.open;
+          items.forEach((other) => {
+            if (other !== item) setExpanded(other, false);
+          });
+          setExpanded(item, willOpen);
+        });
+      });
+    }
+  })();
+</script>
+<style>
+  #gp3-product-hero-{{ section.id }} { --gp3-product-sticky-top: 1.6rem; background: var(--gp3-color-white); padding: 0 0 var(--gp3-space-section-desktop); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-breadcrumb { display: flex; gap: 0; align-items: center; width: 100%; box-sizing: border-box; padding: 1.2rem 3.2rem; color: var(--gp3-color-text-primary); font-size: 1.6rem; line-height: 2.4rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-breadcrumb span:first-of-type { padding: 0 .8rem; opacity: .5; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-breadcrumb a { color: inherit; text-decoration: none; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-breadcrumb a:hover { text-decoration: underline; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-hero__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; margin-top: 4.7rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery { align-self: stretch; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__sticky { align-self: start; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery { display: block; align-self: stretch; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__sticky { display: grid; grid-template-columns: 8.3rem minmax(0, 1fr); gap: 3rem; align-items: start; width: 100%; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumbs { display: grid; align-content: start; gap: 1.2rem; max-height: 48.3rem; overflow-y: auto; scrollbar-width: none; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumb { aspect-ratio: 1; padding: 0; border: .1rem solid transparent; border-radius: var(--gp3-radius-md); overflow: hidden; background: var(--gp3-color-bg-secondary); cursor: pointer; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumb.is-active { border-color: var(--gp3-color-focus); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumb img, #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__main { position: relative; width: 100%; height: 48.3rem; min-height: 0; border-radius: var(--gp3-radius-card); background: var(--gp3-color-bg-secondary); overflow: hidden; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__track { display: flex; width: 100%; height: 48.3rem; min-height: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__track::-webkit-scrollbar { display: none; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__track:active { cursor: grabbing; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__image { flex: 0 0 100%; width: 100%; height: 48.3rem; min-height: 0; padding: 0; border: 0; background: transparent; scroll-snap-align: start; cursor: zoom-in; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__image:focus-visible { outline: .2rem solid var(--gp3-color-focus); outline-offset: -.4rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-lightbox { width: min(90vw, 100rem); max-width: 100rem; padding: 3rem; border: 0; border-radius: var(--gp3-radius-card); background: var(--gp3-color-white); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-lightbox::backdrop { background: rgba(16, 16, 16, .78); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-lightbox img { display: block; width: 100%; max-height: 80vh; object-fit: contain; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-lightbox__close { position: absolute; top: .8rem; right: 1rem; width: 4rem; height: 4rem; border: 0; background: transparent; color: var(--gp3-color-text-primary); font-size: 3rem; line-height: 1; cursor: pointer; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-badges { position: absolute; z-index: 1; top: 1.2rem; left: 1.2rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-badge { display: inline-flex; min-height: 3.4rem; box-sizing: border-box; align-items: center; justify-content: center; padding: .4rem 1.4rem; border-radius: var(--gp3-radius-badge, 1.7rem); color: var(--gp3-color-text-primary); font-size: 1.6rem; line-height: 2.6rem; font-weight: 400; white-space: nowrap; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-badge--blue { background: #e5f2ff; } #gp3-product-hero-{{ section.id }} .gp3-pdp-badge--gold { background: var(--gp3-color-bg-promotional); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-eyebrow { margin: 0; color: var(--gp3-color-text-accent); font-size: 1.6rem; line-height: 1.8rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-title { margin: 1rem 0 0; color: var(--gp3-color-text-primary); font-size: 4.4rem; line-height: 5.4rem; font-weight: 700; letter-spacing: 0; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-intro { margin-top: 3rem; margin-bottom: 0; color: var(--gp3-color-text-primary); font-size: 1.6rem; line-height: 2.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-intro p { margin: 0 0 1.2rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-intro p:first-child, #gp3-product-hero-{{ section.id }} .gp3-pdp-intro p:nth-child(2) { font-size: 1.8rem; font-weight: 700; text-transform: uppercase; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase { border: .1rem solid var(--gp3-color-ui-black); border-radius: 3rem; overflow: hidden; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase__heading { height: 4rem; box-sizing: border-box; padding: .7rem 2rem; color: var(--gp3-color-text-inverse); background: var(--gp3-color-ui-black); font-size: 1.6rem; line-height: 2.6rem; font-weight: 700; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-subscription-shell { display: grid; gap: 2rem; padding: 2rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-subscription-option { display: grid; gap: 1.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-price { font-size: 2.2rem; line-height: 2.6rem; font-weight: 900; } #gp3-product-hero-{{ section.id }} .gp3-pdp-price-note { font-size: 1.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-cta { display: inline-flex; min-height: 4.8rem; width: auto; box-sizing: border-box; align-items: center; justify-content: center; border: 0; border-radius: var(--gp3-radius-pill); padding: .6rem 2rem; color: var(--gp3-color-white); background: var(--gp3-color-action-primary); font: inherit; font-size: 1.6rem; line-height: 3.6rem; font-weight: 800; cursor: pointer; text-align: center; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-cta:disabled { opacity: .5; cursor: not-allowed; } #gp3-product-hero-{{ section.id }} .gp3-pdp-cta--add { margin: 0; width: 100%; box-shadow: 0 .3rem 1.25rem rgba(236,12,126,.18); }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-one-time { display: flex; align-items: center; gap: 1rem; height: 6rem; box-sizing: border-box; margin-top: 1.2rem; padding: 1.5rem; border: .1rem solid var(--gp3-color-border-strong); border-radius: var(--gp3-radius-sm); color: var(--gp3-color-text-primary); font-size: 1.6rem; line-height: 2.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-one-time strong { margin-left: auto; } #gp3-product-hero-{{ section.id }} .gp3-pdp-one-time__radio { width: 2rem; height: 2rem; border: .2rem solid var(--gp3-color-ui-black); border-radius: 50%; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-savings { display: flex; min-height: 4.2rem; box-sizing: border-box; align-items: center; justify-content: center; gap: .6rem; margin-top: 2rem; padding: .8rem 1.5rem; border: 0; border-radius: var(--gp3-radius-sm); background: var(--gp3-color-bg-promotional); color: var(--gp3-color-text-primary); font-size: 1.6rem; line-height: 2.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-form { margin-top: 2rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-trust { display: grid; grid-template-columns: 15.9rem 18.7rem 17.5rem; gap: 6rem; margin-top: 6rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-trust__item { display: grid; justify-items: center; gap: 1.2rem; text-align: center; font-size: 1.6rem; line-height: 1.4rem; letter-spacing: 1.5px; } #gp3-product-hero-{{ section.id }} .gp3-pdp-trust__icon { display: grid; place-items: center; width: 4.6rem; height: 4.6rem; border-radius: 50%; background: var(--gp3-color-bg-secondary); color: var(--gp3-color-brand-pink); font-weight: 900; } #gp3-product-hero-{{ section.id }} .gp3-pdp-trust__icon img { display: block; width: 4.6rem; height: 4.6rem; object-fit: contain; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-accordions { margin-top: 3rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion { min-height: 6.6rem; box-sizing: border-box; border-top: .1rem solid var(--gp3-color-border-strong); } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion:last-child { border-bottom: .1rem solid var(--gp3-color-border-strong); } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion summary { display: flex; min-height: 6.6rem; box-sizing: border-box; align-items: center; justify-content: space-between; padding: 2rem 0; cursor: pointer; font-size: 1.6rem; line-height: 2.6rem; font-weight: 700; list-style: none; } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion summary::-webkit-details-marker { display: none; } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion__content { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .5s ease, opacity .5s ease; opacity: 0; } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion[open] .gp3-pdp-accordion__content { opacity: 1; } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion__content-inner { min-height: 0; overflow: hidden; padding: 0 0 2rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion summary:focus-visible { outline: .2rem solid var(--gp3-color-focus); outline-offset: .4rem; border-radius: .4rem; } 
+  @media (prefers-reduced-motion: reduce) { #gp3-product-hero-{{ section.id }} .gp3-pdp-accordion__content { transition: none; } }
+  @media screen and (min-width: 990px) { #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__sticky { position: sticky; top: var(--gp3-product-sticky-top); } }
+  @media screen and (max-width: 989px) { #gp3-product-hero-{{ section.id }} { padding: var(--gp3-space-section-mobile) 0; } #gp3-product-hero-{{ section.id }} .gp3-pdp-hero__inner { grid-template-columns: 1fr; gap: 4rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__sticky { position: static; } }
+  @media screen and (max-width: 749px) { #gp3-product-hero-{{ section.id }} .gp3-pdp-hero__inner { margin-top: 2.4rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__sticky { grid-template-columns: 1fr; } #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__thumbs { order: 2; grid-template-columns: repeat(4, 1fr); max-height: none; overflow-y: visible; } #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__main, #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__track, #gp3-product-hero-{{ section.id }} .gp3-pdp-gallery__image { height: 34rem; min-height: 0; } #gp3-product-hero-{{ section.id }} .gp3-pdp-title { font-size: 3.2rem; line-height: 4rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-trust { grid-template-columns: repeat(3, 1fr); gap: .4rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-trust__item { width: auto; font-size: 1.2rem; letter-spacing: .08em; } #gp3-product-hero-{{ section.id }} .gp3-pdp-cta { width: 100%; } }
+</style>
+{% schema %}
+{ "name": "GP3 Product Hero", "settings": [
+  { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Powered by GevRx™" },
+  { "type": "checkbox", "id": "use_product_title", "label": "Use Shopify product title", "default": true },
+  { "type": "text", "id": "title", "label": "Title override", "default": "GP3™ Complete Daily Nutraceutical System" },
+  { "type": "textarea", "id": "intro", "label": "Intro", "default": "A physician- and scientist-led daily nutraceutical system organized around three key moments of your day.\nMorning. Afternoon. Evening. One Gameplan.\nMorning supports energy and focus. Afternoon supports endurance and performance. Evening supports recovery and restoration." },
+  { "type": "checkbox", "id": "use_product_description", "label": "Append product description", "default": false },
+  { "type": "checkbox", "id": "show_limited_badge", "label": "Show limited badge", "default": true },
+  { "type": "text", "id": "limited_badge", "label": "Limited badge", "default": "Limited" },
+  { "type": "checkbox", "id": "show_top_rated_badge", "label": "Show top rated badge", "default": true },
+  { "type": "text", "id": "top_rated_badge", "label": "Top rated badge", "default": "Top rated" },
+  { "type": "text", "id": "purchase_heading", "label": "Purchase heading", "default": "Choose how you want to start" },
+  { "type": "text", "id": "subscription_cta", "label": "Subscription CTA", "default": "START MY GP3™ ROUTINE" },
+  { "type": "text", "id": "subscription_pending_text", "label": "Subscription pending text", "default": "Subscription options will appear when a selling plan is connected." },
+  { "type": "text", "id": "one_time_label", "label": "One-time label", "default": "One - Time Purchase" },
+  { "type": "text", "id": "savings_text", "label": "Savings text", "default": "Save up to 20% in value with subscription" },
+  { "type": "text", "id": "add_to_cart_text", "label": "Add to cart text", "default": "ADD TO CART" }
+], "blocks": [
+  { "type": "trust", "name": "Trust item", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Complete system" }] },
+  { "type": "info", "name": "Product information", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Description" }, { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add product information here.</p>" }] }
+], "presets": [{ "name": "GP3 Product Hero", "blocks": [{ "type": "trust", "settings": { "label": "Complete system" } }, { "type": "trust", "settings": { "label": "Easy management" } }, { "type": "trust", "settings": { "label": "Secure checkout" } }, { "type": "info", "settings": { "heading": "Description" } }, { "type": "info", "settings": { "heading": "How to Use" } }, { "type": "info", "settings": { "heading": "Ingredients" } }] }] }
+{% endschema %}

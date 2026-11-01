@@ -1,0 +1,167 @@
+/* GP3 global foundation layer. Keep commerce behavior in Dawn components. */
+body { font-family: var(--gp3-font-family); color: var(--gp3-color-text-primary); }
+html:has(.gp3-pdp-hero) { overflow-x: hidden; }
+body:has(.gp3-pdp-hero) { overflow-x: clip; }
+.gp3-container {
+  width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)) !important;
+  margin-inline: auto !important;
+}
+.page-width { max-width: var(--gp3-container-max); }
+.button, input[type='submit'] { font-family: var(--gp3-font-family); border-radius: var(--gp3-radius-pill); font-weight: 700; }
+/* Dawn draws its default button frame with pseudo-element box shadows. GP3
+   uses the actual rounded surface as the button boundary; keep focus-visible
+   feedback, but remove Dawn's square-looking border/shadow decoration in every
+   button state. */
+.button::before,
+.button::after,
+.shopify-challenge__button::before,
+.shopify-challenge__button::after,
+.customer button::before,
+.customer button::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.button:not(.button--secondary), input[type='submit'] { background: var(--gp3-color-action-primary); color: var(--gp3-color-white); }
+.button:not(.button--secondary):hover:not(:disabled), input[type='submit']:hover:not(:disabled) { background: var(--gp3-color-action-primary-hover); }
+.button:not(.button--secondary):active:not(:disabled), input[type='submit']:active:not(:disabled) { background: var(--gp3-color-action-primary-pressed); }
+.button--secondary { background: var(--gp3-color-white); color: var(--gp3-color-ui-black); border-color: var(--gp3-color-ui-black); }
+.button--secondary:hover:not(:disabled) { background: var(--gp3-color-action-secondary-hover); color: var(--gp3-color-ui-black); }
+.button:disabled, .button[aria-disabled='true'], input:disabled, select:disabled, textarea:disabled { opacity: 0.65; cursor: not-allowed; }
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 0.2rem solid var(--gp3-color-focus); outline-offset: 0.2rem; box-shadow: none; }
+.field__input, .select__select, input, select, textarea { border-radius: var(--gp3-radius-sm); border-color: var(--gp3-color-border-strong); color: var(--gp3-color-text-primary); background: var(--gp3-color-white); }
+.field__input::placeholder { color: var(--gp3-color-text-secondary); opacity: 1; }
+.field__input:focus, .select__select:focus, input:focus, select:focus, textarea:focus { border-color: var(--gp3-color-focus); box-shadow: var(--gp3-focus-ring); }
+.announcement-bar-section .utility-bar { min-height: 3.3rem; height: 3.3rem; border-bottom: 0; background: var(--gp3-color-announcement-background); color: var(--gp3-color-white); }
+.announcement-bar-section .announcement-bar { min-height: 3.3rem; background: transparent; color: var(--gp3-color-white); display: flex; align-items: center; justify-content: center; }
+.announcement-bar-section .announcement-bar__message { min-height: 0; margin: 0; padding: 0; color: var(--gp3-color-white) !important; font-family: var(--gp3-font-family); font-size: 1.6rem; font-weight: 800; line-height: 1.03125; letter-spacing: 0.88px; text-transform: uppercase; }
+.header-wrapper, .footer { border-color: var(--gp3-color-border-default); }
+.header__menu-item, .header__icon, .footer a { color: var(--gp3-color-text-primary); }
+.header__menu-item { text-transform: uppercase; letter-spacing: 0; font-size: 1.6rem; line-height: 1; }
+.header__inline-menu > .list-menu--inline { gap: var(--gp3-space-xl); }
+.header__inline-menu .header__menu-item { padding: 0; }
+.header__icons { gap: var(--gp3-space-md); }
+.header .header__icon { width: 4.8rem; min-width: 4.8rem; height: 4.8rem; border-radius: 50%; background: var(--gp3-color-control-background); }
+.header__icon .svg-wrapper { width: 2rem; height: 2rem; }
+.header .header__icon--cart .icon { width: 2rem; height: 2rem; }
+.header .header__icons > .header__search { display: none !important; }
+.header__icon--cart { order: 1; margin-right: 0; }
+.header__icon--account { order: 2; }
+.header__cta { order: 3; min-width: 0; padding-inline: 3rem; text-align: center; }
+.header__icons > header-drawer { order: 3; }
+.footer { background: var(--gp3-color-brand-black) !important; color: var(--gp3-color-white); }
+.footer a, .footer .footer-block__details-content, .footer .footer-block__brand-info { color: var(--gp3-color-white); }
+.footer .footer-block__heading { color: var(--gp3-color-brand-pink); }
+.header__heading-logo { width: min(100%, 25.4rem); height: auto; object-fit: contain; }
+.footer-block__image-wrapper img { width: 100%; height: auto; object-fit: contain; }
+
+/* GP3 PDP structural grid. These overrides keep PDP sections independent from
+   Dawn's merchant page-width setting while preserving Dawn globally. */
+[id^="gp3-product-hero-"] .gp3-pdp-hero__inner,
+[id^="gp3-ingredient-explorer-"] .gp3-ingredient-explorer__inner,
+[id^="gp3-box-"] .gp3-box__inner,
+[id^="gp3-benefits-row-"] .gp3-benefits-row__inner,
+[id^="gp3-testimonials-"] .gp3-testimonials__inner,
+[id^="gp3-faq-"] .gp3-faq__inner,
+[id^="gp3-process-"] .gp3-process__inner {
+  width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)) !important;
+  margin-inline: auto !important;
+}
+
+/*
+ * PDP viewport framing: the browser reserves the scrollbar inside the layout
+ * viewport, while the approved Figma frame is the full 1920px design surface.
+ * Frame only GP3 PDP roots to the viewport so contained children resolve to
+ * 1326px / 297px at the desktop reference width. Dawn's global sections stay
+ * on their native page-width system.
+ */
+body:has(.gp3-pdp-hero) .gp3-pdp-hero,
+body:has(.gp3-pdp-hero) .gp3-ingredient-explorer,
+body:has(.gp3-pdp-hero) .gp3-daily-rhythm,
+body:has(.gp3-pdp-hero) .gp3-media-text,
+body:has(.gp3-pdp-hero) .gp3-process,
+body:has(.gp3-pdp-hero) .gp3-box,
+body:has(.gp3-pdp-hero) .gp3-immediate,
+body:has(.gp3-pdp-hero) .gp3-testimonials,
+body:has(.gp3-pdp-hero) .gp3-benefits-row,
+body:has(.gp3-pdp-hero) .gp3-faq {
+  width: 100vw !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+}
+
+/* Daily Rhythm keeps its wider 1600px section frame, but the three-card row
+   follows the shared 1326px grid: (1326 - 30 - 30) / 3 = 422px. */
+[id^="gp3-daily-rhythm-"] .gp3-rhythm-grid {
+  width: min(100%, var(--gp3-container-max)) !important;
+  max-width: var(--gp3-container-max) !important;
+  margin-inline: auto !important;
+}
+
+@media screen and (min-width: 750px) {
+  :root { --gp3-page-gutter: var(--gp3-gutter-tablet); }
+  .gp3-container { --gp3-page-gutter: var(--gp3-gutter-tablet); }
+  .page-width { padding-inline: var(--gp3-gutter-tablet); }
+}
+
+@media screen and (min-width: 990px) {
+  .header { position: relative; display: block; height: 11.3rem; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .header__heading { position: static; width: 0; height: 0; margin: 0; }
+  .header__heading-link { position: absolute; top: 50%; left: 0.75rem; z-index: 1; margin: 0 !important; padding: 0; transform: translateY(-50%); }
+  .header__heading-logo-wrapper { width: 25.4rem; }
+  .header__heading-logo { display: block; width: 25.4rem; max-width: none; }
+  .header__inline-menu { position: absolute; top: 50%; left: 50%; margin: 0; transform: translate(-50%, -50%); }
+  .header__inline-menu > .list-menu--inline { display: flex; align-items: flex-start; gap: 2.4rem; }
+  .header__inline-menu .header__menu-item { font-size: 1.6rem; line-height: 1; }
+  .header__icons { position: absolute; top: 50%; right: 0; padding-right: 0; transform: translateY(-50%); }
+  .header__icons .desktop-localization-wrapper { display: none; }
+  .header__cta {
+    width: 18rem;
+    min-width: 18rem;
+    padding: 0;
+    border: 0;
+    justify-content: center;
+    font-size: 1.6rem;
+    line-height: 1.3125;
+    font-weight: 700;
+  }
+  .header__cta::before,
+  .header__cta::after,
+  .header__cta:hover::after {
+    box-shadow: none !important;
+  }
+  .header__cta:focus-visible {
+    outline: 0.2rem solid var(--gp3-color-focus) !important;
+    outline-offset: 0.2rem;
+    box-shadow: none !important;
+  }
+  .footer__blocks-wrapper { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3rem; }
+  .footer__blocks-wrapper .footer-block { width: auto; max-width: none; }
+}
+
+@media screen and (min-width: 1200px) {
+  :root { --gp3-page-gutter: 0px; }
+  .gp3-container { --gp3-page-gutter: 0px; }
+  .page-width { padding-inline: 0; }
+}
+
+@media screen and (max-width: 749px) {
+  .gp3-container { --gp3-page-gutter: var(--gp3-gutter-mobile); }
+  .header.page-width { padding-inline: 0.9rem; }
+  .header--mobile-left .header__heading-link { padding: 0; }
+  .header--mobile-left .header__heading-link { transform: none; }
+  .page-width { padding-inline: var(--gp3-gutter-mobile); }
+  .announcement-bar-section .utility-bar,
+  .announcement-bar-section .announcement-bar { min-height: 3rem; }
+  .announcement-bar-section .announcement-bar__message { font-size: 1.2rem; }
+  .header { padding-top: 1.1rem !important; padding-bottom: 1.1rem !important; }
+  .button--full-width, input[type='submit'] { width: 100%; }
+  .header__heading-logo { width: min(100%, 16.2rem); }
+  .header__icons { gap: 0.8rem; }
+  .header .header__icon { width: 3.8rem; min-width: 3.8rem; height: 3.8rem; }
+  .header__icon .svg-wrapper { width: 1.8rem; height: 1.8rem; }
+  .header .header__icon--cart .icon { width: 1.8rem; height: 1.8rem; }
+  .header .header__icons > header-drawer .header__icon { width: 3.6rem; min-width: 3.6rem; height: 3.6rem; }
+  .header__cta { display: none; }
+  .footer .footer-block__heading { color: var(--gp3-color-white); }
+  .footer-block__image-wrapper { max-width: min(100%, 24rem) !important; }
+}

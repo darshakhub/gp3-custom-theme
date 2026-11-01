@@ -21,7 +21,7 @@
         "min": 50,
         "max": 300,
         "step": 10,
-        "default": 100,
+        "default": 250,
         "unit": "px",
         "label": "t:settings_schema.logo.settings.logo_width.label"
       },
@@ -111,7 +111,7 @@
       {
         "type": "font_picker",
         "id": "type_header_font",
-        "default": "assistant_n4",
+        "default": "nunito_sans_n4",
         "label": "t:settings_schema.typography.settings.type_header_font.label"
       },
       {
@@ -131,7 +131,7 @@
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "default": "assistant_n4",
+        "default": "nunito_sans_n4",
         "label": "t:settings_schema.typography.settings.type_body_font.label"
       },
       {
@@ -1294,7 +1294,7 @@
         "min": 50,
         "max": 550,
         "step": 5,
-        "default": 100,
+        "default": 250,
         "unit": "px",
         "label": "t:settings_schema.brand_information.settings.brand_image_width.label"
       }
@@ -1450,6 +1450,28 @@
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
       }
+    ]
+  },
+  {
+    "name": "GP3 foundation",
+    "settings": [
+      { "type": "header", "content": "GP3 colors" },
+      { "type": "color", "id": "gp3_brand_black", "label": "Brand black", "default": "#101010" },
+      { "type": "color", "id": "gp3_brand_pink", "label": "Brand pink", "default": "#ED168C" },
+      { "type": "color", "id": "gp3_brand_gold", "label": "Brand gold", "default": "#C9A44C" },
+      { "type": "color", "id": "gp3_brand_morning", "label": "Morning", "default": "#F58220" },
+      { "type": "color", "id": "gp3_brand_afternoon", "label": "Afternoon", "default": "#1675D1" },
+      { "type": "color", "id": "gp3_brand_evening", "label": "Evening", "default": "#7434A4" },
+      { "type": "color", "id": "gp3_ui_black", "label": "UI black", "default": "#111111" },
+      { "type": "color", "id": "gp3_white", "label": "White", "default": "#FFFFFF" },
+      { "type": "color", "id": "gp3_gray_secondary", "label": "Secondary gray", "default": "#626262" },
+      { "type": "color", "id": "gp3_border_default", "label": "Default border", "default": "#EBEBEB" },
+      { "type": "color", "id": "gp3_border_strong", "label": "Strong border", "default": "#D9D9D5" },
+      { "type": "color", "id": "gp3_bg_secondary", "label": "Secondary background", "default": "#FBFAF8" },
+      { "type": "color", "id": "gp3_bg_promotional", "label": "Promotional background", "default": "#F6EECB" },
+      { "type": "color", "id": "gp3_status_error", "label": "Error", "default": "#C62828" },
+      { "type": "color", "id": "gp3_focus", "label": "Focus ring", "default": "#ED168C" },
+      { "type": "color", "id": "gp3_announcement_orange", "label": "Announcement orange", "default": "#F38120" }
     ]
   }
 ]

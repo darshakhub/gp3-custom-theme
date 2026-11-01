@@ -8,7 +8,9 @@
 <nav class="header__inline-menu">
   <ul class="list-menu list-menu--inline" role="list">
     {%- for link in section.settings.menu.links -%}
-      <li>
+      {%- assign link_title = link.title | downcase -%}
+      {%- unless link_title == 'home' -%}
+        <li>
         {%- if link.links != blank -%}
           <header-menu>
             <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
@@ -88,7 +90,8 @@
             </span>
           </a>
         {%- endif -%}
-      </li>
+        </li>
+      {%- endunless -%}
     {%- endfor -%}
   </ul>
 </nav>

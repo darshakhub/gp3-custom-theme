@@ -1,0 +1,137 @@
+<section id="gp3-ingredient-explorer-{{ section.id }}" class="gp3-ingredient-explorer">
+  <div class="gp3-ingredient-explorer__intro">
+    <p class="gp3-ingredient-explorer__eyebrow">{{ section.settings.intro_eyebrow }}</p>
+    <h2>{{ section.settings.intro_heading_line_one }}<br>{{ section.settings.intro_heading_line_two }}</h2>
+  </div>
+  <div class="gp3-ingredient-explorer__inner">
+    <div class="gp3-ingredient-explorer__families">
+      <div class="gp3-explorer-heading"><h2>{{ section.settings.family_heading }}</h2><span>{{ section.blocks.size }} {{ section.settings.family_count_label }}</span></div>
+      <div class="gp3-family-list" role="tablist" aria-label="{{ section.settings.family_heading | escape }}">
+        {%- for block in section.blocks -%}
+          <button class="gp3-family{% if forloop.first %} is-active{% endif %}" id="gp3-family-tab-{{ block.id }}" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="gp3-family-panel-{{ block.id }}" data-family-tab="{{ block.id }}" {{ block.shopify_attributes }}>
+            <span class="gp3-family__icon" aria-hidden="true">{%- if block.settings.icon_image != blank -%}{{ block.settings.icon_image | image_url: width: 96 | image_tag: loading: 'lazy', widths: '54, 96', alt: '' }}{%- else -%}<span class="gp3-media-placeholder">ICON</span>{%- endif -%}</span>
+            <span class="gp3-family__copy"><strong>{{ block.settings.family_name }}</strong><small>{{ block.settings.family_description }}</small><span class="gp3-chips">{%- assign chips = block.settings.ingredients | split: ',' -%}{%- for chip in chips limit: 4 -%}<em>{{ chip | strip }}</em>{%- endfor -%}{%- if chips.size > 4 -%}<em>+{{ chips.size | minus: 4 }} more</em>{%- endif -%}</span></span>
+            <span class="gp3-family__arrow" aria-hidden="true">›</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="gp3-ingredient-detail">
+      <div class="gp3-explorer-heading"><h2>{{ section.settings.detail_heading }}</h2><span class="gp3-family-count" id="gp3-family-count-{{ section.id }}">01 / {{ section.blocks.size | prepend: '0' }}</span></div>
+      {%- for block in section.blocks -%}
+        <div class="gp3-family-panel{% unless forloop.first %} is-hidden{% endunless %}" id="gp3-family-panel-{{ block.id }}" data-family-panel="{{ block.id }}" role="tabpanel" tabindex="0" aria-labelledby="gp3-family-tab-{{ block.id }}">
+          <div class="gp3-family-panel__hero"><p class="gp3-family-panel__label">{{ section.settings.framework_label }}</p><h3>{{ block.settings.family_name }}</h3><p class="gp3-family-panel__description">{{ block.settings.detail_description }}</p><div class="gp3-family-panel__art" aria-hidden="true">{%- if block.settings.detail_image != blank -%}{{ block.settings.detail_image | image_url: width: 544 | image_tag: loading: 'lazy', widths: '272, 544', alt: '' }}{%- else -%}<span class="gp3-media-placeholder">IMAGE</span>{%- endif -%}</div></div>
+          <div class="gp3-ingredient-table"><div class="gp3-ingredient-table__head"><strong>{{ section.settings.ingredient_column }}</strong><strong>{{ section.settings.benefit_column }}</strong></div>{%- assign names = block.settings.ingredients | split: ',' -%}{%- assign benefits = block.settings.benefits | split: '|' -%}{%- for name in names limit: 5 -%}<div class="gp3-ingredient-table__row"><strong>{{ name | strip }}</strong><span>{{ benefits[forloop.index0] | default: block.settings.default_benefit }}</span></div>{%- endfor -%}</div>
+          <div class="gp3-family-panel__footer"><p>{{ section.settings.disclaimer }}</p><a class="button" href="{{ block.settings.cta_link | default: '#' }}">{{ block.settings.cta_label }}</a></div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('.gp3-ingredient-explorer');
+    if (!root) return;
+    const tabs = [...root.querySelectorAll('[data-family-tab]')];
+    const panels = [...root.querySelectorAll('[data-family-panel]')];
+    const count = root.querySelector('.gp3-family-count');
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => {
+      tabs.forEach((item) => { const active = item === tab; item.classList.toggle('is-active', active); item.setAttribute('aria-selected', active ? 'true' : 'false'); });
+      panels.forEach((panel) => panel.classList.toggle('is-hidden', panel.dataset.familyPanel !== tab.dataset.familyTab));
+      if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(tabs.length).padStart(2, '0')}`;
+    }));
+  })();
+</script>
+
+<style>
+  #gp3-ingredient-explorer-{{ section.id }} { display: flex; flex-direction: column; align-items: center; gap: 60px; padding: var(--gp3-space-section-desktop) 0; background: var(--gp3-color-bg-secondary); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__intro { width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); text-align: center; white-space: nowrap; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__eyebrow { margin: 0 0 16px; color: var(--gp3-color-text-accent); font-size: 16px; font-weight: 900; line-height: 18px; letter-spacing: 1.44px; text-transform: uppercase; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__intro h2 { margin: 0; color: var(--gp3-color-text-primary); font-size: 44px; font-weight: 700; line-height: 54px; letter-spacing: 0; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__inner { width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); min-height: 890px; margin-inline: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__families, #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-detail { min-width: 0; padding: 30px; background: var(--gp3-color-bg-primary); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__families { border-radius: 30px 0 0 30px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-detail { border-left: 1px solid var(--gp3-color-border-default); border-radius: 0 30px 30px 0; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-explorer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+  #gp3-ingredient-explorer-{{ section.id }} h2 { margin: 0; color: var(--gp3-color-text-primary); font-size: 22px; font-weight: 700; line-height: 28px; letter-spacing: -0.32px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-explorer-heading > span { color: var(--gp3-color-text-secondary); font-size: 16px; line-height: 26px; letter-spacing: 1.1px; white-space: nowrap; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-count { padding: 4px 12px; border-radius: 22px; color: var(--gp3-color-text-accent); font-weight: 700; letter-spacing: 0; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-list { display: grid; gap: 10px; padding-top: 18px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family { display: grid; grid-template-columns: 54px minmax(0, 1fr) 34px; align-items: center; gap: 16px; width: 100%; min-height: 122px; padding: 16px; border: 1px solid var(--gp3-color-border-default); border-radius: 30px; background: var(--gp3-color-bg-primary); color: var(--gp3-color-text-primary); text-align: left; cursor: pointer; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family.is-active { border-color: var(--gp3-color-brand-pink); background: linear-gradient(143deg, var(--gp3-color-bg-primary) 68.6%, #fff3fa 92.3%); box-shadow: 0 5px 10px rgba(237, 22, 140, 0.07); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 13px; background: #fff0f7; overflow: hidden; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__icon img { display: block; width: auto; max-width: 27px; height: auto; max-height: 27px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__copy strong { font-size: 18px; font-weight: 700; line-height: 28px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__copy small { color: var(--gp3-color-text-secondary); font-size: 16px; line-height: 26px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 9px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-chips em { padding: 7px 8px; border-radius: 50px; background: #f3f1f0; color: var(--gp3-color-text-secondary); font-size: 14px; font-style: normal; line-height: 10.5px; white-space: nowrap; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family.is-active .gp3-chips em { background: #ffe6f3; color: var(--gp3-color-text-accent); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family__arrow { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #626262; color: var(--gp3-color-white); font-size: 22px; line-height: 1; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family.is-active .gp3-family__arrow { background: var(--gp3-color-brand-pink); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel { display: flex; min-height: 768px; flex-direction: column; padding-top: 22px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel.is-hidden { display: none; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__hero { position: relative; min-height: 204px; padding: 30px; border-radius: 30px; background: var(--gp3-color-ui-black); color: var(--gp3-color-text-inverse); overflow: hidden; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__label { position: relative; z-index: 1; margin: 0; color: var(--gp3-color-text-accent); font-size: 16px; font-weight: 900; line-height: 18px; letter-spacing: 2px; text-transform: uppercase; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel h3 { position: relative; z-index: 1; max-width: 350px; margin: 24px 0 0; color: var(--gp3-color-text-inverse); font-size: 44px; font-weight: 700; line-height: 37.8px; letter-spacing: -1.505px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__description { position: relative; z-index: 1; max-width: 466px; margin: 10px 0 0; color: #d5cdd1; font-size: 16px; line-height: 26px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__art { position: absolute; top: -63px; right: -3px; display: grid; place-items: center; width: 192px; height: 192px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; background: radial-gradient(circle, rgba(237, 22, 140, 0.2), transparent 68%); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__art::before { position: absolute; width: 272px; height: 272px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; content: ''; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__art img { position: relative; z-index: 1; display: block; max-width: 120px; max-height: 120px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-media-placeholder { color: currentColor; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__art .gp3-media-placeholder { color: rgba(255, 255, 255, 0.7); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table { margin-top: 50px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__head, #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__row { display: grid; grid-template-columns: 203px minmax(0, 1fr); gap: 15px; padding: 16px 12px; border-bottom: 1px solid var(--gp3-color-border-default); }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__head { padding-top: 0; padding-bottom: 13px; border-bottom-color: #e7dfe4; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__head strong { color: var(--gp3-color-text-accent); font-size: 14px; font-weight: 900; line-height: 18px; letter-spacing: 1.2px; text-transform: uppercase; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__row strong { color: var(--gp3-color-text-primary); font-size: 16px; font-weight: 700; line-height: 18.9px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__row span, #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer p { color: var(--gp3-color-text-secondary); font-size: 16px; line-height: 24px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 21px; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer p { margin: 0; }
+  #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer .button { flex: 0 0 auto; min-height: 48px; white-space: nowrap; }
+  @media screen and (max-width: 989px) { #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__inner { grid-template-columns: 1fr; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-detail { border-top: 1px solid var(--gp3-color-border-default); border-left: 0; border-radius: 0 0 30px 30px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__families { border-radius: 30px 30px 0 0; } }
+  @media screen and (max-width: 749px) { #gp3-ingredient-explorer-{{ section.id }} { gap: 40px; padding: var(--gp3-space-section-mobile) 0; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__intro { width: calc(100% - (2 * var(--gp3-gutter-mobile))); white-space: normal; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__intro h2 { font-size: 36px; line-height: 44px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__inner { width: calc(100% - (2 * var(--gp3-gutter-mobile))); } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-explorer__families, #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-detail { padding: 20px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__hero { padding: 24px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel h3 { font-size: 36px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__head, #gp3-ingredient-explorer-{{ section.id }} .gp3-ingredient-table__row { grid-template-columns: 1fr; gap: 4px; } #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer { align-items: stretch; flex-direction: column; } #gp3-ingredient-explorer-{{ section.id }} .gp3-family-panel__footer .button { width: 100%; } }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 Ingredient Explorer",
+  "settings": [
+    { "type": "text", "id": "intro_eyebrow", "label": "Intro eyebrow", "default": "Multi-pathway formulation" },
+    { "type": "text", "id": "intro_heading_line_one", "label": "Intro heading line one", "default": "Know what’s inside." },
+    { "type": "text", "id": "intro_heading_line_two", "label": "Intro heading line two", "default": "Understand why." },
+    { "type": "text", "id": "family_heading", "label": "Family heading", "default": "Explore by function" },
+    { "type": "text", "id": "family_count_label", "label": "Family count label", "default": "Ingredient families" },
+    { "type": "text", "id": "detail_heading", "label": "Detail heading", "default": "Inside this system" },
+    { "type": "text", "id": "framework_label", "label": "Framework label", "default": "GP3 Formulation Framework" },
+    { "type": "text", "id": "ingredient_column", "label": "Ingredient column", "default": "Ingredient" },
+    { "type": "text", "id": "benefit_column", "label": "Benefit column", "default": "Key benefits / role" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "Educational summaries only. Exact formula contents and quantities must match approved Supplement Facts." }
+  ],
+  "blocks": [
+    { "type": "family", "name": "Ingredient family", "settings": [
+      { "type": "image_picker", "id": "icon_image", "label": "Family icon" },
+      { "type": "image_picker", "id": "detail_image", "label": "Detail artwork" },
+      { "type": "text", "id": "family_name", "label": "Family name", "default": "Cellular Renewal" },
+      { "type": "text", "id": "family_description", "label": "Family description", "default": "Autophagy · Senolytics · Mitochondria" },
+      { "type": "text", "id": "ingredients", "label": "Ingredients, comma separated", "default": "Spermidine Extract 10:1, Fisetin 50%, Quercetin, Urolithin A 10%, Ca-AKG" },
+      { "type": "textarea", "id": "benefits", "label": "Benefits, pipe separated", "default": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research." },
+      { "type": "textarea", "id": "detail_description", "label": "Detail description", "default": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways." },
+      { "type": "text", "id": "default_benefit", "label": "Fallback benefit", "default": "Research-led support within the GP3 framework." },
+      { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Explore all ingredients" },
+      { "type": "url", "id": "cta_link", "label": "CTA link" }
+    ] }
+  ],
+  "presets": [
+    { "name": "GP3 Ingredient Explorer", "blocks": [
+      { "type": "family", "settings": { "family_name": "Cellular Renewal" } },
+      { "type": "family", "settings": { "family_name": "Polyphenols & Sirtuin Activators", "family_description": "Polyphenol-rich compounds", "ingredients": "Resveratrol, Pterostilbene, EGCG (Green Tea 45%)" } },
+      { "type": "family", "settings": { "family_name": "Antioxidant, Detox & Anti-Inflammatory", "family_description": "Antioxidant defense · Cellular protection", "ingredients": "Turmeric / Curcumin, Piperine 95%, Glutathione" } },
+      { "type": "family", "settings": { "family_name": "Metabolic Health", "family_description": "Healthy metabolism", "ingredients": "Berberine, EGCG, Alpha Lipoic Acid" } },
+      { "type": "family", "settings": { "family_name": "Stress Response", "family_description": "Calm and resilience", "ingredients": "Ashwagandha, Magnesium, L-Theanine" } },
+      { "type": "family", "settings": { "family_name": "Joints, Skin & Gut", "family_description": "Structural support", "ingredients": "Collagen, Hyaluronic Acid, CoQ10" } }
+    ] }
+  ]
+}
+{% endschema %}

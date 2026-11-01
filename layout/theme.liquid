@@ -276,9 +276,56 @@
           font-size: 1.6rem;
         }
       }
+
+      :root {
+        --gp3-color-brand-black: {{ settings.gp3_brand_black | default: '#101010' }};
+        --gp3-color-brand-pink: {{ settings.gp3_brand_pink | default: '#ED168C' }};
+        --gp3-color-brand-gold: {{ settings.gp3_brand_gold | default: '#C9A44C' }};
+        --gp3-color-brand-morning: {{ settings.gp3_brand_morning | default: '#F58220' }};
+        --gp3-color-brand-afternoon: {{ settings.gp3_brand_afternoon | default: '#1675D1' }};
+        --gp3-color-brand-evening: {{ settings.gp3_brand_evening | default: '#7434A4' }};
+        --gp3-color-ui-black: {{ settings.gp3_ui_black | default: '#111111' }};
+        --gp3-color-white: {{ settings.gp3_white | default: '#FFFFFF' }};
+        --gp3-color-text-secondary: {{ settings.gp3_gray_secondary | default: '#626262' }};
+        --gp3-color-border-default: {{ settings.gp3_border_default | default: '#EBEBEB' }};
+        --gp3-color-border-strong: {{ settings.gp3_border_strong | default: '#D9D9D5' }};
+        --gp3-color-bg-secondary: {{ settings.gp3_bg_secondary | default: '#FBFAF8' }};
+        --gp3-color-bg-promotional: {{ settings.gp3_bg_promotional | default: '#F6EECB' }};
+        --gp3-color-control-background: #E7E7E7;
+        --gp3-color-status-error: {{ settings.gp3_status_error | default: '#C62828' }};
+        --gp3-color-focus: {{ settings.gp3_focus | default: '#ED168C' }};
+        --gp3-color-announcement-background: {{ settings.gp3_announcement_orange | default: '#F38120' }};
+        --gp3-color-text-primary: var(--gp3-color-ui-black);
+        --gp3-color-text-inverse: var(--gp3-color-white);
+        --gp3-color-action-primary: var(--gp3-color-brand-pink);
+        --gp3-color-action-primary-hover: #D5137E;
+        --gp3-color-action-primary-pressed: #BD126B;
+        --gp3-color-action-disabled: var(--gp3-color-border-default);
+        --gp3-color-action-secondary-hover: #F3F1F0;
+        --gp3-font-family: "Nunito Sans", var(--font-body-family), sans-serif;
+        --gp3-container-max: 132.6rem;
+        --gp3-page-gutter: var(--gp3-gutter-mobile);
+        --gp3-gutter-mobile: 2rem;
+        --gp3-gutter-tablet: 2.4rem;
+        --gp3-space-2xs: 0.4rem;
+        --gp3-space-xs: 0.8rem;
+        --gp3-space-sm: 1.2rem;
+        --gp3-space-md: 1.6rem;
+        --gp3-space-lg: 2rem;
+        --gp3-space-xl: 2.4rem;
+        --gp3-space-2xl: 4rem;
+        --gp3-space-section-mobile: 5.2rem;
+        --gp3-space-section-desktop: 9.5rem;
+        --gp3-radius-sm: 1.2rem;
+        --gp3-radius-md: 1.8rem;
+        --gp3-radius-card: 3rem;
+        --gp3-radius-pill: 999rem;
+        --gp3-focus-ring: 0 0 0 0.3rem var(--gp3-color-focus);
+      }
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'gp3-foundation.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}

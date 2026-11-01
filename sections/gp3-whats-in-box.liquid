@@ -1,0 +1,193 @@
+{% assign box_eyebrow = section.settings.eyebrow %}
+{% if box_eyebrow == blank or box_eyebrow == 'Everything included' %}
+  {% assign box_eyebrow = 'LOrem ipsum' %}
+{% endif %}
+
+<section id="gp3-box-{{ section.id }}" class="gp3-box">
+  <div class="gp3-box__inner">
+    <div class="gp3-box__frame">
+      <div class="gp3-box__heading">
+        <p class="gp3-box__eyebrow">{{ box_eyebrow }}</p>
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+
+      <div class="gp3-box__main">
+        <div class="gp3-box__visual">
+          <div class="gp3-box__main-product">
+            <img class="gp3-box__main-orbit" src="{{ 'gp3-box-ellipse-main.svg' | asset_url }}" alt="" aria-hidden="true" width="411" height="411">
+            {% if section.settings.image != blank %}
+              {{ section.settings.image | image_url: width: 854 | image_tag: class: 'gp3-box__main-art', loading: 'lazy', widths: '427, 854', sizes: '427px', alt: section.settings.image.alt | escape }}
+            {% else %}
+              <img class="gp3-box__main-art" src="{{ 'gp3-box-product-main.png' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy" width="427" height="427">
+            {% endif %}
+          </div>
+        </div>
+
+        {% for block in section.blocks limit: 6 %}
+          {% assign box_index = forloop.index %}
+          {% case box_index %}
+            {% when 1 %}
+              {% assign box_heading = 'Morning Energy & Focus' %}
+              {% assign box_body = 'One daily stick pack designed for the beginning of your day.' %}
+              {% assign box_image = 'gp3-box-product-morning.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-primary.svg' %}
+            {% when 2 %}
+              {% assign box_heading = 'Premium presentation box' %}
+              {% assign box_body = 'Show if included in the final commercial package.' %}
+              {% assign box_image = 'gp3-box-product-afternoon.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-secondary.svg' %}
+            {% when 3 %}
+              {% assign box_heading = 'Afternoon Endurance & Performance' %}
+              {% assign box_body = 'One daily stick pack designed around mid-day activity and sustained performance.' %}
+              {% assign box_image = 'gp3-box-product-shaker.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-primary.svg' %}
+            {% when 4 %}
+              {% assign box_heading = 'Shaker / accessories' %}
+              {% assign box_body = 'Only show as included if confirmed by the client for the specific offer.' %}
+              {% assign box_image = 'gp3-box-product-evening.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-secondary.svg' %}
+            {% when 5 %}
+              {% assign box_heading = 'Evening Recovery & Restore' %}
+              {% assign box_body = 'One daily stick pack designed around evening recovery and restoration.' %}
+              {% assign box_image = 'gp3-box-product-accessories.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-primary.svg' %}
+            {% when 6 %}
+              {% assign box_heading = 'Formulas included' %}
+              {% assign box_body = 'It has a relaxing, calming, and stress-relieving effect.' %}
+              {% assign box_image = 'gp3-box-product-formulas.png' %}
+              {% assign box_orbit = 'gp3-box-ellipse-secondary.svg' %}
+          {% endcase %}
+          {% if block.settings.heading != blank and block.settings.heading != 'A complete daily system' and block.settings.heading != 'Morning stick packs' and block.settings.heading != 'Afternoon stick packs' and block.settings.heading != 'Evening stick packs' %}
+            {% assign box_heading = block.settings.heading %}
+          {% endif %}
+          {% if block.settings.body != blank and block.settings.body != '<p>Everything organized for your routine.</p>' and block.settings.body != '<p>Support energy and focus.</p>' and block.settings.body != '<p>Support endurance and performance.</p>' and block.settings.body != '<p>Support recovery and restoration.</p>' %}
+            {% assign box_body = block.settings.body | strip_html %}
+          {% endif %}
+          <article class="gp3-box__item gp3-box__item--{{ box_index }}" {{ block.shopify_attributes }}>
+            <div class="gp3-box__item-image">
+              <img class="gp3-box__item-orbit" src="{{ box_orbit | asset_url }}" alt="" aria-hidden="true" width="70" height="70">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 146 | image_tag: class: 'gp3-box__item-art', loading: 'lazy', widths: '73, 146', sizes: '73px', alt: block.settings.image.alt | escape }}
+              {% else %}
+                <img class="gp3-box__item-art" src="{{ box_image | asset_url }}" alt="" loading="lazy" width="73" height="73">
+              {% endif %}
+            </div>
+            <div class="gp3-box__item-copy">
+              <h3>{{ box_heading }}</h3>
+              <p>{{ box_body }}</p>
+            </div>
+          </article>
+        {% endfor %}
+
+        {% if section.blocks.size < 6 %}
+          {% for extra_index in (4..6) %}
+            {% if section.blocks.size < extra_index %}
+              {% case extra_index %}
+                {% when 4 %}
+                  {% assign box_heading = 'Shaker / accessories' %}
+                  {% assign box_body = 'Only show as included if confirmed by the client for the specific offer.' %}
+                  {% assign box_image = 'gp3-box-product-evening.png' %}
+                  {% assign box_orbit = 'gp3-box-ellipse-secondary.svg' %}
+                {% when 5 %}
+                  {% assign box_heading = 'Evening Recovery & Restore' %}
+                  {% assign box_body = 'One daily stick pack designed around evening recovery and restoration.' %}
+                  {% assign box_image = 'gp3-box-product-accessories.png' %}
+                  {% assign box_orbit = 'gp3-box-ellipse-primary.svg' %}
+                {% when 6 %}
+                  {% assign box_heading = 'Formulas included' %}
+                  {% assign box_body = 'It has a relaxing, calming, and stress-relieving effect.' %}
+                  {% assign box_image = 'gp3-box-product-formulas.png' %}
+                  {% assign box_orbit = 'gp3-box-ellipse-secondary.svg' %}
+              {% endcase %}
+              <article class="gp3-box__item gp3-box__item--{{ extra_index }}">
+                <div class="gp3-box__item-image">
+                  <img class="gp3-box__item-orbit" src="{{ box_orbit | asset_url }}" alt="" aria-hidden="true" width="70" height="70">
+                  <img class="gp3-box__item-art" src="{{ box_image | asset_url }}" alt="" loading="lazy" width="73" height="73">
+                </div>
+                <div class="gp3-box__item-copy">
+                  <h3>{{ box_heading }}</h3>
+                  <p>{{ box_body }}</p>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #gp3-box-{{ section.id }} { background: var(--gp3-color-bg-primary); }
+  #gp3-box-{{ section.id }} .gp3-box__inner { width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); margin-inline: auto; }
+  #gp3-box-{{ section.id }} .gp3-box__frame { width: min(1600px, calc(100vw - 64px)); box-sizing: border-box; margin-inline: 50%; padding: 95px 32px; transform: translateX(-50%); }
+  #gp3-box-{{ section.id }} .gp3-box__heading { display: flex; width: 100%; height: 120px; box-sizing: border-box; flex-direction: column; align-items: center; gap: 16px; padding: 8px 32px 24px; text-align: center; }
+  #gp3-box-{{ section.id }} .gp3-box__eyebrow { height: 18px; margin: 0; color: var(--gp3-color-text-accent); font-size: 16px; font-weight: 900; line-height: 18px; letter-spacing: 1.44px; text-transform: uppercase; }
+  #gp3-box-{{ section.id }} .gp3-box__heading h2 { height: 54px; margin: 0; color: var(--gp3-color-text-primary); font-size: 44px; font-weight: 700; line-height: 54px; }
+  #gp3-box-{{ section.id }} .gp3-box__main { position: relative; width: 100%; height: 631px; }
+  #gp3-box-{{ section.id }} .gp3-box__visual { position: absolute; top: 8px; left: 50%; width: 472px; height: 615px; overflow: hidden; transform: translateX(-50%); }
+  #gp3-box-{{ section.id }} .gp3-box__main-product { position: absolute; top: 106px; left: 33px; width: 411px; height: 411px; }
+  #gp3-box-{{ section.id }} .gp3-box__main-orbit, #gp3-box-{{ section.id }} .gp3-box__main-art { position: absolute; display: block; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #gp3-box-{{ section.id }} .gp3-box__main-art { top: 50%; left: 50%; width: 427px; height: 427px; transform: translate(-50%, -50%); }
+  #gp3-box-{{ section.id }} .gp3-box__item { position: absolute; display: flex; width: 326px; height: 170px; box-sizing: border-box; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  #gp3-box-{{ section.id }} .gp3-box__item--1 { top: 19.875px; left: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item--2 { top: 19.828px; right: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item--3 { top: 242.875px; left: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item--4 { top: 242.75px; right: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item--5 { top: 465.875px; left: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item--6 { top: 465.922px; right: 105.195px; }
+  #gp3-box-{{ section.id }} .gp3-box__item-image { position: relative; width: 70px; height: 70px; flex: 0 0 70px; overflow: hidden; border-radius: var(--gp3-radius-circle); }
+  #gp3-box-{{ section.id }} .gp3-box__item-orbit, #gp3-box-{{ section.id }} .gp3-box__item-art { position: absolute; display: block; top: 50%; left: 50%; width: 70px; height: 70px; object-fit: contain; transform: translate(-50%, -50%); }
+  #gp3-box-{{ section.id }} .gp3-box__item-art { width: 73px; height: 73px; }
+  #gp3-box-{{ section.id }} .gp3-box__item-copy { width: 326px; height: 90px; }
+  #gp3-box-{{ section.id }} .gp3-box__item-copy h3 { height: 38px; box-sizing: border-box; margin: 0; padding-top: 6px; color: var(--gp3-color-text-primary); font-size: 22px; font-weight: 700; line-height: 32px; letter-spacing: -0.6px; white-space: nowrap; }
+  #gp3-box-{{ section.id }} .gp3-box__item-copy p { width: 326px; height: 52px; margin: 0; color: var(--gp3-color-text-primary); font-size: 16px; font-weight: 400; line-height: 26px; }
+  @media screen and (max-width: 1199px) {
+    #gp3-box-{{ section.id }} .gp3-box__frame { width: 100%; margin-inline: 0; padding: var(--gp3-space-section-desktop) 0; transform: none; }
+    #gp3-box-{{ section.id }} .gp3-box__main { height: auto; display: flex; flex-direction: column; gap: 48px; }
+    #gp3-box-{{ section.id }} .gp3-box__visual { position: relative; top: auto; left: auto; width: min(100%, 472px); margin-inline: auto; transform: none; }
+    #gp3-box-{{ section.id }} .gp3-box__item { position: relative; inset: auto !important; margin-inline: auto; }
+  }
+  @media screen and (max-width: 749px) {
+    #gp3-box-{{ section.id }} .gp3-box__inner { width: calc(100% - (2 * var(--gp3-gutter-mobile))); }
+    #gp3-box-{{ section.id }} .gp3-box__frame { padding-block: var(--gp3-space-section-mobile); }
+    #gp3-box-{{ section.id }} .gp3-box__heading { height: auto; min-height: 120px; padding-inline: 0; }
+    #gp3-box-{{ section.id }} .gp3-box__heading h2 { font-size: 36px; line-height: 44px; }
+    #gp3-box-{{ section.id }} .gp3-box__visual { height: min(615px, 100vw); }
+    #gp3-box-{{ section.id }} .gp3-box__main-product { top: 50%; left: 50%; width: min(411px, 100%); height: min(411px, 100%); transform: translate(-50%, -50%); }
+    #gp3-box-{{ section.id }} .gp3-box__main-art { width: 100%; height: 100%; }
+    #gp3-box-{{ section.id }} .gp3-box__item { width: 100%; max-width: 326px; }
+    #gp3-box-{{ section.id }} .gp3-box__item-copy, #gp3-box-{{ section.id }} .gp3-box__item-copy p { width: 100%; }
+    #gp3-box-{{ section.id }} .gp3-box__item-copy h3 { white-space: normal; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 What's in the Box",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Main product image" },
+    { "type": "text", "id": "fallback_asset", "label": "Fallback asset filename", "default": "gp3-box-product-main.png" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LOrem ipsum" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What’s in the Box" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Included item", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Item image" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    { "name": "GP3 What's in the Box", "blocks": [
+      { "type": "item", "settings": { "heading": "Morning Energy & Focus", "body": "One daily stick pack designed for the beginning of your day." } },
+      { "type": "item", "settings": { "heading": "Premium presentation box", "body": "Show if included in the final commercial package." } },
+      { "type": "item", "settings": { "heading": "Afternoon Endurance & Performance", "body": "One daily stick pack designed around mid-day activity and sustained performance." } },
+      { "type": "item", "settings": { "heading": "Shaker / accessories", "body": "Only show as included if confirmed by the client for the specific offer." } },
+      { "type": "item", "settings": { "heading": "Evening Recovery & Restore", "body": "One daily stick pack designed around evening recovery and restoration." } },
+      { "type": "item", "settings": { "heading": "Formulas included", "body": "It has a relaxing, calming, and stress-relieving effect." } }
+    ] }
+  ]
+}
+{% endschema %}

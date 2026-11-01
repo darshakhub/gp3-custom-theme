@@ -1,0 +1,214 @@
+<section id="gp3-benefits-row-{{ section.id }}" class="gp3-benefits-row">
+  <div class="gp3-benefits-row__inner gp3-container">
+    {% for block in section.blocks %}
+      <article class="gp3-benefits-row__card" {{ block.shopify_attributes }}>
+        <div class="gp3-benefits-row__icon" aria-hidden="true">
+          {% if block.settings.icon_asset != blank %}
+            <img
+              src="{{ block.settings.icon_asset | asset_url }}"
+              alt=""
+              width="50"
+              height="50"
+              loading="lazy"
+            >
+          {% else %}
+            <span>{{ forloop.index }}</span>
+          {% endif %}
+        </div>
+
+        <div class="gp3-benefits-row__info">
+          {% if block.settings.heading != blank %}
+            <h3>{{ block.settings.heading | escape }}</h3>
+          {% endif %}
+
+          {% if block.settings.body != blank %}
+            <div class="gp3-benefits-row__body rte">
+              {{ block.settings.body }}
+            </div>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #gp3-benefits-row-{{ section.id }} {
+    background: var(--gp3-color-bg-primary, var(--gp3-color-white));
+    padding: var(--gp3-space-section-desktop) 0;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__inner {
+    display: grid;
+    grid-template-columns: 293px 266px 274px 269px;
+    gap: 75px;
+    align-items: start;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--gp3-space-lg, 2rem);
+    min-width: 0;
+    text-align: center;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__icon {
+    display: flex;
+    width: 52px;
+    height: 50px;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 50px;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__icon img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__icon span {
+    color: var(--gp3-color-brand-pink);
+    font-size: 2rem;
+    font-weight: 900;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__info {
+    display: flex;
+    min-height: 90px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  #gp3-benefits-row-{{ section.id }} h3 {
+    width: 100%;
+    margin: 0;
+    color: var(--gp3-color-text-primary);
+    font-family: var(--gp3-font-family);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.4545;
+    letter-spacing: -0.06rem;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__body {
+    width: 100%;
+    margin: 0;
+    color: var(--gp3-color-text-primary);
+    font-family: var(--gp3-font-family);
+    font-size: 1.6rem;
+    font-weight: 400;
+    line-height: 1.625;
+  }
+
+  #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__body p {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 1399px) and (min-width: 990px) {
+    #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__inner {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4rem;
+    }
+  }
+
+  @media screen and (max-width: 989px) and (min-width: 750px) {
+    #gp3-benefits-row-{{ section.id }} {
+      padding: var(--gp3-space-section-desktop) 0;
+    }
+
+    #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5rem 3rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #gp3-benefits-row-{{ section.id }} {
+      padding: var(--gp3-space-section-mobile) 0;
+    }
+
+    #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__inner {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+    }
+
+    #gp3-benefits-row-{{ section.id }} .gp3-benefits-row__card {
+      gap: 1.6rem;
+    }
+
+    #gp3-benefits-row-{{ section.id }} h3 {
+      font-size: 2rem;
+      line-height: 1.5;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 Benefits Row",
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_asset",
+          "label": "Icon asset filename",
+          "default": "gp3-icon-energy.svg"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Energy + Focus"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body",
+          "default": "<p>A morning formulation built around the beginning of your day.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GP3 Benefits Row",
+      "blocks": [
+        { "type": "benefit" },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon_asset": "gp3-icon-endurance.svg",
+            "heading": "Endurance + Performance",
+            "body": "<p>Mid-day support designed around sustained output and activity.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon_asset": "gp3-icon-recovery.svg",
+            "heading": "Recovery + Restore",
+            "body": "<p>An evening formulation aligned with recovery and restoration.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon_asset": "gp3-icon-healthy.svg",
+            "heading": "Healthy Aging Framework",
+            "body": "<p>A multi-pathway approach to energy and resilience.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

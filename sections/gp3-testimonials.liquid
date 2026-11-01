@@ -1,0 +1,409 @@
+{%- liquid
+  assign gp3_rating_text = section.settings.rating_summary | default: 'Rated 5 stars by our customers'
+  assign gp3_heading = section.settings.heading | default: 'Loved by your skin. Trusted by many.'
+-%}
+
+<section id="gp3-testimonials-{{ section.id }}" class="gp3-testimonials" aria-labelledby="gp3-testimonials-heading-{{ section.id }}">
+  <div class="gp3-testimonials__header gp3-container">
+    <div class="gp3-testimonials__header-content">
+      <div class="gp3-testimonials__rating" aria-label="{{ gp3_rating_text | escape }}">
+        <span class="gp3-testimonials__stars" aria-hidden="true">
+          {%- for i in (1..5) -%}
+            <img src="{{ 'gp3-testimonial-star.svg' | asset_url }}" alt="" width="20" height="20" loading="lazy">
+          {%- endfor -%}
+        </span>
+        <span>{{ gp3_rating_text }}</span>
+      </div>
+      <h2 id="gp3-testimonials-heading-{{ section.id }}">{{ gp3_heading | newline_to_br }}</h2>
+    </div>
+  </div>
+
+  <div class="gp3-testimonials__viewport" aria-label="{{ section.settings.carousel_label | escape }}">
+    <div class="gp3-testimonials__track">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign gp3_title = block.settings.title
+          assign gp3_quote = block.settings.quote
+          assign gp3_author = block.settings.author
+          assign gp3_avatar = block.settings.avatar
+          assign gp3_avatar_asset = 'gp3-testimonial-emma.png'
+          if forloop.index == 2
+            assign gp3_avatar_asset = 'gp3-testimonial-olivia.png'
+          elsif forloop.index == 3
+            assign gp3_avatar_asset = 'gp3-testimonial-sophia.png'
+          endif
+          if forloop.index == 1
+            assign gp3_title = 'Glow like never before'
+            assign gp3_quote = 'I noticed a visible difference in my skin after just a few days. It feels smoother, more hydrated, and has that natural glow I was looking for.'
+            assign gp3_author = 'Emma R., verified customer'
+          elsif forloop.index == 2
+            assign gp3_title = 'My new daily essential'
+            assign gp3_quote = 'This product has become a staple in my routine. It absorbs beautifully and layers perfectly with the rest of my skincare.'
+            assign gp3_author = 'Olivia M., verified customer'
+          elsif forloop.index == 3
+            assign gp3_title = 'Hydration that lasts'
+            assign gp3_quote = 'My skin stays soft and nourished all day. It’s lightweight but incredibly effective — exactly what I needed.'
+            assign gp3_author = 'Sophia L., verified customer'
+          endif
+        -%}
+        <article class="gp3-testimonials__card" {{ block.shopify_attributes }}>
+          <div class="gp3-testimonials__card-content">
+            <div class="gp3-testimonials__card-text">
+              <h3>{{ gp3_title }}</h3>
+              <p>“{{ gp3_quote }}”</p>
+            </div>
+            <div class="gp3-testimonials__customer">
+              {%- if gp3_avatar != blank -%}
+                {{ gp3_avatar | image_url: width: 100 | image_tag: width: 50, height: 50, loading: 'lazy', alt: gp3_author }}
+              {%- else -%}
+                <img src="{{ gp3_avatar_asset | asset_url }}" alt="" width="50" height="50" loading="lazy">
+              {%- endif -%}
+              <div class="gp3-testimonials__customer-details">
+                <p>{{ gp3_author }}</p>
+                <span class="gp3-testimonials__card-stars" aria-label="5 out of 5 stars">
+                  {%- for i in (1..5) -%}
+                    <img src="{{ 'gp3-testimonial-star.svg' | asset_url }}" alt="" width="20" height="20" loading="lazy">
+                  {%- endfor -%}
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+      <article class="gp3-testimonials__card">
+        <div class="gp3-testimonials__card-content">
+          <div class="gp3-testimonials__card-text">
+            <h3>Glow like never before</h3>
+            <p>“I noticed a visible difference in my skin after just a few days. It feels smoother, more hydrated, and has that natural glow I was looking for.”</p>
+          </div>
+          <div class="gp3-testimonials__customer">
+            <img src="{{ 'gp3-testimonial-emma.png' | asset_url }}" alt="" width="50" height="50" loading="lazy">
+            <div class="gp3-testimonials__customer-details">
+              <p>Emma R., verified customer</p>
+              <span class="gp3-testimonials__card-stars" aria-label="5 out of 5 stars">
+                {%- for i in (1..5) -%}
+                  <img src="{{ 'gp3-testimonial-star.svg' | asset_url }}" alt="" width="20" height="20" loading="lazy">
+                {%- endfor -%}
+              </span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.querySelector('#gp3-testimonials-{{ section.id }}');
+    if (!root || root.dataset.gp3TestimonialsReady) return;
+    root.dataset.gp3TestimonialsReady = 'true';
+
+    const viewport = root.querySelector('.gp3-testimonials__viewport');
+    if (!viewport) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      isDragging = true;
+      startX = event.clientX;
+      startScrollLeft = viewport.scrollLeft;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(event.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (event) => {
+      if (!isDragging) return;
+      viewport.scrollLeft = startScrollLeft - (event.clientX - startX);
+    });
+
+    const stopDragging = (event) => {
+      if (!isDragging) return;
+      isDragging = false;
+      viewport.classList.remove('is-dragging');
+      if (event.pointerId !== undefined && viewport.hasPointerCapture(event.pointerId)) {
+        viewport.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    viewport.addEventListener('pointerup', stopDragging);
+    viewport.addEventListener('pointercancel', stopDragging);
+    viewport.addEventListener('lostpointercapture', stopDragging);
+  })();
+</script>
+
+{% stylesheet %}
+  .gp3-testimonials {
+    --gp3-testimonial-card-width: 422px;
+    --gp3-testimonial-card-gap: 30px;
+    --gp3-testimonial-card-height: 226px;
+    background: var(--gp3-color-bg-primary, #fff);
+    min-height: 606px;
+    overflow: hidden;
+    padding: 95px 0;
+  }
+
+  .gp3-testimonials__header {
+    display: flex;
+    justify-content: center;
+    height: 138px;
+  }
+
+  .gp3-testimonials__header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 453px;
+    text-align: center;
+  }
+
+  .gp3-testimonials__rating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 20px;
+    color: var(--gp3-color-brand-pink, #ed168c);
+    font-family: var(--gp3-font-family, 'Nunito Sans', sans-serif);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 18px;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .gp3-testimonials__stars,
+  .gp3-testimonials__card-stars {
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .gp3-testimonials__stars img,
+  .gp3-testimonials__card-stars img {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+
+  .gp3-testimonials__header h2 {
+    margin: 0;
+    color: var(--gp3-color-text-primary, #111111);
+    font-family: var(--gp3-font-family, 'Nunito Sans', sans-serif);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 54px;
+    letter-spacing: 0;
+  }
+
+  .gp3-testimonials__viewport {
+    position: relative;
+    height: var(--gp3-testimonial-card-height);
+    margin-top: 52px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .gp3-testimonials__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gp3-testimonials__viewport.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .gp3-testimonials__track {
+    position: relative;
+    left: calc(50% - 1002px);
+    display: flex;
+    gap: var(--gp3-testimonial-card-gap);
+    width: max-content;
+  }
+
+  .gp3-testimonials__card {
+    box-sizing: border-box;
+    flex: 0 0 var(--gp3-testimonial-card-width);
+    height: var(--gp3-testimonial-card-height);
+    padding: 20px;
+    overflow: hidden;
+    border-radius: var(--gp3-radius-card, 30px);
+    background: rgba(201, 164, 75, 0.08);
+    scroll-snap-align: start;
+  }
+
+  .gp3-testimonials__card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 382px;
+    height: 186px;
+  }
+
+  .gp3-testimonials__card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 118px;
+    color: var(--gp3-color-text-primary, #111111);
+    overflow-wrap: break-word;
+  }
+
+  .gp3-testimonials__card h3,
+  .gp3-testimonials__card p {
+    margin: 0;
+  }
+
+  .gp3-testimonials__card h3 {
+    font-family: var(--gp3-font-family, 'Nunito Sans', sans-serif);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: -0.6px;
+  }
+
+  .gp3-testimonials__card-text p {
+    font-family: var(--gp3-font-family, 'Nunito Sans', sans-serif);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  .gp3-testimonials__customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+  }
+
+  .gp3-testimonials__customer > img,
+  .gp3-testimonials__avatar-placeholder {
+    display: block;
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .gp3-testimonials__avatar-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--gp3-color-text-inverse, #fff);
+    background: var(--gp3-color-brand-pink, #ed168c);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .gp3-testimonials__customer-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .gp3-testimonials__customer-details p {
+    color: var(--gp3-color-text-primary, #111111);
+    font-family: var(--gp3-font-family, 'Nunito Sans', sans-serif);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 989px) {
+    .gp3-testimonials {
+      padding: 72px 0;
+    }
+
+    .gp3-testimonials__header {
+      height: auto;
+    }
+
+    .gp3-testimonials__header h2 {
+      font-size: 36px;
+      line-height: 44px;
+    }
+
+    .gp3-testimonials__viewport {
+      margin-top: 40px;
+    }
+
+    .gp3-testimonials__track {
+      left: var(--gp3-page-gutter, 24px);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-testimonials {
+      min-height: 0;
+      padding: 56px 0 64px;
+    }
+
+    .gp3-testimonials__header-content {
+      width: min(100%, 453px);
+      padding: 0 24px;
+    }
+
+    .gp3-testimonials__rating {
+      flex-wrap: wrap;
+      justify-content: center;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .gp3-testimonials__header h2 {
+      font-size: 32px;
+      line-height: 40px;
+    }
+
+    .gp3-testimonials__viewport {
+      height: auto;
+      min-height: var(--gp3-testimonial-card-height);
+    }
+
+    .gp3-testimonials__track {
+      position: static;
+      padding: 0 24px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "GP3 Testimonials",
+  "settings": [
+    { "type": "text", "id": "rating_summary", "label": "Rating summary", "default": "Rated 5 stars by our customers" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Loved by your skin.\nTrusted by many." },
+    { "type": "text", "id": "carousel_label", "label": "Carousel accessible label", "default": "Customer testimonials" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Glow like never before" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "I noticed a visible difference in my skin after just a few days. It feels smoother, more hydrated, and has that natural glow I was looking for." },
+        { "type": "text", "id": "author", "label": "Customer", "default": "Emma R., verified customer" },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GP3 Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "title": "My new daily essential", "quote": "This product has become a staple in my routine. It absorbs beautifully and layers perfectly with the rest of my skincare.", "author": "Olivia M., verified customer" } },
+        { "type": "testimonial", "settings": { "title": "Hydration that lasts", "quote": "My skin stays soft and nourished all day. It’s lightweight but incredibly effective — exactly what I needed.", "author": "Sophia L., verified customer" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

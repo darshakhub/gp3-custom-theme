@@ -25,6 +25,148 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+
+  .footer-brand-contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2.4rem;
+  }
+
+  .footer-block__brand-info > .rte {
+    width: 30.6rem;
+    max-width: 100%;
+    padding-bottom: 1.3rem;
+    font-size: 1.6rem;
+    line-height: 1.21875;
+  }
+
+  .footer__content-top {
+    padding-bottom: 0;
+  }
+
+  .footer__blocks-wrapper {
+    column-gap: 2.6rem;
+    row-gap: 0;
+    margin-bottom: 0;
+  }
+
+  .footer-block__heading {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.083333;
+  }
+
+  .footer-block--menu .footer-block__details-content {
+    margin: 1.5rem 0 0;
+  }
+
+  .footer-block--menu .footer-block__details-content li {
+    height: 2.8rem;
+  }
+
+  .footer-block--menu .footer-block__details-content .list-menu__item--link {
+    display: block;
+    padding: 0.5rem 0;
+    font-size: 1.6rem;
+    line-height: 1.125;
+  }
+
+  .footer-block__image-wrapper {
+    margin-bottom: 2.4rem;
+  }
+
+  .footer-brand-bottom {
+    padding-top: 3.4rem;
+  }
+
+  .footer-brand-divider {
+    display: block !important;
+    width: 100%;
+    border-top: 0.1rem solid #2b2a2a;
+  }
+
+  .footer-brand-copyright {
+    display: block;
+    margin-top: 1.8rem;
+    font-size: 1.6rem;
+    line-height: 1.03125;
+  }
+
+  .footer__content-bottom {
+    display: none;
+  }
+
+  @media screen and (min-width: 990px) {
+    .footer {
+      background: var(--gp3-color-ui-black) !important;
+    }
+
+    .section-{{ section.id }}-padding {
+      padding-top: 8.6rem;
+      padding-bottom: 1.8rem;
+    }
+
+    .footer__blocks-wrapper {
+      grid-template-columns: 42.2rem repeat(4, 20rem);
+    }
+
+    .footer-block__brand-info {
+      min-height: 17.5rem;
+    }
+
+    .footer-block__image-wrapper {
+      max-width: 25rem !important;
+    }
+  }
+
+  .footer-brand-contact__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  .footer-brand-contact__item:hover,
+  .footer-brand-contact__item:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+
+  .footer-brand-contact__icon {
+    display: inline-flex;
+    flex: 0 0 1.6rem;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .footer-brand-contact__icon svg {
+    display: block;
+  }
+
+  .footer-brand-contact__separator {
+    display: inline-flex;
+    flex: 0 0 0.4rem;
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  .footer-brand-contact__separator svg {
+    display: block;
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+
+  @media screen and (max-width: 749px) {
+    .footer-brand-contact {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
 {%- endstyle -%}
 
 <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
@@ -128,6 +270,47 @@
                       {%- if settings.brand_description != blank -%}
                         <div class="rte">{{ settings.brand_description }}</div>
                       {%- endif -%}
+                      {%- if section.settings.phone_number != blank or section.settings.email_address != blank -%}
+                        <div class="footer-brand-contact" aria-label="Contact information">
+                          {%- if section.settings.phone_number != blank -%}
+                            {%- assign phone_href = section.settings.phone_number
+                              | remove: ' '
+                              | remove: '('
+                              | remove: ')'
+                              | remove: '-'
+                            -%}
+                            <a
+                              class="footer-brand-contact__item"
+                              href="tel:{{ phone_href }}"
+                              aria-label="{{ section.settings.phone_label | default: 'Phone' | escape }}: {{ section.settings.phone_number | escape }}"
+                            >
+                              <span class="footer-brand-contact__icon" aria-hidden="true">
+                                {{- 'icon-phone.svg' | inline_asset_content -}}
+                              </span>
+                              <span>
+                                {{- section.settings.phone_number | escape -}}
+                              </span>
+                            </a>
+                          {%- endif -%}
+                          {%- if section.settings.phone_number != blank and section.settings.email_address != blank -%}
+                            <span class="footer-brand-contact__separator" aria-hidden="true">
+                              {{- 'icon-footer-dot.svg' | inline_asset_content -}}
+                            </span>
+                          {%- endif -%}
+                          {%- if section.settings.email_address != blank -%}
+                            <a
+                              class="footer-brand-contact__item"
+                              href="mailto:{{ section.settings.email_address | escape }}"
+                              aria-label="Email: {{ section.settings.email_address | escape }}"
+                            >
+                              <span class="footer-brand-contact__icon" aria-hidden="true">
+                                {{- 'icon-email.svg' | inline_asset_content -}}
+                              </span>
+                              <span>{{ section.settings.email_address | escape }}</span>
+                            </a>
+                          {%- endif -%}
+                        </div>
+                      {%- endif -%}
                       {%- if block.settings.show_social and has_social_icons -%}
                         {%- render 'social-icons', class: 'footer__list-social' -%}
                       {%- endif -%}
@@ -156,6 +339,13 @@
                 {%- endcase -%}
               </div>
             {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.copyright_text != blank -%}
+          <div class="footer-brand-bottom">
+            <div class="footer-brand-divider" role="presentation"></div>
+            <small class="footer-brand-copyright">{{ section.settings.copyright_text | escape }}</small>
           </div>
         {%- endif -%}
 
@@ -491,6 +681,32 @@
       "default": true,
       "label": "t:sections.footer.settings.show_policy.label",
       "info": "t:sections.footer.settings.show_policy.info"
+    },
+    {
+      "type": "header",
+      "content": "GP3 brand contact"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone label",
+      "default": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Brand copyright",
+      "default": "GamePlan® 2026"
     },
     {
       "type": "header",
