@@ -2,6 +2,15 @@
   GP3 product hero. Uses Shopify product media, variants, price, and product form.
 {% endcomment %}
 {%- assign gp3_variant = product.selected_or_first_available_variant -%}
+{%- assign gp3_form_id = 'gp3-product-form-' | append: section.id -%}
+{%- assign gp3_preorder_allocation = blank -%}
+{%- for allocation in gp3_variant.selling_plan_allocations -%}
+  {%- assign gp3_allocation_name = allocation.selling_plan.name | downcase | remove: '-' | remove: ' ' -%}
+  {%- if gp3_allocation_name contains 'preorder' and gp3_preorder_allocation == blank -%}
+    {%- assign gp3_preorder_allocation = allocation -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign gp3_preorder_description = gp3_preorder_allocation.selling_plan.description | default: section.settings.preorder_description -%}
 <section id="gp3-product-hero-{{ section.id }}" class="gp3-pdp-hero">
   <nav class="gp3-pdp-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ routes.root_url }}">Home</a>
@@ -59,30 +68,48 @@
         {%- if section.settings.use_product_description and product.description != blank -%}{{ product.description }}{%- endif -%}
       </div>
 
-      <div class="gp3-pdp-purchase">
-        <div class="gp3-pdp-purchase__heading">{{ section.settings.purchase_heading }}</div>
-        <div class="gp3-pdp-subscription-shell" aria-label="Subscription options">
-          {%- if product.selling_plan_groups != blank -%}
-            {%- for group in product.selling_plan_groups -%}
-              {%- for plan in group.selling_plans limit: 2 -%}
-                <div class="gp3-pdp-subscription-option">
-                  <div class="gp3-pdp-price-row"><span class="gp3-pdp-price">{{ plan.price | money }}</span><span class="gp3-pdp-price-note">{{ plan.name }}</span></div>
-                  <button class="gp3-pdp-cta" type="button" data-selling-plan-id="{{ plan.id }}">{{ section.settings.subscription_cta }}{% if plan.price %} - {{ plan.price | money }}{% endif %}</button>
-                </div>
-              {%- endfor -%}
-            {%- endfor -%}
-          {%- else -%}
-            <div class="gp3-pdp-subscription-note">{{ section.settings.subscription_pending_text }}</div>
-          {%- endif -%}
+      {%- if gp3_preorder_allocation != blank -%}
+        <div class="gp3-pdp-purchase gp3-pdp-purchase--preorder-only">
+          <div class="gp3-pdp-purchase__heading">{{ section.settings.preorder_heading }}</div>
+          <div class="gp3-pdp-preorder-content">
+            <div class="gp3-pdp-price-row">
+              <span class="gp3-pdp-price-note">{{ gp3_preorder_description }}</span>
+              <strong class="gp3-pdp-price">{{ gp3_preorder_allocation.price | money }}</strong>
+            </div>
+            {%- form 'product', product, id: gp3_form_id, class: 'gp3-pdp-form' -%}
+              <input type="hidden" name="id" value="{{ gp3_variant.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <input type="hidden" name="selling_plan" value="{{ gp3_preorder_allocation.selling_plan.id }}">
+              <button type="submit" name="add" class="gp3-pdp-cta gp3-pdp-cta--add" data-gp3-preorder-submit>
+                {{ section.settings.preorder_cta }} &middot; {{ gp3_preorder_allocation.price | money }}
+              </button>
+            {%- endform -%}
+          </div>
         </div>
-      </div>
+      {%- else -%}
+        {%- if product.selling_plan_groups != blank -%}
+        <div class="gp3-pdp-purchase">
+          <div class="gp3-pdp-purchase__heading">{{ section.settings.purchase_heading }}</div>
+          <div class="gp3-pdp-subscription-shell" aria-label="Subscription options">
+            {%- if product.selling_plan_groups != blank -%}
+              {%- for group in product.selling_plan_groups -%}
+                {%- for plan in group.selling_plans limit: 2 -%}
+                  <div class="gp3-pdp-subscription-option">
+                    <div class="gp3-pdp-price-row"><span class="gp3-pdp-price">{{ plan.price | money }}</span><span class="gp3-pdp-price-note">{{ plan.name }}</span></div>
+                    <button class="gp3-pdp-cta" type="button" data-selling-plan-id="{{ plan.id }}">{{ section.settings.subscription_cta }}{% if plan.price %} - {{ plan.price | money }}{% endif %}</button>
+                  </div>
+                {%- endfor -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </div>
         <div class="gp3-pdp-one-time">
           <span class="gp3-pdp-one-time__radio" aria-hidden="true"></span>
           <span>{{ section.settings.one_time_label }}</span>
           <strong>{{ gp3_variant.price | money }}</strong>
         </div>
         <div class="gp3-pdp-savings"><span aria-hidden="true">✦</span>{{ section.settings.savings_text }}</div>
-        {%- assign gp3_form_id = 'gp3-product-form-' | append: section.id -%}
+        {%- endif -%}
         {%- form 'product', product, id: gp3_form_id, class: 'gp3-pdp-form' -%}
           <input type="hidden" name="id" value="{{ gp3_variant.id }}">
           <input type="hidden" name="quantity" value="1">
@@ -90,6 +117,7 @@
             {%- if gp3_variant.available -%}{{ section.settings.add_to_cart_text }} · {{ gp3_variant.price | money }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
           </button>
         {%- endform -%}
+      {%- endif -%}
 
       <div class="gp3-pdp-trust" role="list">
         {%- for block in section.blocks -%}
@@ -204,6 +232,10 @@
   #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase__heading { height: 4rem; box-sizing: border-box; padding: .7rem 2rem; color: var(--gp3-color-text-inverse); background: var(--gp3-color-ui-black); font-size: 1.6rem; line-height: 2.6rem; font-weight: 700; }
   #gp3-product-hero-{{ section.id }} .gp3-pdp-subscription-shell { display: grid; gap: 2rem; padding: 2rem; }
   #gp3-product-hero-{{ section.id }} .gp3-pdp-subscription-option { display: grid; gap: 1.6rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-preorder-content { display: grid; gap: 2rem; padding: 2rem; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase--preorder-only .gp3-pdp-price-row { align-items: center; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase--preorder-only .gp3-pdp-price-note { flex: 1 1 auto; }
+  #gp3-product-hero-{{ section.id }} .gp3-pdp-purchase--preorder-only .gp3-pdp-form { margin-top: 0; }
   #gp3-product-hero-{{ section.id }} .gp3-pdp-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; } #gp3-product-hero-{{ section.id }} .gp3-pdp-price { font-size: 2.2rem; line-height: 2.6rem; font-weight: 900; } #gp3-product-hero-{{ section.id }} .gp3-pdp-price-note { font-size: 1.6rem; }
   #gp3-product-hero-{{ section.id }} .gp3-pdp-cta { display: inline-flex; min-height: 4.8rem; width: auto; box-sizing: border-box; align-items: center; justify-content: center; border: 0; border-radius: var(--gp3-radius-pill); padding: .6rem 2rem; color: var(--gp3-color-white); background: var(--gp3-color-action-primary); font: inherit; font-size: 1.6rem; line-height: 3.6rem; font-weight: 800; cursor: pointer; text-align: center; }
   #gp3-product-hero-{{ section.id }} .gp3-pdp-cta:disabled { opacity: .5; cursor: not-allowed; } #gp3-product-hero-{{ section.id }} .gp3-pdp-cta--add { margin: 0; width: 100%; box-shadow: 0 .3rem 1.25rem rgba(236,12,126,.18); }
@@ -231,6 +263,9 @@
   { "type": "checkbox", "id": "show_top_rated_badge", "label": "Show top rated badge", "default": true },
   { "type": "text", "id": "top_rated_badge", "label": "Top rated badge", "default": "Top rated" },
   { "type": "text", "id": "purchase_heading", "label": "Purchase heading", "default": "Choose how you want to start" },
+  { "type": "text", "id": "preorder_heading", "label": "Pre-order heading", "default": "Pre-order" },
+  { "type": "text", "id": "preorder_description", "label": "Pre-order description", "default": "Pre-order item delivers as soon as available." },
+  { "type": "text", "id": "preorder_cta", "label": "Pre-order CTA", "default": "PRE-ORDER NOW" },
   { "type": "text", "id": "subscription_cta", "label": "Subscription CTA", "default": "START MY GP3™ ROUTINE" },
   { "type": "text", "id": "subscription_pending_text", "label": "Subscription pending text", "default": "Subscription options will appear when a selling plan is connected." },
   { "type": "text", "id": "one_time_label", "label": "One-time label", "default": "One - Time Purchase" },
