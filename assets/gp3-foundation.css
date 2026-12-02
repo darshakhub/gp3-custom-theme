@@ -1,5 +1,6 @@
 /* GP3 global foundation layer. Keep commerce behavior in Dawn components. */
 body { font-family: var(--gp3-font-family); color: var(--gp3-color-text-primary); }
+html { overflow-x: clip; }
 html:has(.gp3-pdp-hero) { overflow-x: hidden; }
 body:has(.gp3-pdp-hero) { overflow-x: clip; }
 .gp3-container {
@@ -28,6 +29,138 @@ body:has(.gp3-pdp-hero) { overflow-x: clip; }
 .button--secondary:hover:not(:disabled) { background: var(--gp3-color-action-secondary-hover); color: var(--gp3-color-ui-black); }
 .button:disabled, .button[aria-disabled='true'], input:disabled, select:disabled, textarea:disabled { opacity: 0.65; cursor: not-allowed; }
 :where(a, button, input, select, textarea, summary):focus-visible { outline: 0.2rem solid var(--gp3-color-focus); outline-offset: 0.2rem; box-shadow: none; }
+
+/* Homepage card interaction. Keep the card geometry unchanged while adding a
+   restrained lift and depth cue on pointer-capable devices. */
+@media (hover: hover) and (pointer: fine) {
+  body:has(.gp3-home-hero) .gp3-rhythm-card,
+  body:has(.gp3-home-hero) .gp3-science-framework__card,
+  body:has(.gp3-home-hero) .gp3-plan-comparison__plan,
+  body:has(.gp3-home-hero) .gp3-testimonials__card,
+  .collection-card-wrapper .card,
+  .article-card-wrapper .card {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    will-change: transform;
+  }
+
+  body:has(.gp3-home-hero) .gp3-rhythm-card:hover,
+  body:has(.gp3-home-hero) .gp3-science-framework__card:hover,
+  body:has(.gp3-home-hero) .gp3-plan-comparison__plan:hover,
+  body:has(.gp3-home-hero) .gp3-testimonials__card:hover,
+  .collection-card-wrapper .card:hover,
+  .article-card-wrapper .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1.4rem 3rem rgba(17, 17, 17, 0.16);
+  }
+
+  body:has(.gp3-home-hero) .gp3-rhythm-card > img:first-child {
+    transition: transform 420ms ease;
+  }
+
+  body:has(.gp3-home-hero) .gp3-rhythm-card:hover > img:first-child {
+    transform: scale(1.04);
+  }
+}
+
+/* Shared GP3 button motion. Keep the effect limited to actionable controls so
+   cards, images, and content blocks retain their approved static treatment. */
+.button,
+.header__cta,
+.gp3-home-hero__button,
+.gp3-rhythm-cta,
+.gp3-process__cta,
+.gp3-difference__cta,
+.gp3-science-framework__cta,
+.gp3-family-panel__footer .button,
+.gp3-plan-comparison__button,
+.gp3-plan-comparison__one-time-button,
+.gp3-pdp-cta,
+[class*='gp3-preorder-'][class*='__cta'] {
+  transition: all 0.3s ease-in-out;
+  will-change: transform;
+}
+
+.button:hover:not(:disabled),
+.header__cta:hover,
+.gp3-home-hero__button:hover,
+.gp3-rhythm-cta:hover,
+.gp3-process__cta:hover,
+.gp3-difference__cta:hover,
+.gp3-science-framework__cta:hover,
+.gp3-family-panel__footer .button:hover,
+.gp3-plan-comparison__button:hover,
+.gp3-plan-comparison__one-time-button:hover,
+.gp3-pdp-cta:hover:not(:disabled),
+[class*='gp3-preorder-'][class*='__cta']:hover {
+  transform: translateY(-2px);
+  filter: none;
+  box-shadow: 0 0.8rem 1.8rem rgba(17, 17, 17, 0.14);
+}
+
+.gp3-home-hero__button--primary:hover,
+.gp3-rhythm-cta:hover,
+.gp3-process__cta--primary:hover,
+.gp3-difference__cta:hover,
+.gp3-science-framework__cta:hover,
+.gp3-plan-comparison__one-time-button:hover,
+.gp3-pdp-cta:hover:not(:disabled),
+[class*='gp3-preorder-'][class*='__cta']:hover {
+  background-color: var(--gp3-color-action-primary-hover);
+}
+
+.button--secondary:hover:not(:disabled),
+.gp3-home-hero__button--secondary:hover,
+.gp3-process__cta--secondary:hover,
+.gp3-plan-comparison__button:hover,
+.gp3-family-panel__footer .button--secondary:hover {
+  background-color: var(--gp3-color-action-secondary-hover);
+}
+
+.button:active:not(:disabled),
+.header__cta:active,
+.gp3-home-hero__button:active,
+.gp3-rhythm-cta:active,
+.gp3-process__cta:active,
+.gp3-difference__cta:active,
+.gp3-science-framework__cta:active,
+.gp3-family-panel__footer .button:active,
+.gp3-plan-comparison__button:active,
+.gp3-plan-comparison__one-time-button:active,
+.gp3-pdp-cta:active:not(:disabled),
+[class*='gp3-preorder-'][class*='__cta']:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+/* Keep all links and buttons smooth between their default, hover, focus, and
+   active states. Reduced-motion users are handled below. */
+a,
+button {
+  transition: all 0.3s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition: none;
+  }
+
+  .button,
+  .header__cta,
+  .gp3-home-hero__button,
+  .gp3-rhythm-cta,
+  .gp3-process__cta,
+  .gp3-difference__cta,
+  .gp3-science-framework__cta,
+  .gp3-family-panel__footer .button,
+  .gp3-plan-comparison__button,
+  .gp3-plan-comparison__one-time-button,
+  .gp3-pdp-cta,
+  [class*='gp3-preorder-'][class*='__cta'] {
+    transition: none;
+  }
+}
+
 .field__input, .select__select, input, select, textarea { border-radius: var(--gp3-radius-sm); border-color: var(--gp3-color-border-strong); color: var(--gp3-color-text-primary); background: var(--gp3-color-white); }
 .field__input::placeholder { color: var(--gp3-color-text-secondary); opacity: 1; }
 .field__input:focus, .select__select:focus, input:focus, select:focus, textarea:focus { border-color: var(--gp3-color-focus); box-shadow: var(--gp3-focus-ring); }
@@ -40,7 +173,18 @@ body:has(.gp3-pdp-hero) { overflow-x: clip; }
 .header__inline-menu > .list-menu--inline { gap: var(--gp3-space-xl); }
 .header__inline-menu .header__menu-item { padding: 0; }
 .header__icons { gap: var(--gp3-space-md); }
-.header .header__icon { width: 4.8rem; min-width: 4.8rem; height: 4.8rem; border-radius: 50%; background: var(--gp3-color-control-background); }
+
+/* Header and footer navigation use the brand color as their hover state,
+   rather than Dawn's default underline treatment. */
+.header__menu-item:hover,
+.header__menu-item:hover span,
+.footer .footer-block__details-content a:hover,
+.footer .list-menu__item--link:hover {
+  color: var(--gp3-color-brand-pink) !important;
+  text-decoration: none !important;
+}
+
+.header .header__icon { width: 4.8rem; min-width: 4.8rem; height: 4.8rem; border-radius: 50%; background: #FFFFFF; }
 .header__icon .svg-wrapper { width: 2rem; height: 2rem; }
 .header .header__icon--cart .icon { width: 2rem; height: 2rem; }
 .header .header__icons > .header__search { display: none !important; }
@@ -53,6 +197,77 @@ body:has(.gp3-pdp-hero) { overflow-x: clip; }
 .footer .footer-block__heading { color: var(--gp3-color-brand-pink); }
 .header__heading-logo { width: min(100%, 25.4rem); height: auto; object-fit: contain; }
 .footer-block__image-wrapper img { width: 100%; height: auto; object-fit: contain; }
+
+/* Approved Figma homepage header variant. It is activated only by the
+   separate page.gp3-home.json template; the existing PDP/header presentation
+   remains unchanged elsewhere. */
+.gp3-home-announcement {
+  background: #F38120 !important;
+  color: #FFFFFF !important;
+}
+.gp3-home-header {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(235, 235, 235, 0.1) !important;
+}
+.gp3-home-header .header {
+  background: #111111 !important;
+}
+.gp3-home-header .header__menu-item,
+.gp3-home-header .header__icon,
+.gp3-home-header .header__icon:hover,
+.gp3-home-header .header__icon:visited {
+  color: #FFFFFF !important;
+}
+.gp3-home-header .header__menu-item {
+  font-family: "Roboto", var(--gp3-font-family), sans-serif;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.gp3-home-header .header__icon {
+  background: #FFFFFF;
+}
+.gp3-home-header .header__icon .icon,
+.gp3-home-header .header__icon svg {
+  color: #111111;
+  fill: none;
+}
+.gp3-home-header .header__cta {
+  background: #ED168C !important;
+  color: #FFFFFF !important;
+}
+.gp3-home-header .header__cta:hover {
+  background: #D5137E !important;
+  color: #FFFFFF !important;
+}
+.gp3-home-header .header__heading-logo {
+  width: min(100%, 24.5rem);
+}
+
+/* Match the reference storefront's page navigation: the homepage keeps its
+   header available while the content scrolls underneath it, and same-page
+   links land below the header instead of hiding their target. */
+html:has(.gp3-home-hero) {
+  scroll-padding-top: 11.3rem;
+}
+
+html:has(.gp3-home-hero) .gp3-home-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+@media screen and (max-width: 989px) {
+  .gp3-home-header .header {
+    background: #111111 !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  html:has(.gp3-home-hero) {
+    scroll-padding-top: 7rem;
+  }
+}
 
 /* GP3 PDP structural grid. These overrides keep PDP sections independent from
    Dawn's merchant page-width setting while preserving Dawn globally. */
@@ -138,6 +353,13 @@ body:has(.gp3-pdp-hero) .gp3-faq {
   .footer__blocks-wrapper .footer-block { width: auto; max-width: none; }
 }
 
+@media screen and (min-width: 990px) and (max-width: 1199px) {
+  .footer__blocks-wrapper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 4.8rem;
+  }
+}
+
 @media screen and (min-width: 1200px) {
   :root { --gp3-page-gutter: 0px; }
   .gp3-container { --gp3-page-gutter: 0px; }
@@ -164,4 +386,65 @@ body:has(.gp3-pdp-hero) .gp3-faq {
   .header__cta { display: none; }
   .footer .footer-block__heading { color: var(--gp3-color-white); }
   .footer-block__image-wrapper { max-width: min(100%, 24rem) !important; }
+}
+
+/* Responsive safety net for GP3 sections. These rules only release fixed
+   desktop constraints at tablet widths; the approved desktop geometry is
+   unchanged. */
+@media screen and (max-width: 989px) {
+  body { overflow-x: clip; }
+
+  [class^='gp3-'] > *,
+  [class*=' gp3-'] > * {
+    min-width: 0;
+  }
+
+  [class^='gp3-'] img,
+  [class*=' gp3-'] img {
+    max-width: 100%;
+  }
+
+  .gp3-difference__heading,
+  .gp3-science-framework__heading,
+  .gp3-trust-credibility__heading,
+  .gp3-plan-comparison__heading,
+  .gp3-process__content h2 {
+    max-width: 100%;
+    white-space: normal !important;
+  }
+
+  .gp3-difference__body,
+  .gp3-trust-credibility__intro-body,
+  .gp3-plan-comparison__body,
+  .gp3-process__body {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .gp3-trust-credibility__details,
+  .gp3-trust-credibility__statement-text,
+  .gp3-trust-credibility__statement-body {
+    width: 100% !important;
+    max-width: 100%;
+    flex-basis: auto !important;
+  }
+
+  .gp3-plan-comparison__heading {
+    height: auto !important;
+  }
+
+  .gp3-process__content h2 {
+    width: 100% !important;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  [class^='gp3-'] .button,
+  [class^='gp3-'] button,
+  [class^='gp3-'] a[class*='cta'],
+  [class*=' gp3-'] .button,
+  [class*=' gp3-'] button,
+  [class*=' gp3-'] a[class*='cta'] {
+    max-width: 100%;
+  }
 }

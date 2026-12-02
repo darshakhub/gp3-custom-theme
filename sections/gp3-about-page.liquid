@@ -1,0 +1,552 @@
+<section id="gp3-about-page-{{ section.id }}" class="gp3-about-page">
+  {% for block in section.blocks %}
+    {% case block.type %}
+      {% when 'hero' %}
+        <section class="gp3-about-page__hero" style="--about-hero-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          {% if block.settings.background_image != blank %}
+            {{ block.settings.background_image | image_url: width: 2400 | image_tag: class: 'gp3-about-page__hero-image', loading: 'eager', widths: '1200, 1600, 1920, 2400', sizes: '100vw', alt: block.settings.image_alt | escape }}
+          {% endif %}
+          <div class="gp3-about-page__hero-inner gp3-container">
+            <div class="gp3-about-page__hero-copy">
+              {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              {% if block.settings.heading != blank %}<h1>{{ block.settings.heading | escape }}</h1>{% endif %}
+              {% if block.settings.body != blank %}<div class="gp3-about-page__hero-body">{{ block.settings.body }}</div>{% endif %}
+            </div>
+            {% if block.settings.foreground_image != blank %}
+              {{ block.settings.foreground_image | image_url: width: 940 | image_tag: class: 'gp3-about-page__hero-foreground', loading: 'eager', widths: '470, 700, 940', sizes: '(min-width: 990px) 470px, 80vw', alt: block.settings.foreground_alt | escape }}
+            {% elsif block.settings.fallback_asset != blank %}
+              <img class="gp3-about-page__hero-foreground" src="{{ block.settings.fallback_asset | asset_url }}" loading="eager" width="470" height="329" alt="{{ block.settings.foreground_alt | escape }}">
+            {% endif %}
+          </div>
+        </section>
+      {% when 'about_feature' %}
+        <section class="gp3-about-page__feature{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-feature-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-about-page__feature-inner gp3-container">
+            <div class="gp3-about-page__feature-top">
+              <div class="gp3-about-page__feature-intro">
+                <div class="gp3-about-page__feature-heading">
+                  {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+                  {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+                </div>
+                {% if block.settings.body != blank %}<div class="gp3-about-page__feature-body">{{ block.settings.body }}</div>{% endif %}
+              </div>
+              {% if block.settings.button_label != blank %}<a class="gp3-about-page__feature-button" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+            </div>
+            <div class="gp3-about-page__feature-row">
+              <div class="gp3-about-page__feature-media">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1974 | image_tag: loading: 'lazy', widths: '987, 1400, 1974', sizes: '(min-width: 990px) 987px, 100vw', alt: block.settings.image.alt | escape }}
+                {% elsif block.settings.fallback_asset != blank %}
+                  <img src="{{ block.settings.fallback_asset | asset_url }}" loading="lazy" width="987" height="414" alt="{{ block.settings.image_alt | escape }}">
+                {% endif %}
+              </div>
+              <div class="gp3-about-page__feature-benefits">
+                <div class="gp3-about-page__feature-benefits-inner">
+                  {% assign feature_items = section.blocks | where: 'type', 'about_feature_item' %}
+                  {% for item in feature_items limit: 3 %}
+                    <div class="gp3-about-page__feature-item" {{ item.shopify_attributes }}>
+                      <div class="gp3-about-page__feature-icon">
+                        {% if item.settings.icon != blank %}
+                          {{ item.settings.icon | image_url: width: 40 | image_tag: loading: 'lazy', width: 20, height: 20, alt: '' }}
+                        {% elsif item.settings.fallback_icon != blank %}
+                          <img src="{{ item.settings.fallback_icon | asset_url }}" loading="lazy" width="20" height="20" alt="">
+                        {% endif %}
+                      </div>
+                      <p>{{ item.settings.title | escape }}</p>
+                    </div>
+                    {% unless forloop.last %}<img class="gp3-about-page__feature-divider" src="{{ 'gp3-about-feature-divider.svg' | asset_url }}" width="249" height="1" alt="">{% endunless %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      {% when 'media_text' %}
+        <section class="gp3-about-page__media-text gp3-about-page__media-text--{{ block.settings.layout }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-section-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-about-page__media-text-media">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '700, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: block.settings.image.alt | escape }}
+            {% endif %}
+          </div>
+          <div class="gp3-about-page__media-text-copy">
+            {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+            {% if block.settings.body != blank %}<div class="gp3-about-page__rte">{{ block.settings.body }}</div>{% endif %}
+            {% if block.settings.button_label != blank %}<a class="button" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+          </div>
+        </section>
+      {% when 'statement' %}
+        <section class="gp3-about-page__statement{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-section-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-container">
+            {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+            {% if block.settings.body != blank %}<div class="gp3-about-page__rte">{{ block.settings.body }}</div>{% endif %}
+          </div>
+        </section>
+      {% when 'about_philosophy' %}
+        <section class="gp3-about-page__philosophy{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-philosophy-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-about-page__philosophy-inner gp3-container">
+            <div class="gp3-about-page__philosophy-intro">
+              <div class="gp3-about-page__philosophy-heading">
+                {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+                {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+              </div>
+              {% if block.settings.body != blank %}<div class="gp3-about-page__philosophy-body">{{ block.settings.body }}</div>{% endif %}
+            </div>
+            <div class="gp3-about-page__philosophy-grid">
+              {% assign philosophy_items = section.blocks | where: 'type', 'about_philosophy_item' %}
+              {% for item in philosophy_items limit: 4 %}
+                <article class="gp3-about-page__philosophy-card" {{ item.shopify_attributes }}>
+                  <div class="gp3-about-page__philosophy-card-inner">
+                    <div class="gp3-about-page__philosophy-icon">
+                      {% if item.settings.icon != blank %}
+                        {{ item.settings.icon | image_url: width: 40 | image_tag: loading: 'lazy', width: 20, height: 20, alt: '' }}
+                      {% elsif item.settings.fallback_icon != blank %}
+                        <img src="{{ item.settings.fallback_icon | asset_url }}" loading="lazy" width="20" height="20" alt="">
+                      {% endif %}
+                    </div>
+                    {% if item.settings.title != blank %}<p>{{ item.settings.title | escape }}</p>{% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% when 'about_leadership' %}
+        <section class="gp3-about-page__leadership{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-leadership-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-about-page__leadership-inner gp3-container">
+            <div class="gp3-about-page__leadership-top">
+              <div class="gp3-about-page__leadership-intro">
+                <div class="gp3-about-page__leadership-heading">
+                  {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+                  {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+                </div>
+                {% if block.settings.body != blank %}<div class="gp3-about-page__leadership-body">{{ block.settings.body }}</div>{% endif %}
+              </div>
+              {% if block.settings.button_label != blank %}<a class="gp3-about-page__leadership-button" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+            </div>
+            <div class="gp3-about-page__leadership-grid">
+              {% assign leadership_items = section.blocks | where: 'type', 'about_leadership_item' %}
+              {% for item in leadership_items limit: 4 %}
+                <article class="gp3-about-page__leadership-card" {{ item.shopify_attributes }}>
+                  <div class="gp3-about-page__leadership-image">
+                    {% if item.settings.image != blank %}
+                      {{ item.settings.image | image_url: width: 618 | image_tag: loading: 'lazy', widths: '309, 618', sizes: '309px', alt: item.settings.image.alt | escape }}
+                    {% elsif item.settings.fallback_asset != blank %}
+                      <img src="{{ item.settings.fallback_asset | asset_url }}" loading="lazy" width="309" height="176" alt="">
+                    {% endif %}
+                  </div>
+                  <div class="gp3-about-page__leadership-card-content">
+                    <div class="gp3-about-page__leadership-card-copy">
+                      {% if item.settings.title != blank %}<p class="gp3-about-page__leadership-card-title">{{ item.settings.title | escape }}</p>{% endif %}
+                      {% if item.settings.body != blank %}<div class="gp3-about-page__leadership-card-body">{{ item.settings.body }}</div>{% endif %}
+                    </div>
+                    {% if item.settings.link_label != blank %}
+                      <a class="gp3-about-page__leadership-link" href="{{ item.settings.link | default: '#' }}"><span>{{ item.settings.link_label | escape }}</span><img src="{{ 'gp3-about-arrow-right.svg' | asset_url }}" width="16" height="16" alt=""></a>
+                    {% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% when 'cards' %}
+        <section class="gp3-about-page__cards{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-section-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-container">
+            {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+            <div class="gp3-about-page__card-grid">
+              {% for card in section.blocks %}
+                {% if card.type == 'card' %}
+                  <article class="gp3-about-page__card" {{ card.shopify_attributes }}>
+                    {% if card.settings.icon != blank %}{{ card.settings.icon | image_url: width: 160 | image_tag: loading: 'lazy', width: 80, height: 80, alt: '' }}{% endif %}
+                    {% if card.settings.heading != blank %}<h3>{{ card.settings.heading | escape }}</h3>{% endif %}
+                    {% if card.settings.body != blank %}<div class="gp3-about-page__rte">{{ card.settings.body }}</div>{% endif %}
+                  </article>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% when 'card' %}
+      {% when 'about_vision' %}
+        <section class="gp3-about-page__vision-section{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-vision-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-about-page__vision-inner gp3-container">
+            <div class="gp3-about-page__vision-intro">
+              <div class="gp3-about-page__vision-heading">
+                {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+                {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+              </div>
+              {% if block.settings.body != blank %}<div class="gp3-about-page__vision-body">{{ block.settings.body }}</div>{% endif %}
+            </div>
+            <div class="gp3-about-page__vision-row">
+              <div class="gp3-about-page__vision-media">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1974 | image_tag: loading: 'lazy', widths: '987, 1400, 1974', sizes: '(min-width: 990px) 987px, 100vw', alt: block.settings.image.alt | escape }}
+                {% elsif block.settings.fallback_asset != blank %}
+                  <img src="{{ block.settings.fallback_asset | asset_url }}" loading="lazy" width="987" height="658" alt="{{ block.settings.image_alt | escape }}">
+                {% endif %}
+              </div>
+              <div class="gp3-about-page__vision-benefits">
+                <div class="gp3-about-page__vision-benefits-inner">
+                  {% assign vision_items = section.blocks | where: 'type', 'about_vision_item' %}
+                  {% for item in vision_items limit: 3 %}
+                    <div class="gp3-about-page__vision-item" {{ item.shopify_attributes }}>
+                      <div class="gp3-about-page__vision-icon">
+                        {% if item.settings.icon != blank %}
+                          {{ item.settings.icon | image_url: width: 40 | image_tag: loading: 'lazy', width: 20, height: 20, alt: '' }}
+                        {% elsif item.settings.fallback_icon != blank %}
+                          <img src="{{ item.settings.fallback_icon | asset_url }}" loading="lazy" width="20" height="20" alt="">
+                        {% endif %}
+                      </div>
+                      <div class="gp3-about-page__vision-item-copy">
+                        {% if item.settings.title != blank %}<p>{{ item.settings.title | escape }}</p>{% endif %}
+                        {% if item.settings.body != blank %}<div>{{ item.settings.body }}</div>{% endif %}
+                      </div>
+                    </div>
+                    {% unless forloop.last %}<img class="gp3-about-page__vision-divider" src="{{ 'gp3-about-vision-divider.svg' | asset_url }}" width="249" height="1" alt="">{% endunless %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      {% when 'vision' %}
+        <section class="gp3-about-page__vision{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" style="--about-section-background: {{ block.settings.background_color }};" {{ block.shopify_attributes }}>
+          <div class="gp3-container">
+            {% if block.settings.eyebrow != blank %}<p class="gp3-about-page__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+            {% if block.settings.body != blank %}<div class="gp3-about-page__rte">{{ block.settings.body }}</div>{% endif %}
+            {% if block.settings.button_label != blank %}<a class="button" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>{% endif %}
+          </div>
+        </section>
+    {% endcase %}
+  {% endfor %}
+</section>
+
+{% stylesheet %}
+  .gp3-about-page { background: #fff; }
+  .gp3-about-page__hero { position: relative; width: 100%; height: 469px; min-height: 469px; margin-top: -1px; overflow: hidden; background: var(--about-hero-background, #fef3f9); }
+  .gp3-about-page__hero-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gp3-about-page__hero-inner { position: relative; display: block; width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); height: 469px; min-height: 469px; }
+  .gp3-about-page__hero-copy { position: absolute; top: 117px; left: 0; width: 648px; max-width: 100%; }
+  .gp3-about-page__hero-foreground { position: absolute; top: 70px; right: 27px; display: block; width: 470px; max-width: none; height: 329px; object-fit: cover; }
+  .gp3-about-page__eyebrow { margin: 0 0 12px; color: var(--gp3-color-brand-pink); font-size: 16px; font-weight: 900; line-height: 18px; letter-spacing: 1.44px; text-transform: uppercase; }
+  .gp3-about-page h1, .gp3-about-page h2, .gp3-about-page h3 { color: var(--gp3-color-text-primary); }
+  .gp3-about-page h1 { margin: 0; font-size: 44px; line-height: 54px; font-weight: 700; }
+  .gp3-about-page h2 { margin: 0; font-size: 44px; line-height: 54px; }
+  .gp3-about-page h3 { margin: 0; font-size: 22px; line-height: 32px; }
+  .gp3-about-page__hero-body, .gp3-about-page__rte { color: var(--gp3-color-text-secondary); font-size: 16px; line-height: 26px; }
+  .gp3-about-page__hero-body { width: 620px; max-width: 100%; margin-top: 20px; letter-spacing: 0; }
+  .gp3-about-page__hero-body p { margin: 0; }
+  .gp3-about-page__rte p { margin: 0 0 16px; }
+  .gp3-about-page__rte p:last-child { margin-bottom: 0; }
+  .gp3-about-page__media-text { display: grid; min-height: 902px; grid-template-columns: 1fr 1fr; background: var(--about-section-background, #fff); }
+  .gp3-about-page__media-text-media { overflow: hidden; }
+  .gp3-about-page__media-text-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gp3-about-page__media-text-copy { display: flex; max-width: 648px; flex-direction: column; justify-content: center; padding: 64px; }
+  .gp3-about-page__media-text--media-right .gp3-about-page__media-text-media { order: 2; }
+  .gp3-about-page__media-text--media-right .gp3-about-page__media-text-copy { order: 1; margin-left: auto; }
+  .gp3-about-page__media-text-copy h2 { margin-bottom: 24px; }
+  .gp3-about-page__media-text-copy .button, .gp3-about-page__vision .button { align-self: flex-start; margin-top: 32px; }
+  .gp3-about-page__statement, .gp3-about-page__cards, .gp3-about-page__vision { background: var(--about-section-background, #fff); }
+  .gp3-about-page__statement { min-height: 528px; padding: 96px 0; }
+  .gp3-about-page__statement .gp3-container { display: flex; flex-direction: column; justify-content: center; min-height: 336px; }
+  .gp3-about-page__statement h2, .gp3-about-page__vision h2 { max-width: 900px; margin-bottom: 24px; }
+  .gp3-about-page__statement .gp3-about-page__rte, .gp3-about-page__vision .gp3-about-page__rte { max-width: 680px; }
+  .gp3-about-page__cards { min-height: 852px; padding: 96px 0; }
+  .gp3-about-page__cards h2 { margin-bottom: 64px; }
+  .gp3-about-page__card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; }
+  .gp3-about-page__card { min-height: 354px; padding: 30px; border: 1px solid var(--gp3-color-border-default); border-radius: var(--gp3-radius-card); background: #fff; }
+  .gp3-about-page__card img { display: block; width: 80px; height: 80px; margin-bottom: 48px; object-fit: contain; }
+  .gp3-about-page__card h3 { margin-bottom: 12px; }
+  .gp3-about-page__vision { min-height: 712px; padding: 96px 0; }
+  .gp3-about-page__feature { min-height: 902px; padding: 95px 0; background: var(--about-feature-background, #fff); }
+  .gp3-about-page__feature-inner { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+  .gp3-about-page__feature-top { display: flex; width: 762px; flex-direction: column; align-items: center; gap: 30px; }
+  .gp3-about-page__feature-intro { display: flex; width: 760px; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .gp3-about-page__feature-heading { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .gp3-about-page__feature-heading .gp3-about-page__eyebrow { margin: 0; }
+  .gp3-about-page__feature-heading h2 { width: 481px; margin: 0; font-size: 44px; line-height: 54px; }
+  .gp3-about-page__feature-body { width: 760px; color: #6f6f6b; font-size: 16px; line-height: 26px; }
+  .gp3-about-page__feature-body p { margin: 0; }
+  .gp3-about-page__feature-button { display: inline-flex; width: 129px; height: 48px; box-sizing: border-box; align-items: center; justify-content: center; padding: 14px 20px; border-radius: 999px; background: #ec0c7e; color: #fff; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: 0; text-align: center; text-decoration: none; transition: background-color .3s ease-in-out, transform .3s ease-in-out; }
+  .gp3-about-page__feature-button:hover { background: #d5137e; transform: translateY(-2px); }
+  .gp3-about-page__feature-row { display: flex; width: 100%; height: 414px; align-items: center; gap: 30px; }
+  .gp3-about-page__feature-media { width: 987px; height: 414px; overflow: hidden; border-radius: 30px; }
+  .gp3-about-page__feature-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .gp3-about-page__feature-benefits { width: 309px; height: 414px; box-sizing: border-box; padding: 30px; border-radius: 30px; background: #fbfaf8; }
+  .gp3-about-page__feature-benefits-inner { display: flex; width: 249px; height: 354px; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+  .gp3-about-page__feature-item { display: flex; width: 249px; height: 52px; align-items: center; gap: 20px; }
+  .gp3-about-page__feature-icon { display: flex; width: 42px; height: 42px; flex: 0 0 42px; align-items: center; justify-content: center; border-radius: 12px; background: #fff0f7; }
+  .gp3-about-page__feature-icon img { display: block; width: 20px; height: 20px; object-fit: contain; }
+  .gp3-about-page__feature-item p { width: 159px; margin: 0; color: #111; font-size: 16px; font-weight: 700; line-height: 26px; }
+  .gp3-about-page__feature-divider { display: block; width: 249px; height: 1px; object-fit: fill; }
+  .gp3-about-page__philosophy { min-height: 528px; padding: 95px 0; box-sizing: border-box; background: var(--about-philosophy-background, #fbfaf8); }
+  .gp3-about-page__philosophy-inner { display: flex; width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); flex-direction: column; align-items: center; gap: 60px; }
+  .gp3-about-page__philosophy-intro { display: flex; width: 1326px; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .gp3-about-page__philosophy-heading { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .gp3-about-page__philosophy-heading .gp3-about-page__eyebrow { width: 453px; margin: 0; }
+  .gp3-about-page__philosophy-heading h2 { width: 453px; margin: 0; font-size: 44px; line-height: 54px; }
+  .gp3-about-page__philosophy-body { width: 926px; color: #6f6f6b; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; text-align: center; }
+  .gp3-about-page__philosophy-body p { margin: 0; }
+  .gp3-about-page__philosophy-grid { display: flex; width: 1326px; height: 122px; align-items: center; gap: 30px; }
+  .gp3-about-page__philosophy-card { display: flex; width: 309px; height: 122px; box-sizing: border-box; align-items: flex-start; padding: 20px; border: 1px solid #ebebeb; border-radius: 30px; background: #fff; }
+  .gp3-about-page__philosophy-card-inner { display: flex; width: 201px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .gp3-about-page__philosophy-icon { display: flex; width: 42px; height: 42px; box-sizing: border-box; align-items: center; justify-content: center; border-radius: 12px; background: #fff0f7; }
+  .gp3-about-page__philosophy-icon img { display: block; width: 20px; height: 20px; object-fit: contain; }
+  .gp3-about-page__philosophy-card p { width: 201px; margin: 0; color: #111; font-size: 16px; font-weight: 700; line-height: 26px; letter-spacing: 0; white-space: nowrap; }
+  .gp3-about-page__leadership { min-height: 852px; padding: 95px 0; box-sizing: border-box; background: var(--about-leadership-background, #fff); }
+  .gp3-about-page__leadership-inner { display: flex; width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); flex-direction: column; align-items: center; gap: 60px; }
+  .gp3-about-page__leadership-top { display: flex; width: 839px; flex-direction: column; align-items: center; gap: 30px; }
+  .gp3-about-page__leadership-intro { display: flex; width: 839px; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .gp3-about-page__leadership-heading { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .gp3-about-page__leadership-heading .gp3-about-page__eyebrow { width: 341px; margin: 0; }
+  .gp3-about-page__leadership-heading h2 { width: 481px; margin: 0; font-size: 44px; line-height: 54px; }
+  .gp3-about-page__leadership-body { width: 774px; color: #6f6f6b; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; text-align: center; }
+  .gp3-about-page__leadership-body p { margin: 0; }
+  .gp3-about-page__leadership-button { display: inline-flex; width: 129px; height: 48px; box-sizing: border-box; align-items: center; justify-content: center; padding: 14px 20px; border-radius: 999px; background: #ec0c7e; color: #fff; font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: 0; text-align: center; text-decoration: none; transition: background-color .3s ease-in-out, transform .3s ease-in-out; }
+  .gp3-about-page__leadership-button:hover { background: #d5137e; transform: translateY(-2px); }
+  .gp3-about-page__leadership-grid { display: flex; width: 1326px; height: 368px; gap: 30px; }
+  .gp3-about-page__leadership-card { display: flex; width: 309px; min-width: 309px; height: 368px; box-sizing: border-box; flex-direction: column; align-items: center; gap: 20px; overflow: hidden; border: 1px solid #ebebeb; border-radius: 30px; background: #fff; }
+  .gp3-about-page__leadership-image { width: 309px; height: 176px; flex: 0 0 176px; overflow: hidden; border-radius: 30px 30px 0 0; }
+  .gp3-about-page__leadership-image img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 30px 30px 0 0; }
+  .gp3-about-page__leadership-card-content { display: flex; width: 267px; height: 149px; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .gp3-about-page__leadership-card-copy { display: flex; width: 267px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .gp3-about-page__leadership-card-title { width: 267px; margin: 0; color: #111; font-size: 16px; font-weight: 700; line-height: 18.9px; }
+  .gp3-about-page__leadership-card-body { width: 267px; color: #6f6f6b; font-size: 16px; line-height: 26px; letter-spacing: -0.1px; }
+  .gp3-about-page__leadership-card-body p { margin: 0; }
+  .gp3-about-page__leadership-link { display: inline-flex; height: 24px; align-items: center; gap: 6px; color: #111; font-size: 14px; line-height: 24px; text-decoration: none; transition: color .3s ease-in-out; }
+  .gp3-about-page__leadership-link:hover { color: #ec0c7e; }
+  .gp3-about-page__leadership-link img { display: block; width: 16px; height: 16px; }
+  .gp3-about-page__vision-section { min-height: 712px; box-sizing: border-box; padding: 95px 0; background: var(--about-vision-background, #fbfaf8); }
+  .gp3-about-page__vision-inner { display: flex; width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max)); flex-direction: column; align-items: center; gap: 60px; }
+  .gp3-about-page__vision-intro { display: flex; width: 698px; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+  .gp3-about-page__vision-heading { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .gp3-about-page__vision-heading .gp3-about-page__eyebrow { width: 519px; margin: 0; }
+  .gp3-about-page__vision-heading h2 { width: 519px; margin: 0; font-size: 44px; line-height: 54px; }
+  .gp3-about-page__vision-body { width: 698px; color: #6f6f6b; font-size: 16px; line-height: 26px; }
+  .gp3-about-page__vision-body p { margin: 0; }
+  .gp3-about-page__vision-row { display: flex; width: 1326px; height: 306px; align-items: center; gap: 30px; }
+  .gp3-about-page__vision-media { width: 987px; height: 306px; overflow: hidden; border-radius: 30px; background: #f9f9f9; }
+  .gp3-about-page__vision-media img { display: block; width: 100%; height: 658px; margin-top: -252px; object-fit: cover; }
+  .gp3-about-page__vision-benefits { width: 309px; height: 306px; box-sizing: border-box; border-radius: 30px; background: #fff; }
+  .gp3-about-page__vision-benefits-inner { display: flex; width: 249px; height: 242px; margin: 32px 30px; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .gp3-about-page__vision-item { display: flex; width: 249px; height: 54px; align-items: center; gap: 20px; }
+  .gp3-about-page__vision-icon { display: flex; width: 42px; height: 42px; flex: 0 0 42px; align-items: center; justify-content: center; border-radius: 12px; background: #ec0c7e; }
+  .gp3-about-page__vision-icon img { display: block; width: 20px; height: 20px; object-fit: contain; }
+  .gp3-about-page__vision-item-copy { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; font-size: 16px; line-height: 26px; }
+  .gp3-about-page__vision-item-copy p { min-width: 100%; margin: 0; color: #111; font-weight: 700; }
+  .gp3-about-page__vision-item-copy div { color: #6f6f6b; white-space: nowrap; }
+  .gp3-about-page__vision-item-copy div p { color: inherit; font-weight: 400; }
+  .gp3-about-page__vision-divider { display: block; width: 249px; height: 0; }
+  @media screen and (min-width: 1327px) {
+    .gp3-about-page__hero-inner { width: 1326px; margin-right: 0 !important; margin-left: calc((100vw - 1326px) / 2) !important; left: calc((100vw - 100%) / 2); }
+    .gp3-about-page__feature-inner { width: 1326px; margin-right: 0 !important; margin-left: calc((100vw - 1326px) / 2) !important; position: relative; left: calc((100vw - 100%) / 2); }
+    .gp3-about-page__philosophy-inner { width: 1326px; margin-right: 0 !important; margin-left: calc((100vw - 1326px) / 2) !important; position: relative; left: calc((100vw - 100%) / 2); }
+    .gp3-about-page__leadership-inner { width: 1326px; margin-right: 0 !important; margin-left: calc((100vw - 1326px) / 2) !important; position: relative; left: calc((100vw - 100%) / 2); }
+    .gp3-about-page__vision-inner { width: 1326px; margin-right: 0 !important; margin-left: calc((100vw - 1326px) / 2) !important; position: relative; left: calc((100vw - 100%) / 2); }
+  }
+  @media screen and (max-width: 989px) {
+    .gp3-about-page__hero { height: auto; min-height: 520px; }
+    .gp3-about-page__hero-inner { width: min(calc(100% - 48px), var(--gp3-container-max)); height: auto; min-height: 520px; }
+    .gp3-about-page__hero-copy { position: relative; top: auto; left: auto; padding-top: 80px; }
+    .gp3-about-page__hero-foreground { position: relative; top: auto; right: auto; margin: 32px auto 0; }
+    .gp3-about-page__media-text { min-height: 0; grid-template-columns: 1fr; }
+    .gp3-about-page__media-text-media, .gp3-about-page__media-text--media-right .gp3-about-page__media-text-media { min-height: 480px; order: 1; }
+    .gp3-about-page__media-text-copy, .gp3-about-page__media-text--media-right .gp3-about-page__media-text-copy { order: 2; max-width: none; margin: 0; padding: 64px 48px; }
+    .gp3-about-page__card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gp3-about-page__feature { padding: 64px 0; }
+    .gp3-about-page__feature-top, .gp3-about-page__feature-intro, .gp3-about-page__feature-body { width: min(100%, 760px); }
+    .gp3-about-page__feature-row { height: auto; flex-direction: column; }
+    .gp3-about-page__feature-media, .gp3-about-page__feature-benefits { width: 100%; max-width: 987px; }
+    .gp3-about-page__feature-benefits { height: auto; }
+    .gp3-about-page__feature-benefits-inner { width: 100%; height: auto; gap: 24px; }
+    .gp3-about-page__feature-item, .gp3-about-page__feature-divider { width: 100%; }
+    .gp3-about-page__philosophy { padding: 64px 0; }
+    .gp3-about-page__philosophy-inner, .gp3-about-page__philosophy-intro, .gp3-about-page__philosophy-grid { width: min(100%, 760px); }
+    .gp3-about-page__philosophy-grid { height: auto; flex-wrap: wrap; }
+    .gp3-about-page__philosophy-card { flex: 1 1 calc(50% - 15px); }
+    .gp3-about-page__leadership { padding: 64px 0; }
+    .gp3-about-page__leadership-top, .gp3-about-page__leadership-intro, .gp3-about-page__leadership-body { width: min(100%, 839px); }
+    .gp3-about-page__leadership-grid { width: min(100%, 760px); height: auto; flex-wrap: wrap; }
+    .gp3-about-page__leadership-card { flex: 1 1 calc(50% - 15px); }
+    .gp3-about-page__vision-section { padding: 64px 0; }
+    .gp3-about-page__vision-inner, .gp3-about-page__vision-intro, .gp3-about-page__vision-body { width: min(100%, 698px); }
+    .gp3-about-page__vision-row { width: min(100%, 987px); height: auto; flex-direction: column; }
+    .gp3-about-page__vision-media, .gp3-about-page__vision-benefits { width: 100%; max-width: 987px; }
+    .gp3-about-page__vision-benefits { height: auto; }
+    .gp3-about-page__vision-benefits-inner { width: calc(100% - 60px); height: auto; }
+    .gp3-about-page__vision-item { width: 100%; }
+    .gp3-about-page__vision-divider { width: 100%; height: 0; }
+  }
+  @media screen and (max-width: 749px) {
+    .gp3-about-page__hero-inner { width: calc(100% - 40px); min-height: 520px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 32px; }
+    .gp3-about-page__hero-foreground { width: min(100%, 360px); max-width: 100%; height: auto; align-self: center; }
+    .gp3-about-page h1 { font-size: 44px; line-height: 52px; }
+    .gp3-about-page h2 { font-size: 36px; line-height: 44px; }
+    .gp3-about-page__media-text-media, .gp3-about-page__media-text--media-right .gp3-about-page__media-text-media { min-height: 320px; }
+    .gp3-about-page__media-text-copy, .gp3-about-page__media-text--media-right .gp3-about-page__media-text-copy { padding: 56px 20px; }
+    .gp3-about-page__statement, .gp3-about-page__cards, .gp3-about-page__vision { padding: 64px 0; }
+    .gp3-about-page__statement .gp3-container, .gp3-about-page__vision .gp3-container { width: calc(100% - 40px); }
+    .gp3-about-page__card-grid { grid-template-columns: 1fr; gap: 16px; }
+    .gp3-about-page__card { min-height: 0; }
+    .gp3-about-page__feature-heading h2 { width: 100%; font-size: 36px; line-height: 44px; }
+    .gp3-about-page__feature-body { width: 100%; }
+    .gp3-about-page__feature-media { height: 320px; }
+    .gp3-about-page__philosophy-heading .gp3-about-page__eyebrow, .gp3-about-page__philosophy-heading h2, .gp3-about-page__philosophy-body { width: 100%; }
+    .gp3-about-page__philosophy-grid { flex-direction: column; flex-wrap: nowrap; }
+    .gp3-about-page__philosophy-card { width: 100%; flex: 0 0 auto; }
+    .gp3-about-page__leadership-heading .gp3-about-page__eyebrow, .gp3-about-page__leadership-heading h2, .gp3-about-page__leadership-body { width: 100%; }
+    .gp3-about-page__leadership-grid { flex-direction: column; flex-wrap: nowrap; }
+    .gp3-about-page__leadership-card { width: 100%; min-width: 0; flex: 0 0 auto; }
+    .gp3-about-page__leadership-image { width: 100%; }
+    .gp3-about-page__leadership-card-content, .gp3-about-page__leadership-card-copy, .gp3-about-page__leadership-card-title, .gp3-about-page__leadership-card-body { width: calc(100% - 42px); }
+    .gp3-about-page__vision-heading .gp3-about-page__eyebrow, .gp3-about-page__vision-heading h2, .gp3-about-page__vision-body { width: 100%; }
+    .gp3-about-page__vision-heading h2 { font-size: 36px; line-height: 44px; }
+    .gp3-about-page__vision-media { height: 320px; }
+    .gp3-about-page__vision-media img { height: 658px; }
+    .gp3-about-page__vision-benefits-inner { margin: 30px 20px; width: calc(100% - 40px); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "GP3 About page",
+  "tag": "section",
+  "class": "section-gp3-about-page",
+  "settings": [],
+  "blocks": [
+    { "type": "hero", "name": "Hero", "settings": [
+      { "type": "image_picker", "id": "background_image", "label": "Background image" },
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FEF3F9" },
+      { "type": "text", "id": "image_alt", "label": "Background image alt text" },
+      { "type": "image_picker", "id": "foreground_image", "label": "Foreground image" },
+      { "type": "text", "id": "foreground_alt", "label": "Foreground image alt text", "default": "GevRx nutraceutical system" },
+      { "type": "text", "id": "fallback_asset", "label": "Fallback theme asset filename", "default": "gp3-about-hero-image.png", "info": "Used when no foreground image is selected." },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "About GP3" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "A better way to support your day." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Make this hero message your own from the theme editor.</p>" }
+    ] },
+    { "type": "media_text", "name": "Media and text", "settings": [
+      { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "media-left", "label": "Media left" }, { "value": "media-right", "label": "Media right" }], "default": "media-left" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our mission" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Clarity, integrity, and a complete system." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Tell your brand story here.</p>" },
+      { "type": "text", "id": "button_label", "label": "Button label" },
+      { "type": "url", "id": "button_link", "label": "Button link" }
+    ] },
+    { "type": "about_feature", "name": "About feature", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "about gameplan" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "GevRx™ Nutraceuticals" },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>GevRx™ is a scientist- and physician-led wellness and precision nutrition company focused on developing science-driven nutritional products and systems.</p>" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Our Mission" },
+      { "type": "url", "id": "button_link", "label": "Button link" },
+      { "type": "image_picker", "id": "image", "label": "Feature image" },
+      { "type": "text", "id": "fallback_asset", "label": "Fallback theme asset filename", "default": "gp3-about-feature-image.png" },
+      { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "GevRx nutraceuticals" }
+    ] },
+    { "type": "about_feature_item", "name": "About feature item", "settings": [
+      { "type": "image_picker", "id": "icon", "label": "Icon" },
+      { "type": "text", "id": "fallback_icon", "label": "Fallback theme icon filename" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Clinically informed formulations" }
+    ] },
+    { "type": "about_philosophy", "name": "About philosophy", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FBFAF8" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our philosophy" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Real science. Real life." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>We believe great nutrition should be rooted in science, built for real life, and easy to follow. That's why we created GamePlan - a complete daily system that simplifies your routine without compromising on quality, performance, or results.</p>" }
+    ] },
+    { "type": "about_philosophy_item", "name": "About philosophy item", "settings": [
+      { "type": "image_picker", "id": "icon", "label": "Icon" },
+      { "type": "text", "id": "fallback_icon", "label": "Fallback theme icon filename" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Evidence-based formulations" }
+    ] },
+    { "type": "about_leadership", "name": "About leadership", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "about gameplan" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "GevRx™ Nutraceuticals" },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>GevRx™ is a scientist- and physician-led wellness and precision nutrition company focused on developing science-driven nutritional products and systems.</p>" },
+      { "type": "text", "id": "button_label", "label": "Button label", "default": "Our Mission" },
+      { "type": "url", "id": "button_link", "label": "Button link" }
+    ] },
+    { "type": "about_leadership_item", "name": "About leadership item", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "fallback_asset", "label": "Fallback theme asset filename" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Scientific Leadership" },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Guided by scientists with deep expertise in nutrition and research, driving evidence-based innovation.</p>" },
+      { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] },
+    { "type": "about_vision", "name": "About vision", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FBFAF8" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "OUR VISION" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "A healthier, stronger you." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>We're not just building a supplement brand. We're building a movement one that makes science-backed nutrition a daily habit, not a complicated routine.</p>" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "fallback_asset", "label": "Fallback theme asset filename", "default": "gp3-about-vision-image.png" },
+      { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Woman meditating outdoors near a lake" }
+    ] },
+    { "type": "about_vision_item", "name": "About vision item", "settings": [
+      { "type": "image_picker", "id": "icon", "label": "Icon" },
+      { "type": "text", "id": "fallback_icon", "label": "Fallback theme icon filename" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Better Energy" },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Feel focused and ready.</p>" }
+    ] },
+    { "type": "statement", "name": "Statement", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our philosophy" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Systems thinking over trend chasing." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Use this section to explain the principles behind GP3.</p>" }
+    ] },
+    { "type": "cards", "name": "Cards section", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What guides us" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Built around the whole day." }
+    ] },
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "image_picker", "id": "icon", "label": "Icon" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Science-led" },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Thoughtful formulation and clear information.</p>" }
+    ] },
+    { "type": "vision", "name": "Vision", "settings": [
+      { "type": "color", "id": "background_color", "label": "Background color", "default": "#FEF3F9" },
+      { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our vision" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Make daily nutrition easier to understand and easier to follow." },
+      { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Use this section to describe the future you are building.</p>" },
+      { "type": "text", "id": "button_label", "label": "Button label" },
+      { "type": "url", "id": "button_link", "label": "Button link" }
+    ] }
+  ],
+  "presets": [
+    { "name": "GP3 About page", "blocks": [
+      { "type": "hero" },
+      { "type": "about_feature" },
+      { "type": "about_feature_item" },
+      { "type": "about_feature_item" },
+      { "type": "about_philosophy" },
+      { "type": "about_philosophy_item" },
+      { "type": "about_philosophy_item" },
+      { "type": "about_philosophy_item" },
+      { "type": "about_leadership" },
+      { "type": "about_leadership_item" },
+      { "type": "about_leadership_item" },
+      { "type": "about_leadership_item" },
+      { "type": "about_leadership_item" },
+      { "type": "about_philosophy_item" },
+      { "type": "about_feature_item" },
+      { "type": "media_text" },
+      { "type": "statement" },
+      { "type": "cards" },
+      { "type": "card" },
+      { "type": "card" },
+      { "type": "card" },
+      { "type": "card" },
+      { "type": "vision" }
+    ] }
+  ]
+}
+{% endschema %}

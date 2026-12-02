@@ -1,0 +1,731 @@
+<section
+  id="gp3-plan-comparison-{{ section.id }}"
+  class="gp3-plan-comparison{% if settings.animations_reveal_on_scroll and template.suffix == 'gp3-home' %} scroll-trigger animate--slide-in{% endif %}"
+  style="--gp3-plans-bg: {{ section.settings.background_color }}; --gp3-plans-accent: {{ section.settings.accent_color }}; --gp3-plans-card-bg: {{ section.settings.card_background_color }}; --gp3-plans-text: {{ section.settings.text_color }};"
+>
+  <div class="gp3-plan-comparison__container gp3-container">
+    <div class="gp3-plan-comparison__intro">
+      {% if section.settings.eyebrow != blank %}
+        <p class="gp3-plan-comparison__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="gp3-plan-comparison__heading">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.body != blank %}
+        <p class="gp3-plan-comparison__body">{{ section.settings.body | escape }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.settings.show_billing_toggle %}
+      <div class="gp3-plan-comparison__toggle" role="group" aria-label="Billing options">
+        <button class="gp3-plan-comparison__toggle-option is-active" type="button" aria-pressed="true" data-plan-toggle="subscription">
+          {{ section.settings.subscription_label | escape }}
+        </button>
+        <button class="gp3-plan-comparison__toggle-option" type="button" aria-pressed="false" data-plan-toggle="one-time">
+          {{ section.settings.one_time_label | escape }}
+        </button>
+      </div>
+    {% endif %}
+
+    <div class="gp3-plan-comparison__plans" data-plan-panel="subscription">
+      {% for block in section.blocks %}
+        <article class="gp3-plan-comparison__plan{% if block.settings.highlighted %} gp3-plan-comparison__plan--highlighted{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.highlighted and block.settings.highlight_label != blank %}
+            <div class="gp3-plan-comparison__popular">{{ block.settings.highlight_label | escape }}</div>
+          {% endif %}
+
+          {% if block.settings.eyebrow != blank %}
+            <p class="gp3-plan-comparison__plan-eyebrow">{{ block.settings.eyebrow | escape }}</p>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <h3 class="gp3-plan-comparison__plan-title">{{ block.settings.title | escape }}</h3>
+          {% endif %}
+
+          <div class="gp3-plan-comparison__price-wrap">
+            {% if block.settings.price != blank %}
+              <p class="gp3-plan-comparison__price">
+                <span class="gp3-plan-comparison__price-value">{{ block.settings.price | escape }}</span>
+                {% if block.settings.price_suffix != blank %}
+                  <span class="gp3-plan-comparison__price-suffix">/ {{ block.settings.price_suffix | escape }}</span>
+                {% endif %}
+              </p>
+            {% endif %}
+            {% if block.settings.savings != blank %}
+              <p class="gp3-plan-comparison__savings">{{ block.settings.savings | escape }}</p>
+            {% endif %}
+          </div>
+
+          {% assign features = block.settings.features | newline_to_br | split: '<br />' %}
+          {% if block.settings.features != blank %}
+            <ul class="gp3-plan-comparison__features">
+              {% for feature in features %}
+                {% assign feature_text = feature | strip_html | strip %}
+                {% if feature_text != blank %}
+                  <li>
+                    <span class="gp3-plan-comparison__check" aria-hidden="true">
+                      <img src="{{ 'gp3-plan-check.svg' | asset_url }}" alt="" width="9" height="6" loading="lazy">
+                    </span>
+                    <span>{{ feature_text | escape }}</span>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if block.settings.button_label != blank %}
+            <a class="gp3-plan-comparison__button" href="{{ block.settings.button_link | default: '#' }}">
+              {{ block.settings.button_label | escape }}
+            </a>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+
+    <article class="gp3-plan-comparison__one-time" data-plan-panel="one-time" hidden>
+      <div class="gp3-plan-comparison__one-time-copy">
+        {% if section.settings.one_time_badge != blank %}
+          <div class="gp3-plan-comparison__one-time-badge">{{ section.settings.one_time_badge | escape }}</div>
+        {% endif %}
+        {% if section.settings.one_time_heading != blank %}
+          <h3 class="gp3-plan-comparison__one-time-heading">{{ section.settings.one_time_heading | escape }}</h3>
+        {% endif %}
+        {% if section.settings.one_time_body != blank %}
+          <p class="gp3-plan-comparison__one-time-body">{{ section.settings.one_time_body | escape }}</p>
+        {% endif %}
+        {% if section.settings.one_time_features != blank %}
+          {% assign one_time_features = section.settings.one_time_features | newline_to_br | split: '<br />' %}
+          <ul class="gp3-plan-comparison__one-time-features">
+            {% for feature in one_time_features %}
+              {% assign one_time_feature_text = feature | strip_html | strip %}
+              {% if one_time_feature_text != blank %}
+                <li>
+                  <span class="gp3-plan-comparison__check" aria-hidden="true">
+                    <img src="{{ 'gp3-plan-check.svg' | asset_url }}" alt="" width="9" height="6" loading="lazy">
+                  </span>
+                  <span>{{ one_time_feature_text | escape }}</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="gp3-plan-comparison__one-time-purchase">
+        <div class="gp3-plan-comparison__one-time-purchase-main">
+          {% if section.settings.one_time_price != blank %}
+            <p class="gp3-plan-comparison__one-time-price">{{ section.settings.one_time_price | escape }}</p>
+          {% endif %}
+          {% if section.settings.one_time_purchase_label != blank %}
+            <p class="gp3-plan-comparison__one-time-purchase-label">{{ section.settings.one_time_purchase_label | escape }}</p>
+          {% endif %}
+          {% if section.settings.one_time_button_label != blank %}
+            <a class="gp3-plan-comparison__one-time-button" href="{{ section.settings.one_time_button_link | default: '#' }}">
+              {{ section.settings.one_time_button_label | escape }}
+            </a>
+          {% endif %}
+        </div>
+        {% if section.settings.one_time_note != blank %}
+          <p class="gp3-plan-comparison__one-time-note">{{ section.settings.one_time_note | escape }}</p>
+        {% endif %}
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  #gp3-plan-comparison-{{ section.id }} {
+    background: var(--gp3-plans-bg);
+    padding: 86px 0;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__container {
+    width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__intro {
+    width: 100%;
+    text-align: center;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__eyebrow {
+    margin: 0;
+    color: var(--gp3-color-text-accent, #ed168c);
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 18px;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__heading {
+    width: 1192px;
+    max-width: 100%;
+    height: 77px;
+    margin: 12px auto 0;
+    color: var(--gp3-plans-text, #111);
+    font-family: Roboto, var(--gp3-font-family), sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    line-height: 76px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__body {
+    width: 680px;
+    max-width: 100%;
+    margin: 16px auto 0;
+    color: var(--gp3-plans-text, #111);
+    font-family: var(--gp3-font-family);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 27px;
+    text-align: center;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__toggle {
+    display: flex;
+    align-items: center;
+    margin-top: 80px;
+    padding: 6px;
+    border-radius: 53px;
+    background: var(--gp3-color-bg-primary, #fff);
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__toggle-option {
+    height: 48px;
+    padding: 8px 25px;
+    border: 0;
+    border-radius: 49px;
+    background: transparent;
+    color: var(--gp3-color-text-secondary, #626262);
+    cursor: pointer;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__toggle-option:last-child {
+    width: 154px;
+    padding: 8px 21px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__toggle-option.is-active {
+    background: var(--gp3-plans-accent);
+    color: var(--gp3-color-text-inverse, #fff);
+    font-weight: 800;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plans {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+    margin-top: 60px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 272.81px;
+    gap: 46px;
+    width: calc(100% - 452px);
+    margin-top: 60px;
+    padding: 30px;
+    box-sizing: border-box;
+    border-radius: 30px;
+    background: #101010;
+    color: #fff;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time[hidden] {
+    display: none;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} [data-plan-panel][hidden] {
+    display: none !important;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-copy {
+    align-self: center;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-badge {
+    display: inline-flex;
+    align-items: flex-start;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(237, 22, 140, 0.15);
+    color: #ed168c;
+    font-family: var(--gp3-font-family);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-heading {
+    width: 100%;
+    margin: 19px 0 0;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 50px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-body {
+    width: 100%;
+    margin: 12px 0 0;
+    padding-bottom: 30px;
+    color: #c9c9c9;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24.8px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-features {
+    display: grid;
+    gap: 11px;
+    margin: 0;
+    padding: 24px 0 16px;
+    list-style: none;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-purchase {
+    display: flex;
+    min-height: 282px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    padding: 26px;
+    border-radius: 24px;
+    background: #1b1b1b;
+    overflow: hidden;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-purchase-main {
+    display: flex;
+    width: 100%;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-price {
+    position: relative;
+    z-index: 0;
+    margin: 0;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 42px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-purchase-label {
+    margin: 0;
+    padding-bottom: 24px;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 27px;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-button {
+    display: flex;
+    width: 100%;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0 20px;
+    border-radius: 46px;
+    background: #ed168c;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 21px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-note {
+    width: 221px;
+    margin: 18px 0 0;
+    color: #fff;
+    font-family: var(--gp3-font-family);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plan {
+    position: relative;
+    display: flex;
+    min-height: 350px;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 33px 20px 20px;
+    border-radius: 30px;
+    background: var(--gp3-plans-card-bg, #111);
+    color: var(--gp3-color-text-inverse, #fff);
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plan--highlighted {
+    background: var(--gp3-plans-accent);
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__popular {
+    position: absolute;
+    top: -13.34px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+    border-radius: 36px;
+    background: var(--gp3-color-bg-primary, #fff);
+    color: var(--gp3-plans-accent);
+    font-family: var(--gp3-font-family);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plan-eyebrow {
+    height: 30px;
+    margin: 0;
+    padding-bottom: 12px;
+    color: inherit;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plan-title {
+    height: 30px;
+    margin: 0;
+    padding-bottom: 12px;
+    color: inherit;
+    font-family: var(--gp3-font-family);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__price-wrap {
+    width: 218.391px;
+    padding: 30px 0 50px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__price {
+    margin: 0;
+    color: inherit;
+    font-family: var(--gp3-font-family);
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__price-value {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 42px;
+    letter-spacing: -1.12px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__price-suffix {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: -0.2px;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__savings {
+    margin: 0;
+    color: inherit;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 27px;
+    opacity: 0.8;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__features {
+    display: flex;
+    width: 100%;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 10px 0 30px;
+    list-style: none;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__check {
+    display: flex;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 3.5px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__check img {
+    display: block;
+    width: 9px;
+    height: auto;
+  }
+
+  #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__button {
+    display: flex;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 60px;
+    padding: 0 20px;
+    border-radius: 46px;
+    background: #fff;
+    color: #111;
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 21px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 1200px) {
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__heading {
+      font-size: 54px;
+      line-height: 64px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plans {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time {
+      width: 100%;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__features li {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #gp3-plan-comparison-{{ section.id }} {
+      padding: 64px 0;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__heading {
+      width: 100%;
+      height: auto;
+      font-size: 42px;
+      line-height: 50px;
+      white-space: normal;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__body {
+      width: 100%;
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__toggle {
+      margin-top: 48px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plans {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-heading {
+      font-size: 34px;
+      line-height: 42px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__one-time-features li {
+      white-space: normal;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__plan {
+      min-height: 350px;
+    }
+
+    #gp3-plan-comparison-{{ section.id }} .gp3-plan-comparison__features li {
+      white-space: normal;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById('gp3-plan-comparison-{{ section.id }}');
+    if (!root) return;
+    const panels = root.querySelectorAll('[data-plan-panel]');
+    root.querySelectorAll('[data-plan-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const selectedPlan = button.dataset.planToggle;
+        root.querySelectorAll('[data-plan-toggle]').forEach((option) => {
+          const active = option === button;
+          option.classList.toggle('is-active', active);
+          option.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.planPanel !== selectedPlan;
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "GP3 plan comparison",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose Your GamePlan" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Subscription first. Flexible commitment." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Keep GP3 as one complete flagship system. Compare commitment levels rather than presenting Morning or Evening as separate primary products." },
+    { "type": "checkbox", "id": "show_billing_toggle", "label": "Show billing toggle", "default": true },
+    { "type": "text", "id": "subscription_label", "label": "Subscription label", "default": "Subscribe & Save" },
+    { "type": "text", "id": "one_time_label", "label": "One-time label", "default": "One-Time" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#EDE5F4" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#7434A6" },
+    { "type": "color", "id": "card_background_color", "label": "Card background color", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Intro text color", "default": "#111111" },
+    { "type": "header", "content": "One-Time tab" },
+    { "type": "text", "id": "one_time_badge", "label": "One-Time badge", "default": "One-Time Purchase" },
+    { "type": "textarea", "id": "one_time_heading", "label": "One-Time heading", "default": "Get the complete GP3™ system without a subscription." },
+    { "type": "textarea", "id": "one_time_body", "label": "One-Time body", "default": "One 30-day GP3™ system with Morning, Afternoon and Evening formulas. No recurring billing and no subscription commitment." },
+    { "type": "textarea", "id": "one_time_features", "label": "One-Time features (one per line)", "default": "Complete Morning + Afternoon + Evening system\n90 stick packs · 30-day supply\nOne-time payment\nNo automatic renewal" },
+    { "type": "text", "id": "one_time_price", "label": "One-Time price", "default": "$489" },
+    { "type": "text", "id": "one_time_purchase_label", "label": "One-Time purchase label", "default": "One-time purchase" },
+    { "type": "text", "id": "one_time_button_label", "label": "One-Time button label", "default": "Add to cart $489" },
+    { "type": "url", "id": "one_time_button_link", "label": "One-Time button link" },
+    { "type": "textarea", "id": "one_time_note", "label": "One-Time note", "default": "No subscription. Purchase once and reorder whenever you choose." }
+  ],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Plan",
+      "settings": [
+        { "type": "checkbox", "id": "highlighted", "label": "Highlight this plan", "default": false },
+        { "type": "text", "id": "highlight_label", "label": "Highlight label", "default": "Most Popular" },
+        { "type": "text", "id": "eyebrow", "label": "Plan eyebrow", "default": "3 Months" },
+        { "type": "text", "id": "title", "label": "Plan title", "default": "The Complete System" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$359" },
+        { "type": "text", "id": "price_suffix", "label": "Price suffix", "default": "month" },
+        { "type": "text", "id": "savings", "label": "Savings", "default": "Save 5%" },
+        { "type": "textarea", "id": "features", "label": "Features (one per line)", "default": "All 3 formulas, shipped together\nAuto-renews monthly · Cancel anytime\nSkip or reschedule shipment\nPriority customer support\nFree shipping on all orders\nAccess to protocol guides" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose Your Plan" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GP3 plan comparison",
+      "blocks": [
+        {
+          "type": "plan",
+          "settings": {
+            "highlighted": true,
+            "highlight_label": "Most Popular",
+            "eyebrow": "3 Months",
+            "title": "The Complete System",
+            "price": "$359",
+            "price_suffix": "month",
+            "savings": "Save 5%",
+            "features": "All 3 formulas, shipped together\nAuto-renews monthly · Cancel anytime\nSkip or reschedule shipment\nPriority customer support\nFree shipping on all orders\nAccess to protocol guides"
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "eyebrow": "6 Months",
+            "title": "Morning Only",
+            "price": "$341.10",
+            "price_suffix": "month",
+            "savings": "Save 10%",
+            "features": "Morning / Activate formula\nAuto-renews monthly · Cancel anytime\nFree shipping on all orders"
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "eyebrow": "Annual",
+            "title": "Evening Only",
+            "price": "$322.15",
+            "price_suffix": "month",
+            "savings": "Save 15%",
+            "features": "Evening / Restore formula\nAuto-renews monthly · Cancel anytime\nFree shipping on all orders"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

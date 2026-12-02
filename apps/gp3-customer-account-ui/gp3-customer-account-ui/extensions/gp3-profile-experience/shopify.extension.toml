@@ -1,0 +1,14 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "GP3 Profile Experience"
+handle = "gp3-profile-experience"
+uid = "29cd6aaa-2b87-7d16-853d-efba35ca4a8afa20e665"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/ProfileBlock.jsx"
+target = "customer-account.profile.block.render"
+
+[extensions.capabilities]
+api_access = true

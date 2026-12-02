@@ -1,0 +1,108 @@
+<section id="gp3-how-it-works-{{ section.id }}" class="gp3-how-it-works">
+  <div class="gp3-how-it-works__stories">
+    {% for block in section.blocks %}
+      {% if block.type == 'story' %}
+        <article class="gp3-how-it-works__story gp3-how-it-works__story--{{ block.settings.image_position }}" {{ block.shopify_attributes }}>
+          <div class="gp3-how-it-works__story-media">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '640, 960, 1280, 1600', sizes: '50vw', alt: block.settings.image.alt | escape }}
+            {% elsif block.settings.fallback_asset != blank %}
+              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="960" height="720">
+            {% endif %}
+          </div>
+          <div class="gp3-how-it-works__story-content">
+            <div class="gp3-how-it-works__story-copy">
+              <h2>{{ block.settings.heading }}</h2>
+              <div class="gp3-how-it-works__body">{{ block.settings.body }}</div>
+            </div>
+            {% if block.settings.button_label != blank %}<a class="gp3-how-it-works__button" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }}</a>{% endif %}
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="gp3-how-it-works__benefits">
+    {% for block in section.blocks %}
+      {% if block.type == 'benefit' %}
+        <article class="gp3-how-it-works__benefit" {{ block.shopify_attributes }}>
+          {% assign benefit_icon_asset = blank %}
+          {% case block.settings.heading %}
+            {% when 'Energy + Focus' %}{% assign benefit_icon_asset = 'gp3-home-energy-icon.svg' %}
+            {% when 'Endurance + Performance' %}{% assign benefit_icon_asset = 'gp3-home-endurance-icon.svg' %}
+            {% when 'Recovery + Restore' %}{% assign benefit_icon_asset = 'gp3-home-recovery-icon.svg' %}
+            {% when 'Healthy Aging', 'Healthy Aging Framework' %}{% assign benefit_icon_asset = 'gp3-home-healthy-icon.svg' %}
+          {% endcase %}
+          {% if block.settings.icon != blank %}
+            {{ block.settings.icon | image_url: width: 96 | image_tag: loading: 'lazy', width: 50, height: 50, alt: '' }}
+          {% elsif benefit_icon_asset != blank %}
+            <img src="{{ benefit_icon_asset | asset_url }}" alt="" width="50" height="50">
+          {% endif %}
+          <h3>{{ block.settings.heading }}</h3>
+          <p>{{ block.settings.body }}</p>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #gp3-how-it-works-{{ section.id }} { background: #fff; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story { display: grid; grid-template-columns: 1fr 1fr; min-height: 63.1rem; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-media { overflow: hidden; background: #f4f4f4; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-content { display: flex; flex-direction: column; justify-content: center; width: 53.5rem; max-width: calc(100% - 8rem); margin: 0 auto; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-copy { display: flex; flex-direction: column; gap: 1.6rem; }
+  #gp3-how-it-works-{{ section.id }} h2 { margin: 0; color: #111; font-family: Nunito Sans, var(--gp3-font-family), sans-serif; font-size: 4.4rem; font-weight: 700; line-height: 1.2272727; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__body { color: #626262; font-size: 1.8rem; line-height: 2.8rem; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__body p { margin: 0; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__button { display: inline-flex; align-items: center; justify-content: center; width: fit-content; min-height: 4.8rem; margin-top: 3rem; padding: 1.2rem 2rem; border-radius: 999px; background: #ed168c; color: #fff; font-family: Nunito Sans, var(--gp3-font-family), sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 2.4rem; text-decoration: none; transition: background .3s ease-in-out, transform .3s ease-in-out; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__button:hover { background: #c80e74; transform: translateY(-2px); }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story--media-right .gp3-how-it-works__story-media { order: 2; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story--media-right .gp3-how-it-works__story-content { order: 1; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7.5rem; max-width: 132.7rem; min-height: 35rem; margin: 0 auto; padding: 9.5rem 0; box-sizing: border-box; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefit img { display: block; width: 5rem; height: 5rem; margin: 0 auto 2rem; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefit h3 { margin: 0 0 1rem; color: #111; font-size: 2.4rem; line-height: 3.2rem; }
+  #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefit p { margin: 0; color: #333; font-size: 1.8rem; line-height: 2.8rem; }
+  @media screen and (max-width: 989px) { #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story { grid-template-columns: 1fr; min-height: 0; } #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-media, #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story--media-right .gp3-how-it-works__story-media { order: 1; min-height: 42rem; } #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-content, #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story--media-right .gp3-how-it-works__story-content { order: 2; width: auto; max-width: none; padding: 8rem 6rem; } #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem 4rem; padding: 8rem 6rem; } }
+  @media screen and (max-width: 749px) { #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-media { min-height: 30rem; } #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__story-content { padding: 5.6rem 2rem; } #gp3-how-it-works-{{ section.id }} h2 { font-size: 3.6rem; line-height: 4.4rem; } #gp3-how-it-works-{{ section.id }} .gp3-how-it-works__benefits { grid-template-columns: 1fr; gap: 4rem; padding: 6rem 2rem; } }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 How it works",
+  "tag": "section",
+  "class": "section-gp3-how-it-works",
+  "settings": [],
+  "blocks": [
+    { "type": "story", "name": "Story band", "settings": [
+      { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "media-left", "label": "Image left" }, { "value": "media-right", "label": "Image right" }], "default": "media-left" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "fallback_asset", "label": "Fallback asset filename" },
+      { "type": "text", "id": "image_alt", "label": "Image alt text" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "richtext", "id": "body", "label": "Body" },
+      { "type": "text", "id": "button_label", "label": "Button label" },
+      { "type": "url", "id": "button_link", "label": "Button link" }
+    ] },
+    { "type": "benefit", "name": "Benefit card", "settings": [
+      { "type": "image_picker", "id": "icon", "label": "Icon" },
+      { "type": "text", "id": "heading", "label": "Heading" },
+      { "type": "textarea", "id": "body", "label": "Body" }
+    ] }
+  ],
+  "presets": [{ "name": "GP3 How it works", "blocks": [
+    { "type": "story", "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-why-formulations.png", "heading": "Why Three Formulations?", "body": "<p>Your body’s needs change throughout the day - from morning alertness to afternoon activity and evening recovery.</p><p>GP3™ organizes nutritional support around these changing rhythms with dedicated Morning, Afternoon, and Evening formulas.</p>", "button_label": "Why Timing Matters" } },
+    { "type": "story", "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-system.png", "heading": "Meet the GP3™ System", "body": "<p>GP3™ combines Morning Activation, Afternoon Performance, and Evening Restoration into one coordinated daily system. Each pre-portioned stick pack has its own ingredient profile and intended nutritional function.</p>", "button_label": "Explore the Three Formulas" } },
+    { "type": "story", "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-science.png", "heading": "The Science Behind GP3™", "body": "<p>GP3™ is built around thoughtful ingredient selection, formulation rationale, published human evidence, and quality standards. Explore the science behind the ingredients and the expertise guiding the complete system.</p>", "button_label": "See the Science Behind GP3" } },
+    { "type": "story", "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-simplify.png", "heading": "Simplify Your Supplement Routine", "body": "<p>Multiple bottles, serving sizes, and schedules can make daily supplementation complicated. GP3™ simplifies the routine into three convenient, pre-portioned formulas organized around your day.</p>", "button_label": "Discover the Daily Routine" } },
+    { "type": "story", "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-includes.png", "heading": "What Does $360 Include?", "body": "<p>Your 30-day GP3™ system includes three daily formulations and 90 pre-portioned stick packs. It brings ingredient transparency, formulation design, convenience, and quality information together in one complete system.</p>", "button_label": "See What's Included" } },
+    { "type": "story", "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-designed-for.png", "heading": "Who Is GP3™ Designed For?", "body": "<p>GP3™ is designed for active adults, professionals, fitness enthusiasts, and health-conscious consumers. It is for people who value consistency, convenience, and a structured approach to their daily nutritional routine.</p>", "button_label": "Is GP3 Right for Me?" } },
+    { "type": "story", "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-routine.png", "heading": "Start Your GP3™ Routine", "body": "<p>Get one organized 30-day system with Morning, Afternoon, and Evening nutritional support. Review the subscription details, pricing, shipping, billing, and cancellation terms before starting your routine.</p>", "button_label": "Start My GP3™ Routine - $360/Month" } },
+    { "type": "benefit", "settings": { "heading": "Energy + Focus", "body": "Morning-oriented support around cellular energy and focus." } },
+    { "type": "benefit", "settings": { "heading": "Endurance + Performance", "body": "Daytime positioning around sustained activity, output and performance." } },
+    { "type": "benefit", "settings": { "heading": "Recovery + Restore", "body": "Evening positioning around recovery, restoration and winding down." } },
+    { "type": "benefit", "settings": { "heading": "Healthy Aging", "body": "A framework for cellular and metabolic health." } }
+  ] }]
+}
+{% endschema %}

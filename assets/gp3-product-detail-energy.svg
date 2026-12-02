@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="product-detail_energy-icon" clip-path="url(#clip0_0_4)">
+<circle id="Ellipse 23" cx="29.5" cy="23" r="21" fill="#FBEDEC"/>
+<g id="Group">
+<path id="Vector" d="M44.824 25C44.824 35.9485 35.9485 44.824 25 44.824C14.0515 44.824 5.17598 35.9485 5.17598 25C5.17598 14.0515 14.0515 5.17598 25 5.17598C35.9485 5.17598 44.824 14.0515 44.824 25Z" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+<path id="Vector_2" d="M35.1362 24.9995C35.1362 30.5976 30.5981 35.1357 25 35.1357C19.4019 35.1357 14.8638 30.5976 14.8638 24.9995C14.8638 19.4014 19.4019 14.8633 25 14.8633C30.5981 14.8633 35.1362 19.4014 35.1362 24.9995Z" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+<path id="Vector_3" d="M28.5215 25C28.5215 26.9449 26.9449 28.5215 25 28.5215C23.0551 28.5215 21.4785 26.9449 21.4785 25C21.4785 23.0551 23.0551 21.4785 25 21.4785C26.9449 21.4785 28.5215 23.0551 28.5215 25Z" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+<path id="Vector_4" d="M25 1.46484V8.88701M1.46484 25H8.88701M25 48.5352V41.113M48.5352 25H41.113" stroke-width="2" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="50" height="50" fill="white"/>
+</clipPath>
+</defs>
+</svg>

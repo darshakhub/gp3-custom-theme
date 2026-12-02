@@ -10,3 +10,6 @@ Thumbs.db
 .shopify
 node_modules
 *.zip
+backups/
+.remote-testimonials-check/
+apps/gp3-customer-account/gp3-customer-account/

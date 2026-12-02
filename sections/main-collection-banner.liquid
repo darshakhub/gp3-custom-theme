@@ -9,8 +9,8 @@
   }
 {%- endstyle -%}
 
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+<div class="collection-hero gp3-collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="collection-hero__inner gp3-container {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
@@ -44,6 +44,72 @@
     {%- endif -%}
   </div>
 </div>
+
+{% stylesheet %}
+  .gp3-collection-hero {
+    background: var(--gp3-color-bg-secondary) !important;
+    border-bottom: 0.1rem solid var(--gp3-color-border-default);
+  }
+
+  .gp3-collection-hero .collection-hero__inner {
+    min-height: 30rem;
+    padding-top: var(--gp3-space-section-desktop);
+    padding-bottom: var(--gp3-space-section-desktop);
+  }
+
+  .gp3-collection-hero .collection-hero__text-wrapper {
+    max-width: 76rem;
+  }
+
+  .gp3-collection-hero .collection-hero__title {
+    margin: 0;
+    color: var(--gp3-color-text-primary);
+    font-size: clamp(3.6rem, 4vw, 5.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .gp3-collection-hero .collection-hero__description {
+    max-width: 68rem;
+    margin-top: var(--gp3-space-lg);
+    color: var(--gp3-color-text-secondary);
+    font-size: 1.8rem;
+    line-height: 1.55;
+  }
+
+  .gp3-collection-hero .collection-hero__description p {
+    margin: 0;
+  }
+
+  .gp3-collection-hero .collection-hero__image-container {
+    overflow: hidden;
+    border-radius: var(--gp3-radius-card);
+    border: 0.1rem solid var(--gp3-color-border-default);
+  }
+
+  .gp3-collection-hero .collection-hero__image-container img {
+    object-fit: cover;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-collection-hero .collection-hero__inner {
+      min-height: 0;
+      padding-top: var(--gp3-space-section-mobile);
+      padding-bottom: var(--gp3-space-section-mobile);
+    }
+
+    .gp3-collection-hero .collection-hero__title {
+      font-size: 3.6rem;
+      line-height: 1.12;
+    }
+
+    .gp3-collection-hero .collection-hero__description {
+      margin-top: var(--gp3-space-md);
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

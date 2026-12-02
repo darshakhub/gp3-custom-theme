@@ -1,75 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+    "custom_liquid_9xMFGJ": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "custom_liquid": "<section class=\"gp3-hero\">\n  <div class=\"gp3-hero__glow gp3-hero__glow--left\"></div>\n  <div class=\"gp3-hero__glow gp3-hero__glow--right\"></div>\n\n  <div class=\"gp3-hero__inner\">\n\n    <div class=\"gp3-hero__eyebrow\">\n      THREE FORMULAS. THREE MOMENTS. ONE SIMPLE ROUTINE.\n    </div>\n\n    <h1 class=\"gp3-hero__heading\">\n      Your body runs on a rhythm.\n      <span>Your nutrition should too.</span>\n    </h1>\n\n    <p class=\"gp3-hero__description\">\n      GP3™ brings Morning, Afternoon, and Evening nutrition together\n      in one coordinated daily system designed to make your routine\n      simple, structured, and consistent.\n    </p>\n\n    <div class=\"gp3-hero__phases\">\n\n      <div class=\"gp3-hero__phase gp3-hero__phase--morning\">\n        <span class=\"gp3-hero__dot\"></span>\n        <span class=\"gp3-hero__phase-time\">MORNING</span>\n        <strong>Activate</strong>\n      </div>\n\n      <span class=\"gp3-hero__divider\"></span>\n\n      <div class=\"gp3-hero__phase gp3-hero__phase--afternoon\">\n        <span class=\"gp3-hero__dot\"></span>\n        <span class=\"gp3-hero__phase-time\">AFTERNOON</span>\n        <strong>Perform</strong>\n      </div>\n\n      <span class=\"gp3-hero__divider\"></span>\n\n      <div class=\"gp3-hero__phase gp3-hero__phase--evening\">\n        <span class=\"gp3-hero__dot\"></span>\n        <span class=\"gp3-hero__phase-time\">EVENING</span>\n        <strong>Restore</strong>\n      </div>\n\n    </div>\n\n    <div class=\"gp3-hero__actions\">\n\n      <a\n        href=\"/products/gp3-complete-daily-nutraceutical-system\"\n        class=\"gp3-hero__button gp3-hero__button--primary\"\n      >\n        Preorder Now\n        <span aria-hidden=\"true\">→</span>\n      </a>\n\n      <a\n        href=\"/products/gp3-complete-daily-nutraceutical-system\"\n        class=\"gp3-hero__button gp3-hero__button--secondary\"\n      >\n        Discover the GP3™ System\n      </a>\n\n    </div>\n\n  </div>\n</section>\n\n<style>\n\n.gp3-hero {\n  position: relative;\n  isolation: isolate;\n  overflow: hidden;\n\n  background:\n    linear-gradient(\n      180deg,\n      #ffffff 0%,\n      #fffafd 100%\n    );\n\n  color: #111111;\n}\n\n\n/* =========================\n   BACKGROUND DETAILS\n========================= */\n\n.gp3-hero::before {\n  content: \"\";\n\n  position: absolute;\n  top: 0;\n  left: 50%;\n\n  width: min(88%, 1180px);\n  height: 1px;\n\n  transform: translateX(-50%);\n\n  background:\n    linear-gradient(\n      90deg,\n      transparent,\n      rgba(237, 22, 140, 0.35),\n      transparent\n    );\n}\n\n\n.gp3-hero__glow {\n  position: absolute;\n\n  width: 420px;\n  height: 420px;\n\n  border-radius: 50%;\n\n  filter: blur(70px);\n\n  opacity: 0.13;\n\n  pointer-events: none;\n\n  z-index: -1;\n}\n\n\n.gp3-hero__glow--left {\n  top: 20%;\n  left: -220px;\n\n  background: #F58220;\n}\n\n\n.gp3-hero__glow--right {\n  right: -220px;\n  bottom: 5%;\n\n  background: #ED168C;\n}\n\n\n/* =========================\n   CONTAINER\n========================= */\n\n.gp3-hero__inner {\n  width: min(100% - 48px, 1180px);\n\n  min-height: 700px;\n\n  margin: 0 auto;\n\n  padding: 100px 0 96px;\n\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n\n  text-align: center;\n}\n\n\n/* =========================\n   EYEBROW\n========================= */\n\n.gp3-hero__eyebrow {\n  margin-bottom: 24px;\n\n  color: #ED168C;\n\n  font-size: 12px;\n  line-height: 1.4;\n\n  font-weight: 700;\n\n  letter-spacing: 0.18em;\n\n  text-transform: uppercase;\n}\n\n\n/* =========================\n   HEADING\n========================= */\n\n.gp3-hero__heading {\n  max-width: 1050px;\n\n  margin: 0;\n\n  color: #111111;\n\n  font-size: clamp(54px, 7vw, 96px);\n\n  line-height: 0.98;\n\n  font-weight: 700;\n\n  letter-spacing: -0.055em;\n}\n\n\n.gp3-hero__heading span {\n  display: block;\n\n  color: #ED168C;\n}\n\n\n/* =========================\n   DESCRIPTION\n========================= */\n\n.gp3-hero__description {\n  max-width: 700px;\n\n  margin: 30px auto 0;\n\n  color: #626262;\n\n  font-size: 18px;\n\n  line-height: 1.7;\n}\n\n\n/* =========================\n   PHASE SYSTEM\n========================= */\n\n.gp3-hero__phases {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n\n  gap: 26px;\n\n  margin-top: 44px;\n\n  padding: 20px 30px;\n\n  border: 1px solid #EBEBEB;\n\n  border-radius: 999px;\n\n  background: rgba(255, 255, 255, 0.82);\n\n  backdrop-filter: blur(12px);\n\n  box-shadow:\n    0 10px 40px rgba(17, 17, 17, 0.04);\n}\n\n\n.gp3-hero__phase {\n  position: relative;\n\n  display: grid;\n\n  grid-template-columns: auto auto;\n  grid-template-rows: auto auto;\n\n  column-gap: 9px;\n\n  align-items: center;\n\n  text-align: left;\n}\n\n\n.gp3-hero__dot {\n  grid-row: 1 / 3;\n\n  width: 10px;\n  height: 10px;\n\n  border-radius: 50%;\n}\n\n\n.gp3-hero__phase-time {\n  color: #626262;\n\n  font-size: 9px;\n\n  line-height: 1.2;\n\n  font-weight: 700;\n\n  letter-spacing: 0.13em;\n}\n\n\n.gp3-hero__phase strong {\n  margin-top: 2px;\n\n  color: #111111;\n\n  font-size: 15px;\n\n  line-height: 1.2;\n\n  font-weight: 700;\n}\n\n\n/* Morning */\n\n.gp3-hero__phase--morning .gp3-hero__dot {\n  background: #F58220;\n}\n\n\n/* Afternoon */\n\n.gp3-hero__phase--afternoon .gp3-hero__dot {\n  background: #1675D1;\n}\n\n\n/* Evening */\n\n.gp3-hero__phase--evening .gp3-hero__dot {\n  background: #7434A4;\n}\n\n\n.gp3-hero__divider {\n  width: 1px;\n  height: 32px;\n\n  background: #EBEBEB;\n}\n\n\n/* =========================\n   BUTTONS\n========================= */\n\n.gp3-hero__actions {\n  display: flex;\n  flex-wrap: wrap;\n\n  justify-content: center;\n\n  gap: 14px;\n\n  margin-top: 42px;\n}\n\n\n.gp3-hero__button {\n  min-height: 52px;\n\n  display: inline-flex;\n\n  align-items: center;\n  justify-content: center;\n\n  gap: 12px;\n\n  padding: 0 28px;\n\n  border-radius: 999px;\n\n  font-size: 14px;\n\n  line-height: 1;\n\n  font-weight: 700;\n\n  text-decoration: none;\n\n  transition:\n    transform 0.2s ease,\n    background-color 0.2s ease,\n    color 0.2s ease,\n    border-color 0.2s ease;\n}\n\n\n/* Primary */\n\n.gp3-hero__button--primary {\n  background: #ED168C;\n\n  border: 1px solid #ED168C;\n\n  color: #ffffff;\n}\n\n\n.gp3-hero__button--primary:hover {\n  background: #d8107c;\n\n  border-color: #d8107c;\n\n  color: #ffffff;\n\n  transform: translateY(-2px);\n}\n\n\n/* Secondary */\n\n.gp3-hero__button--secondary {\n  background: #ffffff;\n\n  border: 1px solid #D9D9D5;\n\n  color: #111111;\n}\n\n\n.gp3-hero__button--secondary:hover {\n  background: #111111;\n\n  border-color: #111111;\n\n  color: #ffffff;\n\n  transform: translateY(-2px);\n}\n\n\n.gp3-hero__button:focus-visible {\n  outline: 2px solid #ED168C;\n\n  outline-offset: 3px;\n}\n\n\n/* =========================\n   TABLET\n========================= */\n\n@media screen and (max-width: 989px) {\n\n  .gp3-hero__inner {\n    width: min(100% - 40px, 850px);\n\n    min-height: 620px;\n\n    padding: 80px 0;\n  }\n\n\n  .gp3-hero__heading {\n    font-size: clamp(50px, 9vw, 76px);\n  }\n\n}\n\n\n/* =========================\n   MOBILE\n========================= */\n\n@media screen and (max-width: 749px) {\n\n  .gp3-hero__inner {\n    width: calc(100% - 32px);\n\n    min-height: auto;\n\n    padding: 64px 0;\n  }\n\n\n  .gp3-hero__eyebrow {\n    max-width: 300px;\n\n    margin-bottom: 20px;\n\n    font-size: 10px;\n  }\n\n\n  .gp3-hero__heading {\n    font-size: clamp(42px, 13vw, 58px);\n\n    line-height: 1;\n  }\n\n\n  .gp3-hero__description {\n    margin-top: 22px;\n\n    font-size: 16px;\n\n    line-height: 1.65;\n  }\n\n\n  .gp3-hero__phases {\n    width: 100%;\n\n    flex-direction: column;\n\n    align-items: stretch;\n\n    gap: 16px;\n\n    margin-top: 34px;\n\n    padding: 22px;\n\n    border-radius: 20px;\n  }\n\n\n  .gp3-hero__phase {\n    display: grid;\n\n    grid-template-columns: 16px 1fr;\n\n    padding: 2px 0;\n  }\n\n\n  .gp3-hero__divider {\n    width: 100%;\n\n    height: 1px;\n  }\n\n\n  .gp3-hero__actions {\n    width: 100%;\n\n    flex-direction: column;\n\n    margin-top: 32px;\n  }\n\n\n  .gp3-hero__button {\n    width: 100%;\n  }\n\n}\n\n\n/* =========================\n   REDUCED MOTION\n========================= */\n\n@media (prefers-reduced-motion: reduce) {\n\n  .gp3-hero__button {\n    transition: none;\n  }\n\n}\n\n</style>",
+        "color_scheme": "",
+        "padding_top": 28,
+        "padding_bottom": 28
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "custom_liquid_9xMFGJ"
   ]
 }

@@ -1,0 +1,448 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp3_home_hero": {
+      "type": "gp3-home-hero",
+      "settings": {
+        "background_color": "#111111",
+        "image_alt": "GP3 product box",
+        "eyebrow_color": "#ed168c",
+        "eyebrow_partner_color": "#ffffff",
+        "heading_color": "#ffffff",
+        "heading_accent_color": "#ed168c",
+        "price_color": "#ffffff",
+        "supporting_color": "#f38120",
+        "eyebrow_brand": "GP3 Nutraceuticals",
+        "eyebrow_partner": "Powered by GevRx™",
+        "heading_regular": "Your body runs\non a rhythm.",
+        "heading_accent": "Your nutrition\nshould too.",
+        "primary_label": "Discover the GP3™ System",
+        "primary_link": "/products/gp3-complete-daily-nutraceutical-system",
+        "secondary_label": "See What's Inside",
+        "secondary_link": "",
+        "primary_button_background": "#ed168c",
+        "primary_button_color": "#ffffff",
+        "secondary_button_background": "#ffffff",
+        "secondary_button_color": "#ed168c",
+        "price_label": "Starting at $359/month",
+        "supporting_line_one": "Three formulas. Three moments. One simple routine.",
+        "supporting_line_two": "Own your morning. Power your afternoon. Restore your evening"
+      }
+    },
+    "gp3_daily_rhythm_fkepXa": {
+      "type": "gp3-daily-rhythm",
+      "blocks": {
+        "rhythm_card_wwDgyB": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Morning",
+            "heading": "Activate",
+            "body": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>",
+            "icon": "shopify://shop_images/product-detail_morning_icon_1.png"
+          }
+        },
+        "rhythm_card_39bVCD": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Afternoon",
+            "heading": "Perform",
+            "body": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>",
+            "icon": "shopify://shop_images/product-detail_afternoon_icon_1.png"
+          }
+        },
+        "rhythm_card_HP4Bak": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Evening",
+            "heading": "Restore",
+            "body": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>",
+            "icon": "shopify://shop_images/product-detail_evening_icon_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "rhythm_card_wwDgyB",
+        "rhythm_card_39bVCD",
+        "rhythm_card_HP4Bak"
+      ],
+      "name": "GP3 Daily Rhythm",
+      "settings": {
+        "eyebrow": "Daily Rhythm",
+        "heading_line_one": "Three parts of your day.",
+        "heading_line_two": "One GamePlan.",
+        "cta_label": "Explore the Three Formulas",
+        "cta_link": ""
+      }
+    },
+    "gp3_process_steps_xCKPUE": {
+      "type": "gp3-process-steps",
+      "blocks": {
+        "step_nN3FNt": {
+          "type": "step",
+          "settings": {
+            "heading": "Open the right stick pack",
+            "body": "Choose the Morning, Afternoon or Evening stick pack.",
+            "image": "shopify://shop_images/product-detail_open.png"
+          }
+        },
+        "step_BiCcF9": {
+          "type": "step",
+          "settings": {
+            "heading": "Pour into your drink",
+            "body": "Mix 1 stick pack with 8–12 oz of water.",
+            "image": "shopify://shop_images/product-detail_pour.png"
+          }
+        },
+        "step_Ct3BcA": {
+          "type": "step",
+          "settings": {
+            "heading": "Mix until ready",
+            "body": "Shake or stir until fully dissolved.",
+            "image": "shopify://shop_images/product-detail_mix.png"
+          }
+        },
+        "step_XzHKK3": {
+          "type": "step",
+          "settings": {
+            "heading": "Move on with your day",
+            "body": "Consume immediately and continue with your day.",
+            "image": "shopify://shop_images/product-detail_move.png"
+          }
+        }
+      },
+      "block_order": [
+        "step_nN3FNt",
+        "step_BiCcF9",
+        "step_Ct3BcA",
+        "step_XzHKK3"
+      ],
+      "name": "GP3 Open Pour Mix Go",
+      "settings": {
+        "eyebrow": "Simple by design",
+        "heading_line_one": "Open. Pour.",
+        "heading_line_two": "Mix. Go.",
+        "body": "<p>One simple ritual, repeated across the day. Mix each stick pack with 8–12 oz of water and consume once fully dissolved.</p>",
+        "primary_label": "Start GP3 - $379 / Month",
+        "primary_link": "",
+        "secondary_label": "Explore Ingredients",
+        "secondary_link": ""
+      }
+    },
+    "gp3_benefits_advantage": {
+      "type": "gp3-benefits-row",
+      "blocks": {
+        "benefit_energy": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Energy + Focus",
+            "body": "Morning-oriented support around cellular energy and focus."
+          }
+        },
+        "benefit_endurance": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Endurance + Performance",
+            "body": "Daytime positioning around sustained activity, output and performance."
+          }
+        },
+        "benefit_recovery": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Recovery + Restore",
+            "body": "Evening positioning around recovery, restoration and winding down."
+          }
+        },
+        "benefit_healthy": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Healthy Aging",
+            "body": "A framework for cellular and metabolic health."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_energy",
+        "benefit_endurance",
+        "benefit_recovery",
+        "benefit_healthy"
+      ],
+      "settings": {
+        "eyebrow": "The GP3 advantage",
+        "heading": "Built for every part of your day.",
+        "body": "Thoughtful daily support for your focus, performance, recovery, and long-term wellbeing."
+      }
+    },
+    "gp3_difference": {
+      "type": "gp3-difference",
+      "blocks": {
+        "pill_1": {
+          "type": "pill",
+          "settings": {
+            "label": "26 nutraceuticals"
+          }
+        },
+        "pill_2": {
+          "type": "pill",
+          "settings": {
+            "label": "3 daily moments"
+          }
+        },
+        "pill_3": {
+          "type": "pill",
+          "settings": {
+            "label": "1 complete regimen"
+          }
+        }
+      },
+      "block_order": [
+        "pill_1",
+        "pill_2",
+        "pill_3"
+      ],
+      "settings": {
+        "visual_count": "26",
+        "visual_label": "Nutraceuticals",
+        "eyebrow": "What makes GP3 different",
+        "heading_line_one": "Broad daily formulation.",
+        "heading_line_two": "One organized system.",
+        "body": "Instead of asking you to build a routine from individual bottles, GP3 organizes a broad nutraceutical framework across Morning, Afternoon and Evening.",
+        "cta_label": "See What's Included",
+        "cta_link": "",
+        "background_color": "#111111",
+        "text_color": "#ffffff",
+        "accent_color": "#ed168c"
+      }
+    },
+    "gp3_science_framework": {
+      "type": "gp3-science-framework",
+      "blocks": {
+        "science_energy": {
+          "type": "science_card",
+          "settings": {
+            "heading": "Cellular Energy",
+            "body": "NAD+ pathways, mitochondrial function and energy metabolism."
+          }
+        },
+        "science_renewal": {
+          "type": "science_card",
+          "settings": {
+            "heading": "Cellular Renewal",
+            "body": "Autophagy, mitophagy and healthy-cell maintenance pathways."
+          }
+        },
+        "science_metabolic": {
+          "type": "science_card",
+          "settings": {
+            "heading": "Metabolic health",
+            "body": "Glucose regulation, nutrient sensing and metabolic function."
+          }
+        },
+        "science_recovery": {
+          "type": "science_card",
+          "settings": {
+            "heading": "Recovery + Resilience",
+            "body": "Stress response, inflammatory balance, cognition and recovery."
+          }
+        }
+      },
+      "block_order": [
+        "science_energy",
+        "science_renewal",
+        "science_metabolic",
+        "science_recovery"
+      ],
+      "settings": {
+        "eyebrow": "The Science",
+        "heading": "Credibility without complexity.",
+        "body": "Use four compact cards to introduce the science framework without turning the homepage into a research paper.",
+        "cta_label": "See the Science Behind GP3",
+        "cta_link": "",
+        "background_color": "#eaf3fc",
+        "card_background_color": "#ffffff",
+        "card_border_color": "#d8e7f5",
+        "icon_background_color": "#1775cf"
+      }
+    },
+    "gp3_trust_credibility": {
+      "type": "gp3-trust-credibility",
+      "blocks": {
+        "tag_physician": {
+          "type": "expertise_tag",
+          "settings": {
+            "label": "Physician Led"
+          }
+        },
+        "tag_scientist": {
+          "type": "expertise_tag",
+          "settings": {
+            "label": "Scientist Led"
+          }
+        },
+        "tag_systems": {
+          "type": "expertise_tag",
+          "settings": {
+            "label": "Systems Biology"
+          }
+        },
+        "tag_performance": {
+          "type": "expertise_tag",
+          "settings": {
+            "label": "Performance Focus"
+          }
+        }
+      },
+      "block_order": [
+        "tag_physician",
+        "tag_scientist",
+        "tag_systems",
+        "tag_performance"
+      ],
+      "settings": {
+        "eyebrow": "Trust + Credibility",
+        "heading": "Scientist and physician led.",
+        "intro_body": "A physician-and-scientist-led daily nutraceutical system organized around three key moments of your day.",
+        "expert_image_alt": "GP3 seal of approval",
+        "statement": "“We set out with a simple mission: to bring clarity, integrity, and real science back to longevity and performance.”",
+        "statement_body": "GP3 was created around systems thinking: ingredients selected with intention, used within a complete protocol, and positioned around performance, recovery and healthy aging rather than trend-driven supplementation.",
+        "doug_signature_alt": "Dr. Doug, MD, Co-Founder",
+        "nick_signature_alt": "Dr. Nick, PhD, Co-Founder",
+        "background_color": "#ffffff",
+        "accent_color": "#ed168c",
+        "text_color": "#111111",
+        "secondary_color": "#626262"
+      }
+    },
+    "gp3_plan_comparison": {
+      "type": "gp3-plan-comparison",
+      "blocks": {
+        "plan_complete": {
+          "type": "plan",
+          "settings": {
+            "highlighted": true,
+            "highlight_label": "Most Popular",
+            "eyebrow": "3 Months",
+            "title": "The Complete System",
+            "price": "$359",
+            "price_suffix": "month",
+            "savings": "Save 5%",
+            "features": "All 3 formulas, shipped together\nAuto-renews monthly · Cancel anytime\nSkip or reschedule shipment\nPriority customer support\nFree shipping on all orders\nAccess to protocol guides",
+            "button_label": "Choose Your Plan",
+            "button_link": ""
+          }
+        },
+        "plan_morning": {
+          "type": "plan",
+          "settings": {
+            "highlighted": false,
+            "highlight_label": "Most Popular",
+            "eyebrow": "6 Months",
+            "title": "Morning Only",
+            "price": "$341.10",
+            "price_suffix": "month",
+            "savings": "Save 10%",
+            "features": "Morning / Activate formula\nAuto-renews monthly · Cancel anytime\nFree shipping on all orders",
+            "button_label": "Choose Your Plan",
+            "button_link": ""
+          }
+        },
+        "plan_evening": {
+          "type": "plan",
+          "settings": {
+            "highlighted": false,
+            "highlight_label": "Most Popular",
+            "eyebrow": "Annual",
+            "title": "Evening Only",
+            "price": "$322.15",
+            "price_suffix": "month",
+            "savings": "Save 15%",
+            "features": "Evening / Restore formula\nAuto-renews monthly · Cancel anytime\nFree shipping on all orders",
+            "button_label": "Choose Your Plan",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "plan_complete",
+        "plan_morning",
+        "plan_evening"
+      ],
+      "settings": {
+        "eyebrow": "Choose Your GamePlan",
+        "heading": "Subscription first. Flexible commitment.",
+        "body": "Keep GP3 as one complete flagship system. Compare commitment levels rather than presenting Morning or Evening as separate primary products.",
+        "show_billing_toggle": true,
+        "subscription_label": "Subscribe & Save",
+        "one_time_label": "One-Time",
+        "background_color": "#ede5f4",
+        "accent_color": "#7434a6",
+        "card_background_color": "#111111",
+        "text_color": "#111111",
+        "one_time_badge": "One-Time Purchase",
+        "one_time_heading": "Get the complete GP3™ system without a subscription.",
+        "one_time_body": "One 30-day GP3™ system with Morning, Afternoon and Evening formulas. No recurring billing and no subscription commitment.",
+        "one_time_features": "Complete Morning + Afternoon + Evening system\n90 stick packs · 30-day supply\nOne-time payment\nNo automatic renewal",
+        "one_time_price": "$489",
+        "one_time_purchase_label": "One-time purchase",
+        "one_time_button_label": "Add to cart $489",
+        "one_time_button_link": "",
+        "one_time_note": "No subscription. Purchase once and reorder whenever you choose."
+      }
+    },
+    "gp3_faq_QrE9Vc": {
+      "type": "gp3-faq",
+      "blocks": {
+        "faq_tPBy4L": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I take GP3™?",
+            "answer": "<p>Take one GP3™ stick pack in the Morning, one in the Afternoon, and one in the Evening according to the recommended daily timing. Mix each stick pack with 8–12 oz of water, shake or stir until fully dissolved, and consume immediately.</p>"
+          }
+        },
+        "faq_3xjeff": {
+          "type": "faq",
+          "settings": {
+            "question": "Is GP3™ available as a subscription?",
+            "answer": "<p>Yes. GP3™ can be purchased through a recurring subscription designed to keep your monthly routine consistent. Subscription options may include savings based on the selected commitment term. A one-time purchase option is also available.</p>"
+          }
+        },
+        "faq_cVKBPU": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I see the full ingredient information?",
+            "answer": "<p>You can explore the full ingredient information, formulation details, and Supplement Facts through the Ingredients section of the website. Each formula is presented with information about what is included and its intended nutritional role.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_tPBy4L",
+        "faq_3xjeff",
+        "faq_cVKBPU"
+      ],
+      "name": "GP3 FAQ",
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions",
+        "open_first": true
+      }
+    }
+  },
+  "order": [
+    "gp3_home_hero",
+    "gp3_daily_rhythm_fkepXa",
+    "gp3_process_steps_xCKPUE",
+    "gp3_benefits_advantage",
+    "gp3_difference",
+    "gp3_science_framework",
+    "gp3_trust_credibility",
+    "gp3_plan_comparison",
+    "gp3_faq_QrE9Vc"
+  ]
+}

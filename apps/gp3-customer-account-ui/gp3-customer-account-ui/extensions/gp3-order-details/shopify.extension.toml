@@ -1,0 +1,15 @@
+# Order-specific full-page customer account extension used by GP3 order links.
+api_version = "2026-10"
+
+[[extensions]]
+name = "gp3-order-details"
+handle = "gp3-order-details"
+uid = "b2751464-9c69-f989-bff9-02e0931ce73de9349fb2"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/OrderDetailsPage.jsx"
+target = "customer-account.order.page.render"
+
+[extensions.capabilities]
+api_access = true

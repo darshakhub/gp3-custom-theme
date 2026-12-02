@@ -32,7 +32,7 @@
           elsif forloop.index == 3
             assign gp3_avatar_asset = 'gp3-testimonial-sophia.png'
           endif
-          if forloop.index == 1
+          if false
             assign gp3_title = 'Glow like never before'
             assign gp3_quote = 'I noticed a visible difference in my skin after just a few days. It feels smoother, more hydrated, and has that natural glow I was looking for.'
             assign gp3_author = 'Emma R., verified customer'
@@ -103,11 +103,49 @@
     if (!viewport) return;
 
     let isDragging = false;
+    let isPaused = false;
     let startX = 0;
     let startScrollLeft = 0;
+    let animationFrame = 0;
+    let resumeTimer = 0;
+    let scrollDirection = 1;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const pauseAutoScroll = () => {
+      isPaused = true;
+      window.clearTimeout(resumeTimer);
+    };
+
+    const resumeAutoScroll = (delay = 1200) => {
+      window.clearTimeout(resumeTimer);
+      if (prefersReducedMotion) return;
+      resumeTimer = window.setTimeout(() => { isPaused = false; }, delay);
+    };
+
+    const autoScroll = (timestamp) => {
+      if (!autoScroll.lastTimestamp) autoScroll.lastTimestamp = timestamp;
+      const elapsed = Math.min(timestamp - autoScroll.lastTimestamp, 50);
+      autoScroll.lastTimestamp = timestamp;
+
+      if (!isPaused && !isDragging && viewport.scrollWidth > viewport.clientWidth) {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+        viewport.scrollLeft += scrollDirection * elapsed * 0.045;
+        if (viewport.scrollLeft >= maxScroll) {
+          viewport.scrollLeft = maxScroll;
+          scrollDirection = -1;
+        } else if (viewport.scrollLeft <= 0) {
+          viewport.scrollLeft = 0;
+          scrollDirection = 1;
+        }
+      }
+      animationFrame = window.requestAnimationFrame(autoScroll);
+    };
+
+    if (!prefersReducedMotion) animationFrame = window.requestAnimationFrame(autoScroll);
 
     viewport.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+      pauseAutoScroll();
       isDragging = true;
       startX = event.clientX;
       startScrollLeft = viewport.scrollLeft;
@@ -127,11 +165,25 @@
       if (event.pointerId !== undefined && viewport.hasPointerCapture(event.pointerId)) {
         viewport.releasePointerCapture(event.pointerId);
       }
+      resumeAutoScroll();
     };
 
     viewport.addEventListener('pointerup', stopDragging);
     viewport.addEventListener('pointercancel', stopDragging);
     viewport.addEventListener('lostpointercapture', stopDragging);
+    viewport.addEventListener('focusin', pauseAutoScroll);
+    viewport.addEventListener('focusout', (event) => {
+      if (!viewport.contains(event.relatedTarget)) resumeAutoScroll(400);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseAutoScroll();
+      else resumeAutoScroll(400);
+    });
+
+    root.addEventListener('shopify:section:unload', () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.clearTimeout(resumeTimer);
+    }, { once: true });
   })();
 </script>
 

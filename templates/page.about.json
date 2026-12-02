@@ -1,0 +1,40 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp3_about_page": {
+      "type": "gp3-about-page",
+      "blocks": {
+        "hero": { "type": "hero", "settings": { "eyebrow": "about gameplan", "heading": "Science-backed nutrition for a stronger tomorrow.", "body": "<p>GamePlan® is the result of a simple idea your health and performance shouldn't be complicated. We're GevRx™, a physician and scientist-led company, creating a daily nutrition system designed to help you live, work, perform, and recover at your best.</p>", "background_color": "#FEF3F9", "fallback_asset": "gp3-about-hero-image.png", "foreground_alt": "GevRx nutraceutical system" } },
+        "mission": { "type": "about_feature", "settings": { "background_color": "#FFFFFF", "eyebrow": "about gameplan", "heading": "GevRx™ Nutraceuticals", "body": "<p>GevRx™ is a scientist- and physician-led wellness and precision nutrition company focused on developing science-driven nutritional products and systems.</p>", "button_label": "Our Mission", "fallback_asset": "gp3-about-feature-image.png", "image_alt": "GevRx nutraceuticals" } },
+        "feature_one": { "type": "about_feature_item", "settings": { "fallback_icon": "gp3-about-feature-icon-clinical.svg", "title": "Clinically informed formulations" } },
+        "feature_two": { "type": "about_feature_item", "settings": { "fallback_icon": "gp3-about-feature-icon-science.svg", "title": "Science-backed innovation" } },
+        "feature_three": { "type": "about_feature_item", "settings": { "fallback_icon": "gp3-about-feature-icon-physician.svg", "title": "Physician & scientist led" } },
+        "philosophy": { "type": "about_philosophy", "settings": { "background_color": "#FBFAF8", "eyebrow": "OUR PHILOSOPHY", "heading": "Real science. Real life.", "body": "<p>We believe great nutrition should be rooted in science, built for real life, and easy to follow. That's why we created GamePlan - a complete daily system that simpiifies your routine without compromising on quality, performance, or results.</p>" } },
+        "philosophy_one": { "type": "about_philosophy_item", "settings": { "fallback_icon": "gp3-about-philosophy-icon-evidence.svg", "title": "Evidence-based formulations" } },
+        "philosophy_two": { "type": "about_philosophy_item", "settings": { "fallback_icon": "gp3-about-philosophy-icon-premium.svg", "title": "Premium ingredients" } },
+        "philosophy_three": { "type": "about_philosophy_item", "settings": { "fallback_icon": "gp3-about-philosophy-icon-targeted.svg", "title": "Targeted benefits" } },
+        "philosophy_four": { "type": "about_philosophy_item", "settings": { "fallback_icon": "gp3-about-philosophy-icon-fillers.svg", "title": "No unnecessary fillers" } },
+        "cards": { "type": "about_leadership", "settings": { "background_color": "#FFFFFF", "eyebrow": "about gameplan", "heading": "GevRx™ Nutraceuticals", "body": "<p>GevRx™ is a scientist- and physician-led wellness and precision nutrition company focused on developing science-driven nutritional products and systems.</p>", "button_label": "Our Mission" } },
+        "card_one": { "type": "about_leadership_item", "settings": { "fallback_asset": "gp3-about-leadership-science.png", "title": "Scientific Leadership", "body": "<p>Guided by scientists with deep expertise in nutrition and research, driving evidence-based innovation.</p>", "link_label": "Learn more" } },
+        "card_two": { "type": "about_leadership_item", "settings": { "fallback_asset": "gp3-about-leadership-physician.png", "title": "Physician Leadership", "body": "<p>Led by physicians who understand real-world health and wellness, bringing the system to life.</p>", "link_label": "Learn more" } },
+        "card_three": { "type": "about_leadership_item", "settings": { "fallback_asset": "gp3-about-leadership-formulation.png", "title": "Formulation & Research", "body": "<p>Focused on ingredient research, formulation, and clinical validations for optimal results.</p>", "link_label": "Learn more" } },
+        "card_four": { "type": "about_leadership_item", "settings": { "fallback_asset": "gp3-about-leadership-experience.png", "title": "Product & Experience", "body": "<p>Dedicated to creating a seamless experience, from formulation to your dally routine.</p>", "link_label": "Learn more" } },
+        "vision": { "type": "about_vision", "settings": { "background_color": "#FBFAF8", "eyebrow": "OUR VISION", "heading": "A healthier, stronger you.", "body": "<p>We're not just building a supplement brand. We're building a movement one that makes science-backed nutrition a daily habit, not a complicated routine.</p>", "fallback_asset": "gp3-about-vision-image.png", "image_alt": "Woman meditating outdoors near a lake" } },
+        "vision_energy": { "type": "about_vision_item", "settings": { "fallback_icon": "gp3-about-vision-icon-energy.svg", "title": "Better Energy", "body": "<p>Feel focused and ready.</p>" } },
+        "vision_performance": { "type": "about_vision_item", "settings": { "fallback_icon": "gp3-about-vision-icon-performance.svg", "title": "Peak Performance", "body": "<p>Do more, every day.</p>" } },
+        "vision_recovery": { "type": "about_vision_item", "settings": { "fallback_icon": "gp3-about-vision-icon-recovery.svg", "title": "Deeper Recovery", "body": "<p>Rest. Rebuild. Repeat.</p>" } }
+      },
+      "block_order": ["hero", "mission", "feature_one", "feature_two", "feature_three", "philosophy", "philosophy_one", "philosophy_two", "philosophy_three", "philosophy_four", "cards", "card_one", "card_two", "card_three", "card_four", "vision", "vision_energy", "vision_performance", "vision_recovery"],
+      "settings": {}
+    }
+  },
+  "order": ["gp3_about_page"]
+}

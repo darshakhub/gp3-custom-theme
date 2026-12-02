@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp3_how_it_works_hero": {
+      "type": "gp3-how-it-works-hero",
+      "settings": {
+        "heading": "DISCOVER THE GP3™ SYSTEM",
+        "subheading": "Discover Our Story",
+        "height": 300
+      }
+    },
+    "gp3_how_it_works": {
+      "type": "gp3-how-it-works",
+      "blocks": {
+        "story_why_formulations": {
+          "type": "story",
+          "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-why-formulations.png", "image_alt": "Three GP3 formulas arranged for morning, afternoon, and evening", "heading": "Why Three Formulations?", "body": "<p>Your body’s needs change throughout the day - from morning alertness to afternoon activity and evening recovery.</p><p>GP3™ organizes nutritional support around these changing rhythms with dedicated Morning, Afternoon, and Evening formulas.</p>", "button_label": "Why Timing Matters", "button_link": "" }
+        },
+        "story_meet_system": {
+          "type": "story",
+          "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-system.png", "image_alt": "The GP3 system packaging", "heading": "Meet the GP3™ System", "body": "<p>GP3™ combines Morning Activation, Afternoon Performance, and Evening Restoration into one coordinated daily system. Each pre-portioned stick pack has its own ingredient profile and intended nutritional function.</p>", "button_label": "Explore the Three Formulas", "button_link": "" }
+        },
+        "story_science": {
+          "type": "story",
+          "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-science.png", "image_alt": "GP3 science and formulation detail", "heading": "The Science Behind GP3™", "body": "<p>GP3™ is built around thoughtful ingredient selection, formulation rationale, published human evidence, and quality standards. Explore the science behind the ingredients and the expertise guiding the complete system.</p>", "button_label": "See the Science Behind GP3", "button_link": "" }
+        },
+        "story_simplify": {
+          "type": "story",
+          "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-simplify.png", "image_alt": "A simplified GP3 supplement routine", "heading": "Simplify Your Supplement Routine", "body": "<p>Multiple bottles, serving sizes, and schedules can make daily supplementation complicated. GP3™ simplifies the routine into three convenient, pre-portioned formulas organized around your day.</p>", "button_label": "Discover the Daily Routine", "button_link": "" }
+        },
+        "story_includes": {
+          "type": "story",
+          "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-includes.png", "image_alt": "What is included in the GP3 system", "heading": "What Does $360 Include?", "body": "<p>Your 30-day GP3™ system includes three daily formulations and 90 pre-portioned stick packs. It brings ingredient transparency, formulation design, convenience, and quality information together in one complete system.</p>", "button_label": "See What’s Included", "button_link": "" }
+        },
+        "story_designed_for": {
+          "type": "story",
+          "settings": { "image_position": "media-right", "fallback_asset": "gp3-how-it-works-designed-for.png", "image_alt": "People GP3 is designed for", "heading": "Who Is GP3™ Designed For?", "body": "<p>GP3™ is designed for active adults, professionals, fitness enthusiasts, and health-conscious consumers. It is for people who value consistency, convenience, and a structured approach to their daily nutritional routine.</p>", "button_label": "Is GP3 Right for Me?", "button_link": "" }
+        },
+        "story_routine": {
+          "type": "story",
+          "settings": { "image_position": "media-left", "fallback_asset": "gp3-how-it-works-routine.png", "image_alt": "Starting a daily GP3 routine", "heading": "Start Your GP3™ Routine", "body": "<p>Get one organized 30-day system with Morning, Afternoon, and Evening nutritional support. Review the subscription details, pricing, shipping, billing, and cancellation terms before starting your routine.</p>", "button_label": "Start My GP3™ Routine - $360/Month", "button_link": "" }
+        },
+        "benefit_energy": { "type": "benefit", "settings": { "icon": "", "heading": "Energy + Focus", "body": "Morning-oriented support around cellular energy and focus." } },
+        "benefit_endurance": { "type": "benefit", "settings": { "icon": "", "heading": "Endurance + Performance", "body": "Daytime positioning around sustained activity, output and performance." } },
+        "benefit_recovery": { "type": "benefit", "settings": { "icon": "", "heading": "Recovery + Restore", "body": "Evening positioning around recovery, restoration and winding down." } },
+        "benefit_aging": { "type": "benefit", "settings": { "icon": "", "heading": "Healthy Aging", "body": "A framework for cellular and metabolic health." } }
+      },
+      "block_order": ["story_why_formulations", "story_meet_system", "story_science", "story_simplify", "story_includes", "story_designed_for", "story_routine", "benefit_energy", "benefit_endurance", "benefit_recovery", "benefit_aging"],
+      "settings": {}
+    }
+  },
+  "order": ["gp3_how_it_works_hero", "gp3_how_it_works"]
+}

@@ -2,7 +2,7 @@
 {%- assign rhythm_asset_two = 'gp3-rhythm-afternoon-icon.svg' -%}
 {%- assign rhythm_asset_three = 'gp3-rhythm-evening-icon.svg' -%}
 
-<section id="gp3-daily-rhythm-{{ section.id }}" class="gp3-daily-rhythm">
+<section id="gp3-daily-rhythm-{{ section.id }}" class="gp3-daily-rhythm{% if settings.animations_reveal_on_scroll and template.suffix == 'gp3-home' %} scroll-trigger animate--slide-in{% endif %}">
   <div class="gp3-daily-rhythm__inner">
     <div class="gp3-rhythm-heading">
       <p>{{ section.settings.eyebrow }}</p>
@@ -13,15 +13,15 @@
       <div class="gp3-rhythm-grid">
         {%- for block in section.blocks limit: 3 -%}
           {%- case forloop.index -%}
-            {%- when 1 -%}{%- assign rhythm_icon_asset = rhythm_asset_one -%}
-            {%- when 2 -%}{%- assign rhythm_icon_asset = rhythm_asset_two -%}
-            {%- else -%}{%- assign rhythm_icon_asset = rhythm_asset_three -%}
+            {%- when 1 -%}{%- assign rhythm_icon_asset = rhythm_asset_one -%}{%- assign rhythm_image_asset = 'gp3-rhythm-morning.png' -%}
+            {%- when 2 -%}{%- assign rhythm_icon_asset = rhythm_asset_two -%}{%- assign rhythm_image_asset = 'gp3-rhythm-afternoon.png' -%}
+            {%- else -%}{%- assign rhythm_icon_asset = rhythm_asset_three -%}{%- assign rhythm_image_asset = 'gp3-rhythm-evening.png' -%}
           {%- endcase -%}
           <article class="gp3-rhythm-card gp3-rhythm-card--{{ forloop.index }}" {{ block.shopify_attributes }}>
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '422, 700, 900', sizes: '(min-width: 1200px) 422px, (min-width: 750px) 33vw, 100vw', alt: block.settings.image.alt | escape }}
             {%- else -%}
-              <img src="{{ block.settings.fallback_asset | asset_url }}" alt="" loading="lazy" width="900" height="900">
+              <img src="{{ rhythm_image_asset | asset_url }}" alt="" loading="lazy" width="900" height="900">
             {%- endif -%}
             <p class="gp3-rhythm-card__phase"><span>0{{ forloop.index }}</span> / {{ block.settings.phase }}</p>
             <div class="gp3-rhythm-card__icon" aria-hidden="true">
@@ -86,14 +86,13 @@
       { "type": "richtext", "id": "body", "label": "Body", "default": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>" },
       { "type": "image_picker", "id": "image", "label": "Background image" },
       { "type": "image_picker", "id": "icon", "label": "Icon" },
-      { "type": "text", "id": "fallback_asset", "label": "Fallback background asset filename", "default": "gp3-rhythm-morning.png" }
     ] }
   ],
   "presets": [
     { "name": "GP3 Daily Rhythm", "blocks": [
-      { "type": "rhythm_card", "settings": { "phase": "Morning", "heading": "Activate", "fallback_asset": "gp3-rhythm-morning.png" } },
-      { "type": "rhythm_card", "settings": { "phase": "Afternoon", "heading": "Perform", "fallback_asset": "gp3-rhythm-afternoon.png" } },
-      { "type": "rhythm_card", "settings": { "phase": "Evening", "heading": "Restore", "fallback_asset": "gp3-rhythm-evening.png" } }
+      { "type": "rhythm_card", "settings": { "phase": "Morning", "heading": "Activate" } },
+      { "type": "rhythm_card", "settings": { "phase": "Afternoon", "heading": "Perform" } },
+      { "type": "rhythm_card", "settings": { "phase": "Evening", "heading": "Restore" } }
     ] }
   ]
 }

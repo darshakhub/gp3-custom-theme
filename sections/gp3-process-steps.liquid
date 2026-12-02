@@ -3,7 +3,7 @@
 {%- if process_primary_label == 'Start GP3' or process_primary_label == blank -%}{%- assign process_primary_label = 'Start GP3 - $379 / Month' -%}{%- endif -%}
 {%- if process_secondary_label == 'Explore ingredients' or process_secondary_label == blank -%}{%- assign process_secondary_label = 'Explore Ingredients' -%}{%- endif -%}
 
-<section id="gp3-process-{{ section.id }}" class="gp3-process">
+<section id="gp3-process-{{ section.id }}" class="gp3-process{% if settings.animations_reveal_on_scroll and template.suffix == 'gp3-home' %} scroll-trigger animate--slide-in{% endif %}">
   <div class="gp3-process__inner">
     <div class="gp3-process__content">
       <p class="gp3-process__eyebrow">{{ section.settings.eyebrow }}</p>

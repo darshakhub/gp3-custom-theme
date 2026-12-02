@@ -1,0 +1,406 @@
+{%- assign hero_image = section.settings.hero_image -%}
+<section
+  class="gp3-home-hero"
+  aria-labelledby="gp3-home-hero-title-{{ section.id }}"
+  style="
+    --gp3-hero-background-color: {{ section.settings.background_color }};
+    --gp3-hero-eyebrow-color: {{ section.settings.eyebrow_color }};
+    --gp3-hero-eyebrow-partner-color: {{ section.settings.eyebrow_partner_color }};
+    --gp3-hero-heading-color: {{ section.settings.heading_color }};
+    --gp3-hero-heading-accent-color: {{ section.settings.heading_accent_color }};
+    --gp3-hero-price-color: {{ section.settings.price_color }};
+    --gp3-hero-supporting-color: {{ section.settings.supporting_color }};
+    --gp3-hero-primary-background: {{ section.settings.primary_button_background }};
+    --gp3-hero-primary-color: {{ section.settings.primary_button_color }};
+    --gp3-hero-secondary-background: {{ section.settings.secondary_button_background }};
+    --gp3-hero-secondary-color: {{ section.settings.secondary_button_color }};
+    {% if section.settings.background_image != blank %}--gp3-hero-background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% endif %}
+  "
+>
+  <div class="gp3-home-hero__inner gp3-container">
+    <div class="gp3-home-hero__content">
+      <div class="gp3-home-hero__text">
+        <p class="gp3-home-hero__eyebrow">
+          <strong>{{ section.settings.eyebrow_brand | escape }}</strong>
+          <span aria-hidden="true"> · </span>
+          <span>{{ section.settings.eyebrow_partner | escape }}</span>
+        </p>
+        <h1 id="gp3-home-hero-title-{{ section.id }}" class="gp3-home-hero__title">
+          <span>{{ section.settings.heading_regular | escape | newline_to_br }}</span>
+          <span>{{ section.settings.heading_accent | escape | newline_to_br }}</span>
+        </h1>
+      </div>
+
+      <div class="gp3-home-hero__actions">
+        <a class="gp3-home-hero__button gp3-home-hero__button--primary" href="{{ section.settings.primary_link | default: routes.root_url }}">
+          {{ section.settings.primary_label | escape }}
+        </a>
+        <a class="gp3-home-hero__button gp3-home-hero__button--secondary" href="{{ section.settings.secondary_link | default: routes.root_url }}">
+          {{ section.settings.secondary_label | escape }}
+        </a>
+      </div>
+
+      <a class="gp3-home-hero__price" href="{{ section.settings.primary_link | default: routes.root_url }}">
+        {{ section.settings.price_label | escape }}
+      </a>
+    </div>
+
+    <div class="gp3-home-hero__visual">
+      <div class="gp3-home-hero__product">
+        {%- if hero_image != blank -%}
+          {{ hero_image | image_url: width: 1800 | image_tag: class: 'gp3-home-hero__product-image', widths: '720, 1080, 1440, 1800', sizes: '(min-width: 990px) 45vw, 92vw', loading: 'eager', alt: section.settings.image_alt | escape -}}
+        {%- else -%}
+          <img class="gp3-home-hero__product-image" src="{{ 'gp3-home-hero-product.png' | asset_url }}" width="1800" height="900" loading="eager" alt="{{ section.settings.image_alt | escape }}">
+        {%- endif -%}
+      </div>
+      <p class="gp3-home-hero__supporting-line">
+        <span>{{ section.settings.supporting_line_one | escape }}</span>
+        <span class="gp3-home-hero__supporting-spacer" aria-hidden="true"></span>
+        <span>{{ section.settings.supporting_line_two | escape }}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .gp3-home-hero {
+    position: relative;
+    min-height: 79.5rem;
+    overflow: hidden;
+    background-color: var(--gp3-hero-background-color);
+    background-image: var(--gp3-hero-background-image, none);
+    background-position: center;
+    background-size: cover;
+    color: var(--gp3-hero-heading-color);
+  }
+
+  .gp3-home-hero::after {
+    position: absolute;
+    top: 7rem;
+    right: 7rem;
+    width: 82.3rem;
+    height: 82.3rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93, 93, 93, 0.22), rgba(48, 44, 46, 0) 68%);
+    content: '';
+    filter: blur(12.5rem);
+    pointer-events: none;
+  }
+
+  .gp3-home-hero__inner {
+    position: relative;
+    min-height: inherit;
+  }
+
+  .gp3-home-hero__content {
+    position: absolute;
+    z-index: 2;
+    top: 11.1rem;
+    left: 0;
+    width: min(61.6rem, 48%);
+  }
+
+  .gp3-home-hero__text {
+    display: grid;
+    gap: 1.7rem;
+    text-transform: uppercase;
+  }
+
+  .gp3-home-hero__eyebrow {
+    margin: 0;
+    color: var(--gp3-hero-eyebrow-color);
+    font-family: var(--gp3-font-family);
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+
+  .gp3-home-hero__eyebrow span:last-child {
+    color: var(--gp3-hero-eyebrow-partner-color);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  .gp3-home-hero__title {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    color: var(--gp3-hero-heading-color);
+    font-family: "Roboto", var(--gp3-font-family), sans-serif;
+    font-size: clamp(5rem, 4.27vw, 8.2rem);
+    font-weight: 300;
+    letter-spacing: -0.06em;
+    line-height: 85px;
+  }
+
+  .gp3-home-hero__title span {
+    white-space: nowrap;
+  }
+
+  .gp3-home-hero__title span:last-child {
+    color: var(--gp3-hero-heading-accent-color);
+    font-weight: 700;
+  }
+
+  .gp3-home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 8rem;
+  }
+
+  .gp3-home-hero__button {
+    display: inline-flex;
+    min-height: 5.2rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3rem;
+    border-radius: var(--gp3-radius-pill);
+    font-family: var(--gp3-font-family);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.625;
+    text-decoration: none;
+  }
+
+  .gp3-home-hero__button--primary {
+    background: var(--gp3-hero-primary-background);
+    color: var(--gp3-hero-primary-color);
+  }
+
+  .gp3-home-hero__button--secondary {
+    background: var(--gp3-hero-secondary-background);
+    color: var(--gp3-hero-secondary-color);
+  }
+
+  .gp3-home-hero__button:focus-visible,
+  .gp3-home-hero__price:focus-visible {
+    outline: 0.2rem solid var(--gp3-color-brand-pink);
+    outline-offset: 0.3rem;
+  }
+
+  .gp3-home-hero__price {
+    display: inline-block;
+    margin-top: 0.7rem;
+    color: var(--gp3-hero-price-color);
+    font-family: var(--gp3-font-family);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
+
+  .gp3-home-hero__visual {
+    position: absolute;
+    z-index: 1;
+    top: 1.9rem;
+    right: -7.3rem;
+    width: 64rem;
+    min-height: 77.6rem;
+    mix-blend-mode: lighten;
+  }
+
+  .gp3-home-hero__product {
+    position: absolute;
+    top: 13rem;
+    left: 50%;
+    width: 86.4rem;
+    height: 43.2rem;
+    transform: translateX(-50%);
+  }
+
+  .gp3-home-hero__product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gp3-home-hero__supporting-line {
+    position: absolute;
+    top: 62.9rem;
+    left: 50%;
+    display: grid;
+    grid-template-rows: repeat(3, 20px);
+    width: 81.1rem;
+    margin: 0;
+    transform: translateX(-50%);
+    color: var(--gp3-hero-supporting-color);
+    font-family: var(--gp3-font-family);
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media screen and (min-width: 990px) and (max-width: 1199px) {
+    .gp3-home-hero__visual {
+      right: 0;
+      width: 54vw;
+    }
+
+    .gp3-home-hero__product {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+    }
+
+    .gp3-home-hero__supporting-line {
+      width: 100%;
+      max-width: 100%;
+      padding-inline: 1.6rem;
+      box-sizing: border-box;
+      font-size: clamp(1.6rem, 1.8vw, 2.2rem);
+      white-space: normal;
+    }
+  }
+
+  @media screen and (max-width: 989px) {
+    .gp3-home-hero {
+      min-height: auto;
+      padding: 6.4rem 0 7.2rem;
+    }
+
+    .gp3-home-hero__inner {
+      display: grid;
+      gap: 4rem;
+    }
+
+    .gp3-home-hero__content,
+    .gp3-home-hero__visual {
+      position: relative;
+      top: auto;
+      right: auto;
+      left: auto;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .gp3-home-hero__content {
+      order: 1;
+    }
+
+    .gp3-home-hero__visual {
+      order: 2;
+      min-height: 42rem;
+    }
+
+    .gp3-home-hero__product {
+      top: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+    }
+
+    .gp3-home-hero__supporting-line {
+      top: 28rem;
+      width: 100%;
+      font-size: 1.6rem;
+      white-space: normal;
+    }
+  }
+
+  .gp3-home-hero__supporting-spacer {
+    display: block;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-home-hero {
+      padding: 4.8rem 0 5.6rem;
+    }
+
+    .gp3-home-hero__content {
+      top: auto;
+    }
+
+    .gp3-home-hero__eyebrow {
+      font-size: 1.4rem;
+    }
+
+    .gp3-home-hero__title {
+      font-size: clamp(4.2rem, 12vw, 5.8rem);
+      letter-spacing: -0.05em;
+    }
+
+    .gp3-home-hero__title span {
+      white-space: normal;
+    }
+
+    .gp3-home-hero__actions {
+      flex-direction: column;
+      margin-top: 4rem;
+    }
+
+    .gp3-home-hero__button {
+      width: 100%;
+    }
+
+    .gp3-home-hero__price {
+      font-size: 1.6rem;
+    }
+
+    .gp3-home-hero__visual {
+      min-height: 27rem;
+    }
+
+    .gp3-home-hero__supporting-line {
+      top: 18rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gp3-home-hero__button {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "GP3 Home hero",
+  "tag": "section",
+  "class": "section-gp3-home-hero",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    { "type": "header", "content": "Hero media and colors" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero product image" },
+    { "type": "image_picker", "id": "background_image", "label": "Hero background image" },
+    { "type": "color", "id": "background_color", "label": "Hero background color", "default": "#111111" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "GP3 product box" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow brand color", "default": "#ED168C" },
+    { "type": "color", "id": "eyebrow_partner_color", "label": "Eyebrow partner color", "default": "#FFFFFF" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#FFFFFF" },
+    { "type": "color", "id": "heading_accent_color", "label": "Heading accent color", "default": "#ED168C" },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#FFFFFF" },
+    { "type": "color", "id": "supporting_color", "label": "Supporting text color", "default": "#F38120" },
+    { "type": "header", "content": "Hero content" },
+    { "type": "text", "id": "eyebrow_brand", "label": "Eyebrow brand", "default": "GP3 Nutraceuticals" },
+    { "type": "text", "id": "eyebrow_partner", "label": "Eyebrow partner", "default": "Powered by GevRx™" },
+    { "type": "textarea", "id": "heading_regular", "label": "Heading regular lines", "default": "Your body runs\non a rhythm." },
+    { "type": "textarea", "id": "heading_accent", "label": "Heading accent lines", "default": "Your nutrition\nshould too." },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Discover the GP3™ System" },
+    { "type": "url", "id": "primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "See What's Inside" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary button link" },
+    { "type": "color", "id": "primary_button_background", "label": "Primary button background", "default": "#ED168C" },
+    { "type": "color", "id": "primary_button_color", "label": "Primary button text", "default": "#FFFFFF" },
+    { "type": "color", "id": "secondary_button_background", "label": "Secondary button background", "default": "#FFFFFF" },
+    { "type": "color", "id": "secondary_button_color", "label": "Secondary button text", "default": "#ED168C" },
+    { "type": "text", "id": "price_label", "label": "Price label", "default": "Starting at $359/month" },
+    { "type": "text", "id": "supporting_line_one", "label": "Supporting line one", "default": "Three formulas. Three moments. One simple routine." },
+    { "type": "text", "id": "supporting_line_two", "label": "Supporting line two", "default": "Own your morning. Power your afternoon. Restore your evening" }
+  ],
+  "presets": [
+    {
+      "name": "GP3 Home hero"
+    }
+  ]
+}
+{% endschema %}

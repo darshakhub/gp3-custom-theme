@@ -40,7 +40,7 @@
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
 >
-  <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="section-{{ section.id }}-padding gp3-collection-grid gradient color-{{ section.settings.color_scheme }}">
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -200,6 +200,60 @@
     {%- endif -%}
   </div>
 </collection-component>
+
+{% stylesheet %}
+  .gp3-collection-grid {
+    background: var(--gp3-color-white);
+  }
+
+  .gp3-collection-grid .facets-vertical,
+  .gp3-collection-grid .facets-vertical-sort,
+  .gp3-collection-grid .facets-wrapper.page-width,
+  .gp3-collection-grid .collection.page-width,
+  .gp3-collection-grid .collection--empty.page-width {
+    width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max));
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  .gp3-collection-grid .collection {
+    width: 100%;
+  }
+
+  .gp3-collection-grid .product-grid {
+    column-gap: var(--gp3-space-xl);
+    row-gap: 4rem;
+  }
+
+  .gp3-collection-grid .card-wrapper {
+    height: 100%;
+  }
+
+  .gp3-collection-grid .card {
+    border-radius: var(--gp3-radius-card);
+  }
+
+  .gp3-collection-grid .facets-container {
+    border-bottom-color: var(--gp3-color-border-default);
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-collection-grid .facets-vertical,
+    .gp3-collection-grid .facets-vertical-sort,
+    .gp3-collection-grid .facets-wrapper.page-width,
+    .gp3-collection-grid .collection.page-width,
+    .gp3-collection-grid .collection--empty.page-width {
+      width: 100%;
+      padding-inline: var(--gp3-page-gutter);
+    }
+
+    .gp3-collection-grid .product-grid {
+      column-gap: var(--gp3-space-md);
+      row-gap: var(--gp3-space-2xl);
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {

@@ -1,0 +1,160 @@
+<section
+  id="gp3-how-it-works-hero-{{ section.id }}"
+  class="gp3-how-it-works-hero"
+  style="--gp3-how-it-works-hero-height: {{ section.settings.height }}px;"
+>
+  <div class="gp3-how-it-works-hero__background" aria-hidden="true">
+    {% if section.settings.background_image != blank %}
+      {{ section.settings.background_image | image_url: width: 2400 | image_tag: loading: 'eager', widths: '1200, 1600, 1920, 2400', sizes: '100vw', alt: '' }}
+    {% else %}
+      <img src="{{ 'gp3-how-it-works-hero-bg.png' | asset_url }}" alt="" loading="eager" width="1254" height="1254">
+    {% endif %}
+  </div>
+  <div class="gp3-how-it-works-hero__overlay" aria-hidden="true"></div>
+  <div class="gp3-how-it-works-hero__content">
+    <div class="gp3-how-it-works-hero__copy">
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading | escape }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .gp3-how-it-works-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--gp3-how-it-works-hero-height);
+    overflow: hidden;
+    color: #fff;
+    background: #111;
+  }
+
+  .gp3-how-it-works-hero__background,
+  .gp3-how-it-works-hero__overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .gp3-how-it-works-hero__background {
+    top: -32.2916667vw;
+    bottom: auto;
+    height: 100vw;
+    filter: blur(11.55px);
+  }
+
+  .gp3-how-it-works-hero__background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .gp3-how-it-works-hero__overlay {
+    background: rgba(17, 17, 17, 0.08);
+  }
+
+  .gp3-how-it-works-hero__content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 48px;
+    text-align: center;
+  }
+
+  .gp3-how-it-works-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(900px, 100%);
+  }
+
+  .gp3-how-it-works-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 55px;
+    letter-spacing: -0.5px;
+  }
+
+  .gp3-how-it-works-hero p {
+    margin: 0;
+    padding-bottom: 12px;
+    color: #fff;
+    font-family: Figtree, Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 25.5px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-how-it-works-hero {
+      min-height: 220px;
+    }
+
+    .gp3-how-it-works-hero__content {
+      padding: 32px 20px;
+    }
+
+    .gp3-how-it-works-hero h1 {
+      font-size: 28px;
+      line-height: 34px;
+    }
+
+    .gp3-how-it-works-hero p {
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "How It Works hero",
+  "tag": "section",
+  "class": "section-gp3-how-it-works-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "DISCOVER THE GP3™ SYSTEM"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover Our Story"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height",
+      "min": 180,
+      "max": 500,
+      "step": 5,
+      "unit": "px",
+      "default": 300
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works hero"
+    }
+  ]
+}
+{% endschema %}

@@ -3610,3 +3610,50 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+/* GP3 Shopify account component */
+.gp3-account-component {
+  --shopify-account-color-accent: #ed168c;
+  --shopify-account-color-background: #ffffff;
+  --shopify-account-color-text: #111111;
+  --shopify-account-font-body: "Nunito Sans", sans-serif;
+  --shopify-account-font-heading: "Nunito Sans", sans-serif;
+  --shopify-account-radius-base: 18px;
+  --shopify-account-signed-in-avatar-size: 34px;
+  --shopify-account-signed-in-avatar-color-background: #f6f6f6;
+  --shopify-account-signed-in-avatar-color-text: #111111;
+}
+
+.gp3-account-component::part(signed-out-avatar) {
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gp3-account-component__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.gp3-account-component__avatar .svg-wrapper {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Keep Shopify account sheet visually connected to the GP3 header. */
+.gp3-account-component{
+  --shopify-account-dialog-position-top: 12.8rem;
+}
+
+@media screen and (max-width: 749px){
+  .gp3-account-component{
+    --shopify-account-dialog-position-top: 10.4rem;
+  }
+}

@@ -1,3 +1,4 @@
+{{ 'gp3-cart-page.css' | asset_url | stylesheet_tag }}
 {{ 'component-cart.css' | asset_url | stylesheet_tag }}
 {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
 {{ 'component-totals.css' | asset_url | stylesheet_tag }}
@@ -31,7 +32,7 @@
 >
   <div class="page-width">
     <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <h1 class="title title--primary">{{ 'sections.cart.title' | t }} <span class="gp3-cart__count">({{ cart.item_count }})</span></h1>
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
@@ -174,7 +175,7 @@
                           {%- endfor -%}
                         </dl>
 
-                        <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                        <p class="product-option gp3-cart__selling-plan">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                       {%- endif -%}
 
                       <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -465,6 +466,36 @@
         {{ 'accessibility.loading' | t }}
       </p>
     </form>
+      <div class="gp3-cart-utilities">
+        <details class="gp3-cart-utility">
+          <summary><span class="gp3-cart-utility__icon" aria-hidden="true">✎</span><span>Order Note</span><span class="gp3-cart-utility__plus" aria-hidden="true">+</span></summary>
+          <div class="gp3-cart-utility__content"><label class="visually-hidden" for="Cart-note">Order special instructions</label><textarea class="gp3-cart-utility__textarea" name="note" form="cart" id="Cart-note" placeholder="Add special instructions for your order">{{ cart.note }}</textarea></div>
+        </details>
+        <details class="gp3-cart-utility">
+          <summary><span class="gp3-cart-utility__icon" aria-hidden="true">%</span><span>Discount Code</span><span class="gp3-cart-utility__plus" aria-hidden="true">+</span></summary>
+          <div class="gp3-cart-utility__content"><form action="/discount/" method="get" onsubmit="var c=this.querySelector('input').value.trim();if(!c){return false;}this.action='/discount/'+encodeURIComponent(c);"><div class="gp3-cart-discount"><label class="visually-hidden" for="GP3CartDiscount">Discount Code</label><input id="GP3CartDiscount" class="gp3-cart-utility__input" type="text" autocomplete="off" placeholder="Enter discount code"><button class="gp3-cart-utility__apply" type="submit">Apply</button></div><input type="hidden" name="redirect" value="/cart"></form></div>
+        </details>
+        <details class="gp3-cart-utility">
+          <summary><span class="gp3-cart-utility__icon" aria-hidden="true">□</span><span>Shipping</span><span class="gp3-cart-utility__plus" aria-hidden="true">+</span></summary>
+          <div class="gp3-cart-utility__content">
+            <form class="gp3-shipping-calculator" data-gp3-shipping-form>
+              <div class="gp3-shipping-calculator__field">
+                <label for="GP3ShippingCountry">Country/Region</label>
+                <select id="GP3ShippingCountry" class="gp3-cart-utility__input" data-gp3-shipping-country>
+                  <option value="">---</option>
+                  {{ all_country_option_tags }}
+                </select>
+              </div>
+              <div class="gp3-shipping-calculator__field">
+                <label for="GP3ShippingZip">Postal/Zip code</label>
+                <input id="GP3ShippingZip" class="gp3-cart-utility__input" type="text" autocomplete="postal-code" data-gp3-shipping-zip>
+              </div>
+              <button class="gp3-cart-utility__apply gp3-shipping-calculator__button" type="submit">Calculate</button>
+              <div class="gp3-shipping-calculator__results" data-gp3-shipping-results aria-live="polite"></div>
+            </form>
+          </div>
+        </details>
+      </div>
   </div>
 </cart-items>
 

@@ -1,17 +1,610 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "gp3-product-hero", "blocks": { "trust1": { "type": "trust", "settings": { "label": "Complete system" } }, "trust2": { "type": "trust", "settings": { "label": "Easy management" } }, "trust3": { "type": "trust", "settings": { "label": "Secure checkout" } }, "description": { "type": "info", "settings": { "heading": "Description" } }, "how": { "type": "info", "settings": { "heading": "How to Use" } }, "ingredients": { "type": "info", "settings": { "heading": "Ingredients" } } }, "block_order": ["trust1", "trust2", "trust3", "description", "how", "ingredients"], "settings": {} },
-    "ingredient-explorer": { "type": "gp3-content-grid", "settings": {}, "blocks": { "family1": { "type": "family", "settings": { "family_name": "Cellular Renewal", "family_description": "Cellular maintenance", "ingredients": "Nicotinamide Riboside, Spermidine, Quercetin", "detail_description": "Ingredients associated with cellular maintenance and renewal." } }, "family2": { "type": "family", "settings": { "family_name": "Polyphenols", "family_description": "Plant compounds", "ingredients": "Quercetin, Resveratrol, Curcumin" } }, "family3": { "type": "family", "settings": { "family_name": "Antioxidant Defense", "family_description": "Oxidative balance", "ingredients": "Glutathione, Ginger, Vitamin C" } }, "family4": { "type": "family", "settings": { "family_name": "Metabolic Health", "family_description": "Healthy metabolism", "ingredients": "Berberine, EGCG, Alpha Lipoic Acid" } }, "family5": { "type": "family", "settings": { "family_name": "Stress Response", "family_description": "Calm and resilience", "ingredients": "Ashwagandha, Magnesium, L-Theanine" } }, "family6": { "type": "family", "settings": { "family_name": "Joints + Structure", "family_description": "Structural support", "ingredients": "Collagen, Hyaluronic Acid, CoQ10" } } }, "block_order": ["family1", "family2", "family3", "family4", "family5", "family6"] },
-    "rhythm": { "type": "gp3-daily-rhythm", "blocks": { "activate": { "type": "rhythm_card", "settings": { "phase": "Morning", "heading": "Activate", "body": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>", "fallback_asset": "gp3-rhythm-morning.png" } }, "perform": { "type": "rhythm_card", "settings": { "phase": "Afternoon", "heading": "Perform", "body": "<p>Designed to support hydration, cognitive function, metabolic function, and sustained daytime activity.</p>", "fallback_asset": "gp3-rhythm-afternoon.png" } }, "restore": { "type": "rhythm_card", "settings": { "phase": "Evening", "heading": "Restore", "body": "<p>Designed to complement the transition toward recovery, relaxation, restoration, and sleep.</p>", "fallback_asset": "gp3-rhythm-evening.png" } } }, "block_order": ["activate", "perform", "restore"], "settings": {} },
-    "science-story": { "type": "gp3-media-text", "settings": { "layout": "media-right", "fallback_asset": "gp3-science-story.png", "background": "#F3ECF8", "eyebrow": "SYSTEMS BIOLOGY, MADE UNDERSTANDABLE", "heading": "The formula is broad because the body is connected.", "body": "<p>GP3’s science story is not one “hero ingredient.” It is a multi-pathway framework spanning cellular energy, renewal, metabolic health, antioxidant defense and recovery.</p>", "link_label": "See the Science Behind GP3" } },
-    "long-game": { "type": "gp3-media-text", "settings": { "layout": "media-left", "fallback_asset": "gp3-science-long-game.png", "background": "#ECF4FB", "eyebrow": "BUILT FOR THE LONG GAME", "heading": "Designed for how you perform today and how you want to live tomorrow.", "body": "<p>GP3 brings performance, recovery and healthy-aging science into one organized daily routine.</p>" } },
-    "process": { "type": "gp3-process-steps", "settings": { "eyebrow": "Simple by design", "heading": "Open. Pour. Mix. Go.", "body": "<p>One simple ritual, repeated across the day. Mix each stick pack with 8–12 oz of water and consume once fully dissolved.</p>" }, "blocks": { "open": { "type": "step", "settings": { "heading": "Open", "body": "Open your daily stick pack." } }, "pour": { "type": "step", "settings": { "heading": "Pour", "body": "Pour into 8–12 oz of water." } }, "mix": { "type": "step", "settings": { "heading": "Mix", "body": "Mix until fully dissolved." } }, "go": { "type": "step", "settings": { "heading": "Go", "body": "Make it part of your routine." } } }, "block_order": ["open", "pour", "mix", "go"] },
-    "formulation": { "type": "gp3-media-text", "settings": { "layout": "media-right", "fallback_asset": "gp3-science-formulation.png", "background": "#EEF5FB", "eyebrow": "MULTI-PATHWAY FORMULATION", "heading": "More than a single hero ingredient.", "body": "<p>The GP3 framework combines ingredients across cellular energy, renewal, metabolic health, antioxidant defense, stress response and structural support.</p>", "link_label": "What’s Included" } },
-    "box": { "type": "gp3-whats-in-box", "settings": { "fallback_asset": "gp3-open-pour-mix-go.png" }, "blocks": { "one": { "type": "item", "settings": { "heading": "Morning stick packs", "body": "<p>Support energy and focus.</p>" } }, "two": { "type": "item", "settings": { "heading": "Afternoon stick packs", "body": "<p>Support endurance and performance.</p>" } }, "three": { "type": "item", "settings": { "heading": "Evening stick packs", "body": "<p>Support recovery and restoration.</p>" } } }, "block_order": ["one", "two", "three"] },
-    "immediate": { "type": "gp3-immediate-benefit", "settings": { "fallback_asset": "gp3-science-routine.png", "eyebrow": "Immediate benefit", "heading": "A system that keeps your day connected" }, "blocks": { "one": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-daily-system.svg", "heading": "Three-Part Daily System", "detail": "Morning · Afternoon · Evening" } }, "two": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-physician.svg", "heading": "Physician + Scientist Led", "detail": "Built by medical and scientific founders." } }, "three": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-daily-ritual.svg", "heading": "Simple Daily Ritual", "detail": "Open · Pour · Mix · Go" } }, "four": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-daily-regimen.svg", "heading": "Premium Daily Regimen", "detail": "One organized system instead of disconnected supplements." } } }, "block_order": ["one", "two", "three", "four"] },
-    "testimonials": { "type": "gp3-testimonials", "settings": {}, "blocks": { "one": { "type": "testimonial", "settings": { "title": "A daily ritual I can stick to" } }, "two": { "type": "testimonial", "settings": { "title": "I feel more consistent" } }, "three": { "type": "testimonial", "settings": { "title": "Simple and thoughtful" } }, "four": { "type": "testimonial", "settings": { "title": "A better routine" } } }, "block_order": ["one", "two", "three", "four"] },
-    "benefits": { "type": "gp3-benefits-row", "settings": {}, "blocks": { "energy": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-energy.svg", "heading": "Energy + Focus", "body": "<p>A morning formulation built around the beginning of your day.</p>" } }, "endurance": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-endurance.svg", "heading": "Endurance + Performance", "body": "<p>Mid-day support designed around sustained output and activity.</p>" } }, "recovery": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-recovery.svg", "heading": "Recovery + Restore", "body": "<p>An evening formulation aligned with recovery and restoration.</p>" } }, "healthy": { "type": "benefit", "settings": { "icon_asset": "gp3-icon-healthy.svg", "heading": "Healthy Aging Framework", "body": "<p>A multi-pathway approach to energy and resilience.</p>" } } }, "block_order": ["energy", "endurance", "recovery", "healthy"] },
-    "faq": { "type": "gp3-faq", "settings": {}, "blocks": { "q1": { "type": "faq", "settings": { "question": "How do I take GP3?", "answer": "<p>Take one Morning, one Afternoon and one Evening stick pack according to the recommended daily timing. Mix each stick pack with 8–12 oz of water and consume after fully dissolved.</p>" } }, "q2": { "type": "faq", "settings": { "question": "What is included in the daily system?" } }, "q3": { "type": "faq", "settings": { "question": "When should I take each formula?" } }, "q4": { "type": "faq", "settings": { "question": "How does subscription work?" } }, "q5": { "type": "faq", "settings": { "question": "Can I use GP3 with other supplements?" } }, "q6": { "type": "faq", "settings": { "question": "Who is GP3 for?" } }, "q7": { "type": "faq", "settings": { "question": "How should GP3 be stored?" } }, "q8": { "type": "faq", "settings": { "question": "How quickly will my order ship?" } }, "q9": { "type": "faq", "settings": { "question": "What is your return policy?" } }, "q10": { "type": "faq", "settings": { "question": "Where can I learn more about the science?" } } }, "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"] }
+    "hero": {
+      "type": "gp3-product-hero",
+      "blocks": {
+        "trust1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shopify://shop_images/icon_one.png",
+            "label": "Complete system"
+          }
+        },
+        "trust2": {
+          "type": "trust",
+          "settings": {
+            "icon": "shopify://shop_images/icon_two.png",
+            "label": "Easy management"
+          }
+        },
+        "trust3": {
+          "type": "trust",
+          "settings": {
+            "icon": "shopify://shop_images/icon_three.png",
+            "label": "Secure checkout"
+          }
+        },
+        "description": {
+          "type": "info",
+          "settings": {
+            "heading": "Description",
+            "content": "<p>GP3™ is a physician- and scientist-led daily nutraceutical system organized around three key moments of your day.</p><p>Morning supports energy and focus. Afternoon supports endurance and performance. Evening supports recovery and restoration &nbsp;all within one coordinated daily routine.</p>"
+          }
+        },
+        "how": {
+          "type": "info",
+          "settings": {
+            "heading": "How to Use",
+            "content": "<p>Take one GP3™ stick pack in the <strong>Morning</strong>, one in the <strong>Afternoon</strong>, and one in the <strong>Evening</strong> according to the recommended daily timing.</p><p>Mix each stick pack with <strong>8–12 oz of water</strong>, shake or stir until fully dissolved, and consume immediately.</p><p><strong>Open. Pour. Mix. Go.</strong></p>"
+          }
+        },
+        "ingredients": {
+          "type": "info",
+          "settings": {
+            "heading": "Ingredients",
+            "content": "<p>GP3™ combines ingredients across multiple nutritional pathways, including:</p><ul><li>Cellular energy and renewal</li><li>Polyphenols and antioxidant support</li><li>Metabolic support</li><li>Stress, mood, and cognitive support</li><li>Joint, skin, and gut support</li><li>Recovery and healthy-aging pathways</li></ul><p>For complete ingredient amounts, serving information, and formulation details, refer to the <strong>Supplement Facts</strong> and full ingredient information provided for each GP3™ formula.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "trust1",
+        "trust2",
+        "trust3",
+        "description",
+        "how",
+        "ingredients"
+      ],
+      "settings": {
+        "eyebrow": "Powered by GevRx™",
+        "use_product_title": true,
+        "title": "GP3™ Complete Daily Nutraceutical System",
+        "intro": "A physician- and scientist-led daily nutraceutical system organized around three key moments of your day.\nMorning. Afternoon. Evening. One Gameplan.\nMorning supports energy and focus. Afternoon supports endurance and performance. Evening supports recovery and restoration.",
+        "use_product_description": false,
+        "show_limited_badge": true,
+        "limited_badge": "Limited",
+        "show_top_rated_badge": true,
+        "top_rated_badge": "Top rated",
+        "purchase_heading": "Choose how you want to start",
+        "preorder_heading": "Pre-order",
+        "preorder_description": "Pre-order item delivers as soon as available.",
+        "preorder_cta": "PRE-ORDER NOW",
+        "subscription_cta": "START MY GP3™ ROUTINE",
+        "subscription_pending_text": "Subscription options will appear when a selling plan is connected.",
+        "one_time_label": "One - Time Purchase",
+        "savings_text": "Save up to 20% in value with subscription",
+        "add_to_cart_text": "ADD TO CART"
+      }
+    },
+    "ingredient-explorer": {
+      "type": "gp3-content-grid",
+      "blocks": {
+        "family1": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/cellular.svg",
+            "family_name": "Cellular Renewal",
+            "family_description": "Cellular maintenance",
+            "ingredients": "Nicotinamide Riboside, Spermidine, Quercetin",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance and renewal.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        },
+        "family2": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/polyphenols.svg",
+            "family_name": "Polyphenols",
+            "family_description": "Plant compounds",
+            "ingredients": "Quercetin, Resveratrol, Curcumin",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        },
+        "family3": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/antio.svg",
+            "family_name": "Antioxidant Defense",
+            "family_description": "Oxidative balance",
+            "ingredients": "Glutathione, Ginger, Vitamin C",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        },
+        "family4": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/metabolic.svg",
+            "family_name": "Metabolic Health",
+            "family_description": "Healthy metabolism",
+            "ingredients": "Berberine, EGCG, Alpha Lipoic Acid",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        },
+        "family5": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/stress.svg",
+            "family_name": "Stress Response",
+            "family_description": "Calm and resilience",
+            "ingredients": "Ashwagandha, Magnesium, L-Theanine",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        },
+        "family6": {
+          "type": "family",
+          "settings": {
+            "icon_image": "shopify://shop_images/joints.svg",
+            "family_name": "Joints + Structure",
+            "family_description": "Structural support",
+            "ingredients": "Collagen, Hyaluronic Acid, CoQ10",
+            "benefits": "Studied for its relationship to autophagy and cellular-maintenance pathways.|A plant flavonoid investigated for senescence-related pathways and antioxidant activity.|A flavonoid studied for antioxidant activity and cellular signaling.|Studied for mitophagy and muscle-function support.|A Krebs-cycle metabolite explored in cellular energy and healthy-aging research.",
+            "detail_description": "Ingredients associated with cellular maintenance, autophagy and mitochondrial-support pathways.",
+            "default_benefit": "Research-led support within the GP3 framework.",
+            "cta_label": "Explore all ingredients",
+            "cta_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "family1",
+        "family2",
+        "family3",
+        "family4",
+        "family5",
+        "family6"
+      ],
+      "settings": {
+        "intro_eyebrow": "Multi-pathway formulation",
+        "intro_heading_line_one": "Know what’s inside.",
+        "intro_heading_line_two": "Understand why.",
+        "family_heading": "Explore by function",
+        "family_count_label": "Ingredient families",
+        "detail_heading": "Inside this system",
+        "framework_label": "GP3 Formulation Framework",
+        "ingredient_column": "Ingredient",
+        "benefit_column": "Key benefits / role",
+        "disclaimer": "Educational summaries only. Exact formula contents and quantities must match approved Supplement Facts."
+      }
+    },
+    "rhythm": {
+      "type": "gp3-daily-rhythm",
+      "blocks": {
+        "activate": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Morning",
+            "heading": "Activate",
+            "body": "<p>Designed to complement the start of the day with support for energy metabolism, focus, and readiness.</p>",
+            "icon": "shopify://shop_images/product-detail_morning_icon_1.png"
+          }
+        },
+        "perform": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Afternoon",
+            "heading": "Perform",
+            "body": "<p>Designed to support hydration, cognitive function, metabolic function, and sustained daytime activity.</p>",
+            "icon": "shopify://shop_images/product-detail_afternoon_icon_1.png"
+          }
+        },
+        "restore": {
+          "type": "rhythm_card",
+          "settings": {
+            "phase": "Evening",
+            "heading": "Restore",
+            "body": "<p>Designed to complement the transition toward recovery, relaxation, restoration, and sleep.</p>",
+            "icon": "shopify://shop_images/product-detail_evening_icon_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "activate",
+        "perform",
+        "restore"
+      ],
+      "settings": {
+        "eyebrow": "Daily Rhythm",
+        "heading_line_one": "Three parts of your day.",
+        "heading_line_two": "One GamePlan.",
+        "cta_label": "Explore the Three Formulas",
+        "cta_link": ""
+      }
+    },
+    "science-story": {
+      "type": "gp3-media-text",
+      "settings": {
+        "layout": "media-right",
+        "image": "shopify://shop_images/product-detail_lifestyle_photo.png",
+        "background": "#f3ecf8",
+        "eyebrow": "SYSTEMS BIOLOGY, MADE UNDERSTANDABLE",
+        "heading": "The formula is broad because the body is connected.",
+        "body": "<p>GP3’s science story is not one “hero ingredient.” It is a multi-pathway framework spanning cellular energy, renewal, metabolic health, antioxidant defense and recovery.</p>",
+        "link_label": "See the Science Behind GP3",
+        "link_url": ""
+      }
+    },
+    "long-game": {
+      "type": "gp3-media-text",
+      "settings": {
+        "layout": "media-left",
+        "image": "shopify://shop_images/product-detail_routine.png",
+        "background": "#ecf4fb",
+        "eyebrow": "BUILT FOR THE LONG GAME",
+        "heading": "Designed for how you perform today and how you want to live tomorrow.",
+        "body": "<p>GP3 brings performance, recovery and healthy-aging science into one organized daily routine.</p>",
+        "link_label": "Learn more",
+        "link_url": ""
+      }
+    },
+    "process": {
+      "type": "gp3-process-steps",
+      "blocks": {
+        "open": {
+          "type": "step",
+          "settings": {
+            "heading": "Open",
+            "body": "Open your daily stick pack.",
+            "image": "shopify://shop_images/product-detail_open.png"
+          }
+        },
+        "pour": {
+          "type": "step",
+          "settings": {
+            "heading": "Pour",
+            "body": "Pour into 8–12 oz of water.",
+            "image": "shopify://shop_images/product-detail_pour.png"
+          }
+        },
+        "mix": {
+          "type": "step",
+          "settings": {
+            "heading": "Mix",
+            "body": "Mix until fully dissolved.",
+            "image": "shopify://shop_images/product-detail_mix.png"
+          }
+        },
+        "go": {
+          "type": "step",
+          "settings": {
+            "heading": "Go",
+            "body": "Make it part of your routine.",
+            "image": "shopify://shop_images/product-detail_move.png"
+          }
+        }
+      },
+      "block_order": [
+        "open",
+        "pour",
+        "mix",
+        "go"
+      ],
+      "settings": {
+        "eyebrow": "Simple by design",
+        "heading_line_one": "Open. Pour.",
+        "heading_line_two": "Mix. Go.",
+        "body": "<p>One simple ritual, repeated across the day. Mix each stick pack with 8–12 oz of water and consume once fully dissolved.</p>",
+        "primary_label": "Start GP3 - $379 / Month",
+        "primary_link": "",
+        "secondary_label": "Explore Ingredients",
+        "secondary_link": ""
+      }
+    },
+    "formulation": {
+      "type": "gp3-media-text",
+      "settings": {
+        "layout": "media-right",
+        "image": "shopify://shop_images/product-detail_formulation.png",
+        "background": "#eef5fb",
+        "eyebrow": "MULTI-PATHWAY FORMULATION",
+        "heading": "More than a single hero ingredient.",
+        "body": "<p>The GP3 framework combines ingredients across cellular energy, renewal, metabolic health, antioxidant defense, stress response and structural support.</p>",
+        "link_label": "What’s Included",
+        "link_url": ""
+      }
+    },
+    "box": {
+      "type": "gp3-whats-in-box",
+      "blocks": {
+        "one": {
+          "type": "item",
+          "settings": {
+            "heading": "Morning stick packs",
+            "body": "<p>Support energy and focus.</p>"
+          }
+        },
+        "two": {
+          "type": "item",
+          "settings": {
+            "heading": "Afternoon stick packs",
+            "body": "<p>Support endurance and performance.</p>"
+          }
+        },
+        "three": {
+          "type": "item",
+          "settings": {
+            "heading": "Evening stick packs",
+            "body": "<p>Support recovery and restoration.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three"
+      ],
+      "settings": {
+        "eyebrow": "one complete daily routine",
+        "heading": "What’s in the Box"
+      }
+    },
+    "immediate": {
+      "type": "gp3-immediate-benefit",
+      "blocks": {
+        "one": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Three-Part Daily System",
+            "detail": "Morning · Afternoon · Evening"
+          }
+        },
+        "two": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Physician + Scientist Led",
+            "detail": "Built by medical and scientific founders."
+          }
+        },
+        "three": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Simple Daily Ritual",
+            "detail": "Open · Pour · Mix · Go"
+          }
+        },
+        "four": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Premium Daily Regimen",
+            "detail": "One organized system instead of disconnected supplements."
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/product-detail_routine.png",
+        "eyebrow": "Immediate benefit",
+        "heading": "A system that keeps your day connected"
+      }
+    },
+    "testimonials": {
+      "type": "gp3-testimonials",
+      "blocks": {
+        "one": {
+          "type": "testimonial",
+          "settings": {
+            "title": "A routine that finally feels simple",
+            "quote": "Having one coordinated plan for morning, afternoon, and evening makes my day feel more organized. GP3 fits easily into the routine I was already trying to build.",
+            "author": "Avery M., sample customer"
+          }
+        },
+        "two": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Built for busy days",
+            "quote": "The three-part format is easy to follow. I keep the stick packs with me and do not have to think about managing several separate products.",
+            "author": "Jordan K., sample customer"
+          }
+        },
+        "three": {
+          "type": "testimonial",
+          "settings": {
+            "title": "A better daily rhythm",
+            "quote": "I like that each formula has a clear moment in the day. It turns taking my supplements into a repeatable ritual instead of another thing to remember.",
+            "author": "Taylor S., sample customer"
+          }
+        },
+        "four": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Everything in one system",
+            "quote": "GP3 gives me a clear structure for staying consistent. The packaging is easy to understand and the routine feels practical from the first day.",
+            "author": "Morgan L., sample customer"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "settings": {
+        "rating_summary": "Rated 5 stars by our customers",
+        "heading": "Loved by your skin.\nTrusted by many.",
+        "carousel_label": "Customer testimonials"
+      }
+    },
+    "benefits": {
+      "type": "gp3-benefits-row",
+      "blocks": {
+        "energy": {
+          "type": "benefit",
+          "settings": {
+            "icon_image": "",
+            "heading": "Energy + Focus",
+            "body": "<p>A morning formulation built around the beginning of your day.</p>"
+          }
+        },
+        "endurance": {
+          "type": "benefit",
+          "settings": {
+            "icon_image": "",
+            "heading": "Endurance + Performance",
+            "body": "<p>Mid-day support designed around sustained output and activity.</p>"
+          }
+        },
+        "recovery": {
+          "type": "benefit",
+          "settings": {
+            "icon_image": "",
+            "heading": "Recovery + Restore",
+            "body": "<p>An evening formulation aligned with recovery and restoration.</p>"
+          }
+        },
+        "healthy": {
+          "type": "benefit",
+          "settings": {
+            "icon_image": "",
+            "heading": "Healthy Aging Framework",
+            "body": "<p>A multi-pathway approach to energy and resilience.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "energy",
+        "endurance",
+        "recovery",
+        "healthy"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "gp3-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I take GP3?",
+            "answer": "<p>Take one GP3™ stick pack in the Morning, one in the Afternoon, and one in the Evening according to the recommended daily timing.</p><p>Mix each stick pack with <strong>8–12 oz of water</strong>, then shake or stir until fully dissolved. Consume immediately after mixing.</p><p>For the most accurate directions, always follow the instructions provided on your GP3™ packaging.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "What is included in the daily system?",
+            "answer": "<p>Each GP3™ daily system includes three coordinated formulas designed for different parts of your day:</p><p><strong>Morning : Activate</strong><br/>One daily stick pack for the beginning of your day.</p><p><strong>Afternoon : Perform</strong><br/>One daily stick pack designed for continued daytime performance.</p><p><strong>Evening : Restore</strong><br/>One daily stick pack designed for evening recovery and restoration.</p><p>A full 30-day GP3™ system includes <strong>90 stick packs in total 30 Morning, 30 Afternoon, and 30 Evening</strong> &nbsp;organized into one simple daily routine.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "When should I take each formula?",
+            "answer": "<p>Add an answer for yGP3™ is designed around three key moments of your day:</p><p><strong>Morning — Activate</strong><br/>Take the Morning formula at the beginning of your day to complement energy metabolism, focus, and daily readiness.</p><p><strong>Afternoon — Perform</strong><br/>Take the Afternoon formula during the middle of the day to support continued performance, hydration, cognitive function, metabolic function, and sustained activity.</p><p><strong>Evening — Restore</strong><br/>Take the Evening formula later in the day as part of your transition toward recovery, relaxation, restoration, and sleep.</p><p>Follow the recommended directions provided on the GP3™ packaging for the most accurate timing and use instructions.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "How does subscription work?",
+            "answer": "<p>GP3™ subscriptions are designed to make your monthly routine simple and consistent.</p><p>Choose the subscription term that works best for you, and your GP3™ system will be billed and shipped on a recurring monthly schedule. Longer subscription commitments may include additional savings.</p><p>Through your customer account, you can manage your subscription, skip an upcoming shipment, update your delivery date or address, change your payment method, or cancel according to the applicable subscription terms.</p><p>GP3™ subscriptions are built around a fixed monthly Morning, Afternoon, and Evening system, so pausing the subscription or changing the individual formulas is not currently offered.</p>"
+          }
+        },
+        "q5": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use GP3 with other supplements?",
+            "answer": "<p>Because GP3™ contains multiple active nutritional ingredients across its Morning, Afternoon, and Evening formulations, we recommend reviewing the full ingredient and Supplement Facts information before combining it with other supplements.</p><p>If you take medications, use other dietary supplements regularly, have a medical condition, are pregnant or nursing, or have questions about potential interactions, consult your healthcare professional before adding GP3™ to your routine.</p>"
+          }
+        },
+        "q6": {
+          "type": "faq",
+          "settings": {
+            "question": "Who is GP3 for?",
+            "answer": "<p>GP3™ is designed for active adults, professionals, fitness enthusiasts, and health-conscious individuals who want a simple, consistent way to support their daily nutrition.</p><p>It is built around a structured Morning, Afternoon, and Evening routine for people who value performance, recovery, healthy aging, and an organized approach to supplementation.</p>"
+          }
+        },
+        "q7": {
+          "type": "faq",
+          "settings": {
+            "question": "How should GP3 be stored?",
+            "answer": "<p>Store GP3™ in a cool, dry place away from excessive heat, moisture, and direct sunlight. Keep the stick packs sealed until use and follow any storage instructions provided on the product packaging.</p><p>For the most accurate guidance, always refer to the storage directions printed on your GP3™ packaging.</p>"
+          }
+        },
+        "q8": {
+          "type": "faq",
+          "settings": {
+            "question": "How quickly will my order ship?",
+            "answer": "<p>Shipping timelines may vary based on product availability, order volume, and whether your order is part of a pre-order or subscription release.</p><p>Once your order is processed, you’ll receive shipping confirmation and tracking details by email. For the most current timing, please refer to our Shipping Policy or the estimated ship date shown at checkout.</p>"
+          }
+        },
+        "q9": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We want you to feel confident in your GP3™ purchase. Return and refund eligibility is subject to our published Returns & Refunds Policy, including any requirements related to product condition, timing, and order status.</p><p>Please review the full Returns & Refunds Policy for current terms, or contact our support team if you need help with an order.</p>"
+          }
+        },
+        "q10": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I learn more about the science?",
+            "answer": "<p>Add an answer for your customers.You can explore the Science section to learn more about the research, formulation rationale, key ingredients, biological pathways, and supporting scientific literature behind GP3™. We present the science in clear, practical language, with deeper references available for those who want to explore further.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10"
+      ],
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Frequently asked questions",
+        "open_first": true
+      }
+    }
   },
-  "order": ["hero", "ingredient-explorer", "rhythm", "science-story", "long-game", "process", "formulation", "box", "immediate", "testimonials", "benefits", "faq"]
+  "order": [
+    "hero",
+    "ingredient-explorer",
+    "rhythm",
+    "science-story",
+    "long-game",
+    "process",
+    "formulation",
+    "box",
+    "immediate",
+    "testimonials",
+    "benefits",
+    "faq"
+  ]
 }

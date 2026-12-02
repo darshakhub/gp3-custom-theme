@@ -121,7 +121,7 @@
 
       <div class="gp3-pdp-trust" role="list">
         {%- for block in section.blocks -%}
-          {%- if block.type == 'trust' -%}<div class="gp3-pdp-trust__item" role="listitem" {{ block.shopify_attributes }}><span class="gp3-pdp-trust__icon" aria-hidden="true">✓</span><span>{{ block.settings.label }}</span></div>{%- endif -%}
+          {%- if block.type == 'trust' -%}<div class="gp3-pdp-trust__item" role="listitem" {{ block.shopify_attributes }}><span class="gp3-pdp-trust__icon" aria-hidden="true">{%- if block.settings.icon != blank -%}{{ block.settings.icon | image_url: width: 96 | image_tag: loading: 'lazy', widths: '48, 96', alt: '' }}{%- else -%}✓{%- endif -%}</span><span>{{ block.settings.label }}</span></div>{%- endif -%}
         {%- endfor -%}
       </div>
 
@@ -272,7 +272,7 @@
   { "type": "text", "id": "savings_text", "label": "Savings text", "default": "Save up to 20% in value with subscription" },
   { "type": "text", "id": "add_to_cart_text", "label": "Add to cart text", "default": "ADD TO CART" }
 ], "blocks": [
-  { "type": "trust", "name": "Trust item", "settings": [{ "type": "text", "id": "label", "label": "Label", "default": "Complete system" }] },
+  { "type": "trust", "name": "Trust item", "settings": [{ "type": "image_picker", "id": "icon", "label": "Icon" }, { "type": "text", "id": "label", "label": "Label", "default": "Complete system" }] },
   { "type": "info", "name": "Product information", "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Description" }, { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add product information here.</p>" }] }
 ], "presets": [{ "name": "GP3 Product Hero", "blocks": [{ "type": "trust", "settings": { "label": "Complete system" } }, { "type": "trust", "settings": { "label": "Easy management" } }, { "type": "trust", "settings": { "label": "Secure checkout" } }, { "type": "info", "settings": { "heading": "Description" } }, { "type": "info", "settings": { "heading": "How to Use" } }, { "type": "info", "settings": { "heading": "Ingredients" } }] }] }
 {% endschema %}

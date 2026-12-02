@@ -1,4 +1,4 @@
-<section id="gp3-faq-{{ section.id }}" class="gp3-faq">
+<section id="gp3-faq-{{ section.id }}" class="gp3-faq{% if settings.animations_reveal_on_scroll and template.suffix == 'gp3-home' %} scroll-trigger animate--slide-in{% endif %}">
   <div class="gp3-faq__inner">
     <div class="gp3-faq__heading">
       {% if section.settings.eyebrow != blank %}

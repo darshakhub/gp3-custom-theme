@@ -1,0 +1,14 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "GP3 Profile Center"
+handle = "gp3-profile-center"
+uid = "a84dc9e8-924d-20e5-a698-5f75de48555d3a18e17b"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/ProfileCenter.jsx"
+target = "customer-account.page.render"
+
+[extensions.capabilities]
+api_access = true

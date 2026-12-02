@@ -1,0 +1,382 @@
+<section
+  id="gp3-trust-credibility-{{ section.id }}"
+  class="gp3-trust-credibility{% if settings.animations_reveal_on_scroll and template.suffix == 'gp3-home' %} scroll-trigger animate--slide-in{% endif %}"
+  style="--gp3-trust-bg: {{ section.settings.background_color }}; --gp3-trust-accent: {{ section.settings.accent_color }}; --gp3-trust-text: {{ section.settings.text_color }}; --gp3-trust-secondary: {{ section.settings.secondary_color }};"
+>
+  <div class="gp3-trust-credibility__container gp3-container">
+    <div class="gp3-trust-credibility__intro">
+      {% if section.settings.eyebrow != blank %}
+        <p class="gp3-trust-credibility__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="gp3-trust-credibility__heading">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.intro_body != blank %}
+        <p class="gp3-trust-credibility__intro-body">{{ section.settings.intro_body | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="gp3-trust-credibility__content">
+      <div class="gp3-trust-credibility__expert-image">
+        {% if section.settings.expert_image != blank %}
+          {{ section.settings.expert_image | image_url: width: 648 | image_tag: class: 'gp3-trust-credibility__expert-image-file', alt: section.settings.expert_image_alt, loading: 'lazy' }}
+        {% else %}
+          <img class="gp3-trust-credibility__expert-image-file" src="{{ 'gp3-expert-image.png' | asset_url }}" alt="{{ section.settings.expert_image_alt | escape }}" width="324" height="312" loading="lazy">
+        {% endif %}
+      </div>
+
+      <div class="gp3-trust-credibility__details">
+        <div class="gp3-trust-credibility__statement">
+          {% if section.settings.statement != blank %}
+            <p class="gp3-trust-credibility__statement-text">{{ section.settings.statement | escape }}</p>
+          {% endif %}
+          {% if section.settings.statement_body != blank %}
+            <p class="gp3-trust-credibility__statement-body">{{ section.settings.statement_body | escape }}</p>
+          {% endif %}
+        </div>
+
+        {% if section.blocks.size > 0 %}
+          <div class="gp3-trust-credibility__tags">
+            {% for block in section.blocks %}
+              {% if block.settings.label != blank %}
+                <span class="gp3-trust-credibility__tag" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="gp3-trust-credibility__signatures">
+          <div class="gp3-trust-credibility__signature gp3-trust-credibility__signature--doug">
+            {% if section.settings.doug_signature != blank %}
+              {{ section.settings.doug_signature | image_url: width: 260 | image_tag: class: 'gp3-trust-credibility__signature-image', alt: section.settings.doug_signature_alt, loading: 'lazy' }}
+            {% else %}
+              <img class="gp3-trust-credibility__signature-image" src="{{ 'gp3-dr-doug-signature.png' | asset_url }}" alt="{{ section.settings.doug_signature_alt | escape }}" width="125" height="73" loading="lazy">
+            {% endif %}
+          </div>
+          <div class="gp3-trust-credibility__signature gp3-trust-credibility__signature--nick">
+            {% if section.settings.nick_signature != blank %}
+              {{ section.settings.nick_signature | image_url: width: 240 | image_tag: class: 'gp3-trust-credibility__signature-image', alt: section.settings.nick_signature_alt, loading: 'lazy' }}
+            {% else %}
+              <img class="gp3-trust-credibility__signature-image" src="{{ 'gp3-dr-nick-signature.png' | asset_url }}" alt="{{ section.settings.nick_signature_alt | escape }}" width="111" height="73" loading="lazy">
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #gp3-trust-credibility-{{ section.id }} {
+    background: var(--gp3-trust-bg, #fff);
+    padding: 86px 0;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__container {
+    display: flex;
+    width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max));
+    flex-direction: column;
+    gap: 80px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__intro {
+    width: 100%;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__eyebrow {
+    height: 26.031px;
+    margin: 0;
+    padding-top: 8.98px;
+    color: var(--gp3-trust-accent, #ed168c);
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 18px;
+    letter-spacing: 1.44px;
+    text-transform: uppercase;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__heading {
+    width: 506.156px;
+    margin: 0;
+    padding-top: 15px;
+    color: var(--gp3-trust-text, #111);
+    font-family: Roboto, var(--gp3-font-family), sans-serif;
+    font-size: 66px;
+    font-weight: 700;
+    line-height: 76px;
+    white-space: nowrap;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__intro-body {
+    width: 506.156px;
+    margin: 0;
+    padding-top: 18px;
+    color: var(--gp3-trust-secondary, #626262);
+    font-family: var(--gp3-font-family);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__content {
+    display: flex;
+    width: 1265px;
+    max-width: 100%;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__expert-image {
+    width: 324px;
+    height: 312px;
+    flex: 0 0 324px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__expert-image-file {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__details {
+    position: relative;
+    width: 813px;
+    height: 312px;
+    flex: 0 0 813px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-text {
+    width: 681px;
+    margin: 0;
+    color: var(--gp3-trust-text, #111);
+    font-family: var(--gp3-font-family);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-body {
+    width: 813px;
+    margin: 0;
+    color: var(--gp3-trust-text, #111);
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    letter-spacing: -0.32px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__tags {
+    position: absolute;
+    top: 156px;
+    left: 0;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__tag {
+    display: flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 2px 12px;
+    border: 1px solid var(--gp3-trust-accent, #ed168c);
+    border-radius: 26px;
+    color: var(--gp3-trust-accent, #ed168c);
+    font-family: var(--gp3-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 32px;
+    letter-spacing: -0.32px;
+    white-space: nowrap;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signatures {
+    position: absolute;
+    top: 243px;
+    left: 0;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signature {
+    position: relative;
+    height: 72.595px;
+    overflow: hidden;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signature--doug {
+    width: 124.538px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signature--nick {
+    width: 111.396px;
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signature-image {
+    position: absolute;
+    display: block;
+    width: 110.78%;
+    height: 119.42%;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(-5.57%, -10.34%);
+  }
+
+  #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signature--nick .gp3-trust-credibility__signature-image {
+    width: 112.01%;
+    height: 117.24%;
+    transform: translate(-5.72%, -8.62%);
+  }
+
+  @media screen and (max-width: 1200px) {
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__heading {
+      font-size: 54px;
+      line-height: 64px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__content {
+      width: 100%;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__details {
+      width: min(813px, calc(100% - 354px));
+      flex-basis: min(813px, calc(100% - 354px));
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-text,
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-body {
+      width: 100%;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__tags {
+      flex-wrap: wrap;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #gp3-trust-credibility-{{ section.id }} {
+      padding: 64px 0;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__container {
+      gap: 48px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__heading,
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__intro-body {
+      width: 100%;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__heading {
+      font-size: 42px;
+      line-height: 50px;
+      white-space: normal;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__intro-body {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 40px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__expert-image {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 324 / 312;
+      flex-basis: auto;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__details {
+      width: 100%;
+      height: auto;
+      flex-basis: auto;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-text,
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-body {
+      width: 100%;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__statement-text {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__tags,
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signatures {
+      position: static;
+      margin-top: 32px;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__tags {
+      flex-wrap: wrap;
+    }
+
+    #gp3-trust-credibility-{{ section.id }} .gp3-trust-credibility__signatures {
+      margin-top: 40px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "GP3 trust and credibility",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Trust + Credibility" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Scientist and physician led." },
+    { "type": "textarea", "id": "intro_body", "label": "Intro body", "default": "A physician-and-scientist-led daily nutraceutical system organized around three key moments of your day." },
+    { "type": "image_picker", "id": "expert_image", "label": "Expert image" },
+    { "type": "text", "id": "expert_image_alt", "label": "Expert image alt text", "default": "GP3 seal of approval" },
+    { "type": "textarea", "id": "statement", "label": "Expert statement", "default": "“We set out with a simple mission: to bring clarity, integrity, and real science back to longevity and performance.”" },
+    { "type": "textarea", "id": "statement_body", "label": "Statement body", "default": "GP3 was created around systems thinking: ingredients selected with intention, used within a complete protocol, and positioned around performance, recovery and healthy aging rather than trend-driven supplementation." },
+    { "type": "image_picker", "id": "doug_signature", "label": "Dr. Doug signature" },
+    { "type": "text", "id": "doug_signature_alt", "label": "Dr. Doug signature alt text", "default": "Dr. Doug, MD, Co-Founder" },
+    { "type": "image_picker", "id": "nick_signature", "label": "Dr. Nick signature" },
+    { "type": "text", "id": "nick_signature_alt", "label": "Dr. Nick signature alt text", "default": "Dr. Nick, PhD, Co-Founder" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#FFFFFF" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ED168C" },
+    { "type": "color", "id": "text_color", "label": "Primary text color", "default": "#111111" },
+    { "type": "color", "id": "secondary_color", "label": "Secondary text color", "default": "#626262" }
+  ],
+  "blocks": [
+    {
+      "type": "expertise_tag",
+      "name": "Expertise tag",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Physician Led" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "GP3 trust and credibility",
+      "blocks": [
+        { "type": "expertise_tag", "settings": { "label": "Physician Led" } },
+        { "type": "expertise_tag", "settings": { "label": "Scientist Led" } },
+        { "type": "expertise_tag", "settings": { "label": "Systems Biology" } },
+        { "type": "expertise_tag", "settings": { "label": "Performance Focus" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

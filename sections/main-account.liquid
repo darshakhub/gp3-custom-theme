@@ -14,10 +14,10 @@
   }
 {%- endstyle -%}
 
-<div class="customer account section-{{ section.id }}-padding">
-  <div>
+<div class="customer account gp3-account section-{{ section.id }}-padding">
+  <div class="gp3-account__header">
     <h1 class="customer__title">{{ 'customer.account.title' | t }}</h1>
-    <a href="{{ routes.account_logout_url }}">
+    <a class="button button--secondary gp3-account__logout" href="{{ routes.account_logout_url }}">
       <span class="svg-wrapper">
         {{- 'icon-account.svg' | inline_asset_content -}}
       </span>
@@ -25,8 +25,8 @@
     </a>
   </div>
 
-  <div>
-    <div>
+  <div class="gp3-account__content">
+    <div class="gp3-account__orders">
       <h2>{{ 'customer.orders.title' | t }}</h2>
 
       {% paginate customer.orders by 20 %}
@@ -87,7 +87,7 @@
             </tbody>
           </table>
         {%- else -%}
-          <p>{{ 'customer.orders.none' | t }}</p>
+          <p class="gp3-account__empty">{{ 'customer.orders.none' | t }}</p>
         {%- endif -%}
 
         {%- if paginate.pages > 1 -%}
@@ -138,7 +138,7 @@
       {% endpaginate %}
     </div>
 
-    <div>
+    <div class="gp3-account__details">
       <h2>{{ 'customer.account.details' | t }}</h2>
 
       {{ customer.default_address | format_address }}
@@ -149,6 +149,144 @@
     </div>
   </div>
 </div>
+
+{% stylesheet %}
+  .gp3-account {
+    width: min(calc(100% - (2 * var(--gp3-page-gutter))), var(--gp3-container-max));
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+    color: var(--gp3-color-text-primary);
+  }
+
+  .gp3-account__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gp3-space-xl);
+    padding-bottom: var(--gp3-space-2xl);
+    border-bottom: 1px solid var(--gp3-color-border-default);
+  }
+
+  .gp3-account__header .customer__title {
+    margin: 0;
+    color: var(--gp3-color-text-primary);
+    font-size: clamp(3.6rem, 4.2vw, 5.4rem);
+    line-height: 1.08;
+  }
+
+  .gp3-account__logout {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .gp3-account__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(28rem, 0.8fr);
+    gap: var(--gp3-space-2xl);
+    margin-top: var(--gp3-space-2xl);
+  }
+
+  .gp3-account__orders,
+  .gp3-account__details {
+    min-width: 0;
+    padding: var(--gp3-space-2xl);
+    border: 1px solid var(--gp3-color-border-default);
+    border-radius: var(--gp3-radius-card);
+    background: var(--gp3-color-white);
+  }
+
+  .gp3-account__orders h2,
+  .gp3-account__details h2 {
+    margin: 0 0 var(--gp3-space-xl);
+    color: var(--gp3-color-text-primary);
+    font-size: 2.4rem;
+    line-height: 1.2;
+  }
+
+  .gp3-account__orders .order-history {
+    margin: 0;
+  }
+
+  .gp3-account__orders .order-history thead th {
+    color: var(--gp3-color-text-secondary);
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .gp3-account__orders .order-history td:first-of-type a {
+    border: 1px solid var(--gp3-color-brand-pink);
+    border-radius: var(--gp3-radius-pill);
+    color: var(--gp3-color-brand-pink);
+    font-weight: 700;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
+
+  .gp3-account__orders .order-history td:first-of-type a:hover {
+    background: var(--gp3-color-brand-pink);
+    color: var(--gp3-color-white);
+    box-shadow: none;
+  }
+
+  .gp3-account__empty {
+    margin: 0;
+    padding: var(--gp3-space-xl);
+    border-radius: var(--gp3-radius-sm);
+    background: var(--gp3-color-bg-secondary);
+    color: var(--gp3-color-text-secondary);
+  }
+
+  .gp3-account__details address {
+    margin-bottom: var(--gp3-space-xl);
+    color: var(--gp3-color-text-secondary);
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+
+  .gp3-account__details > a {
+    color: var(--gp3-color-brand-pink);
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 989px) {
+    .gp3-account__content {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .gp3-account {
+      width: calc(100% - (2 * var(--gp3-gutter-mobile)));
+    }
+
+    .gp3-account__header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: var(--gp3-space-lg);
+      padding-bottom: var(--gp3-space-xl);
+    }
+
+    .gp3-account__header .customer__title {
+      font-size: 3.6rem;
+    }
+
+    .gp3-account__logout {
+      width: 100%;
+    }
+
+    .gp3-account__content {
+      gap: var(--gp3-space-lg);
+      margin-top: var(--gp3-space-xl);
+    }
+
+    .gp3-account__orders,
+    .gp3-account__details {
+      padding: var(--gp3-space-xl);
+      border-radius: var(--gp3-radius-md);
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
